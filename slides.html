@@ -1,0 +1,107 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Coding Agents and Harnesses</title>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Sans:wght@400;700&family=Noto+Sans+JP:wght@400;700&display=swap">
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/reveal.js@5/dist/reset.css">
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/reveal.js@5/dist/reveal.css">
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/reveal.js@5/dist/theme/white.css">
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/reveal.js@5/plugin/highlight/github.css">
+  <link rel="stylesheet" href="riken.css">
+</head>
+<body>
+  <div class="reveal">
+    <div class="riken-footer">Emil Vatai · Coding Agents Tutorial</div>
+    <img class="riken-logo" src="hpais_logo_small.png" alt="HPAIS logo">
+    <div class="slides">
+
+      <section class="title-slide">
+        <h1>Coding Agents and Harnesses</h1>
+        <p>A hands-on tutorial</p>
+        <div class="meta">
+          <p><strong>Emil Vatai</strong><br>RIKEN Center for Computational Science (R-CCS)</p>
+          <p>Coding Agents Tutorial · 2026-10-09</p>
+        </div>
+      </section>
+
+      <section>
+        <h2>Outline</h2>
+        <ul>
+          <li class="fragment">What is a coding agent?</li>
+          <li class="fragment">What is a harness?</li>
+          <li class="fragment">Project instructions: AGENTS.md / CLAUDE.md</li>
+          <li class="fragment">Skills</li>
+          <li class="fragment">Demo</li>
+        </ul>
+      </section>
+
+      <section>
+        <h2>Agent vs. harness</h2>
+        <div class="columns">
+          <div>
+            <h3>Agent</h3>
+            <ul>
+              <li>LLM in a loop</li>
+              <li>Decides next action</li>
+              <li>Calls tools</li>
+            </ul>
+          </div>
+          <div>
+            <h3>Harness</h3>
+            <ul>
+              <li>Runs the loop</li>
+              <li>Provides tools and permissions</li>
+              <li>Loads context and skills</li>
+            </ul>
+          </div>
+        </div>
+        <aside class="notes">Stress that the same model behaves differently in different harnesses.</aside>
+      </section>
+
+      <section>
+        <h2>The agent loop</h2>
+        <pre><code class="language-python" data-trim data-line-numbers="3-7">
+def agent_loop(task, model, tools):
+    history = [task]
+    while True:
+        action = model.next_action(history)
+        if action.is_final:
+            return action.answer
+        history.append(tools.run(action))
+        </code></pre>
+      </section>
+
+      <section>
+        <h2>Skills</h2>
+        <ul>
+          <li>Folder: <code>.claude/skills/&lt;name&gt;/SKILL.md</code></li>
+          <li>Frontmatter: <code>name</code>, <code>description</code></li>
+          <li>Loaded on demand when the description matches</li>
+          <li>Can bundle assets: templates, CSS, scripts</li>
+        </ul>
+      </section>
+
+      <section class="title-slide">
+        <h1>Thank you</h1>
+        <p>Emil Vatai · RIKEN R-CCS</p>
+      </section>
+
+    </div>
+  </div>
+  <script src="https://cdn.jsdelivr.net/npm/reveal.js@5/dist/reveal.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/reveal.js@5/plugin/notes/notes.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/reveal.js@5/plugin/highlight/highlight.js"></script>
+  <script>
+    Reveal.initialize({
+      hash: true,
+      center: false,
+      slideNumber: "c/t",
+      width: 1280,
+      height: 720,
+      plugins: [RevealNotes, RevealHighlight],
+    });
+  </script>
+</body>
+</html>
