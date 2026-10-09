@@ -107,10 +107,17 @@
   z-index: 10;
 }
 
-.riken-logo {
+/* Matches the logo baked into the 1920x1080 backgrounds (at 39,31, 137px wide); shown only on custom-background slides. */
+.reveal .riken-logo {
   position: fixed;
-  bottom: 22px;
-  right: 110px;
-  height: 60px;
+  top: calc(31 / 1080 * 100vh - 4 / 1920 * 100vw);
+  left: calc(35 / 1920 * 100vw);
+  width: calc(145 / 1920 * 100vw);
+  margin: 0;
   z-index: 10;
+  display: none;
+}
+
+.reveal-viewport.custom-background .riken-logo {
+  display: block;
 }

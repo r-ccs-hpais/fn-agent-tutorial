@@ -11,6 +11,7 @@ Style follows the official RIKEN R-CCS `PPT_BLUE.pptx` template.
 
 - `assets/riken.css` — theme overrides on top of reveal.js `white` theme (positions, fonts and colors taken from the PPTX master).
 - `assets/template.html` — starting deck (title, section, content, two-column, code, closing slides) incl. the script that assigns backgrounds.
+- `assets/riken-rccs-logo.png` — RIKEN + R-CCS logo cropped from the PPTX backgrounds (the PPTX has no separate logo file).
 - `assets/backgrounds/` — 1920x1080 backgrounds extracted from the PPTX (they already contain the RIKEN and R-CCS logos, top-left):
 
 | File               | PPTX layout                         | Slide class     |
@@ -28,6 +29,7 @@ Style follows the official RIKEN R-CCS `PPT_BLUE.pptx` template.
    cp $A/template.html slides.html
    cp $A/riken.css riken.css
    cp -r $A/backgrounds backgrounds
+   cp $A/riken-rccs-logo.png riken-rccs-logo.png
    ```
 2. Fill in `{{TITLE}}`, `{{SUBTITLE}}`, `{{AUTHOR}}`, `{{AFFILIATION}}`, `{{EVENT}}`, `{{DATE}}`.
 3. Replace the example slides with real content; one `<section>` per slide, background chosen by the class from the table above.
@@ -44,9 +46,10 @@ Style follows the official RIKEN R-CCS `PPT_BLUE.pptx` template.
 - Use `class="fragment"` for step-by-step reveals, `<div class="columns">` for two columns.
 - Code: `<pre><code class="language-python" data-trim data-line-numbers>`.
 - Speaker notes: `<aside class="notes">…</aside>`.
-- To override a background on one slide, set `data-background-image` on its `<section>` explicitly.
+- To override a background on one slide, set `data-background-image` or `data-background-color` on its `<section>`; the RIKEN R-CCS logo is then overlaid automatically.
 
 ## Do not
 
 - Do not pull in other reveal.js themes or extra CSS frameworks.
-- Do not add RIKEN/R-CCS logos as images; they are already in the backgrounds.
+- Do not add logo `<img>` tags to slides; the template handles it.
+- Do not use any other logo (e.g. `hpais_logo*`).

@@ -13,8 +13,8 @@
 </head>
 <body>
   <div class="reveal">
-    <div class="riken-footer">Emil Vatai · Coding Agents Tutorial</div>
-    <img class="riken-logo" src="hpais_logo_small.png" alt="HPAIS logo">
+    <img class="riken-logo" src="riken-rccs-logo.png" alt="RIKEN R-CCS">
+    <div class="riken-footer">R-CCS AI SW WG18 · Coding Agents Tutorial</div>
     <div class="slides">
 
       <section class="title-slide">
@@ -89,7 +89,7 @@ def agent_loop(task, model, tools):
 
       <section class="title-slide">
         <h1>Thank you</h1>
-        <p>Emil Vatai · RIKEN R-CCS</p>
+        <p>WG18 · RIKEN R-CCS</p>
       </section>
 
     </div>
@@ -109,8 +109,12 @@ def agent_loop(task, model, tools):
       return match ? BACKGROUND_BY_CLASS[match] : "backgrounds/content.png";
     }
 
-    document.querySelectorAll(".slides > section:not([data-background-image])")
-      .forEach(slide => slide.dataset.backgroundImage = backgroundFor(slide));
+    const CUSTOM_BACKGROUND = "[data-background-image], [data-background-color]";
+
+    document.querySelectorAll(".slides > section").forEach(slide => {
+      if (slide.matches(CUSTOM_BACKGROUND)) slide.dataset.state = "custom-background";
+      else slide.dataset.backgroundImage = backgroundFor(slide);
+    });
 
     Reveal.initialize({
       hash: true,

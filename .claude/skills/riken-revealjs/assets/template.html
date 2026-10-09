@@ -13,6 +13,7 @@
 </head>
 <body>
   <div class="reveal">
+    <img class="riken-logo" src="riken-rccs-logo.png" alt="RIKEN R-CCS">
     <div class="riken-footer">{{AUTHOR}} · {{EVENT}}</div>
     <div class="slides">
 
@@ -77,8 +78,12 @@ def hello(name):
       return match ? BACKGROUND_BY_CLASS[match] : "backgrounds/content.png";
     }
 
-    document.querySelectorAll(".slides > section:not([data-background-image])")
-      .forEach(slide => slide.dataset.backgroundImage = backgroundFor(slide));
+    const CUSTOM_BACKGROUND = "[data-background-image], [data-background-color]";
+
+    document.querySelectorAll(".slides > section").forEach(slide => {
+      if (slide.matches(CUSTOM_BACKGROUND)) slide.dataset.state = "custom-background";
+      else slide.dataset.backgroundImage = backgroundFor(slide);
+    });
 
     Reveal.initialize({
       hash: true,
