@@ -1,6 +1,6 @@
 ---
 name: riken-revealjs
-description: Create or edit reveal.js slide decks styled like RIKEN (R-CCS / HPAIS) presentations. Use when the user asks for slides, a deck, or a presentation in this project, or mentions reveal.js / revealjs.
+description: Create or edit reveal.js slide decks styled like RIKEN (R-CCS) presentations. Use when the user asks for slides, a deck, or a presentation in this project, or mentions reveal.js / revealjs.
 ---
 
 # RIKEN-style reveal.js slides
@@ -22,7 +22,7 @@ Style follows the official RIKEN R-CCS `PPT_BLUE.pptx` template.
 
 ## Creating a deck
 
-1. Copy the template, theme and backgrounds next to the logo in the repo root:
+1. Copy the template, theme and backgrounds into the repo root:
    ```sh
    A=.claude/skills/riken-revealjs/assets
    cp $A/template.html slides.html
@@ -39,7 +39,7 @@ Style follows the official RIKEN R-CCS `PPT_BLUE.pptx` template.
 - Title slide: `<h1>` + `<p>` + `<div class="meta">`, left-aligned. Section slide: just an `<h1>`.
 - Body text is bold black; bullets are RIKEN blue (`--riken-blue: #14378f`) `●`.
 - Keep the top-left ~150x80px free: the RIKEN / R-CCS logos are part of the backgrounds.
-- `hpais_logo_small.png` sits bottom-right; footer text (author · event) bottom-left.
+- Footer text (author · event) bottom-left.
 - At most ~6 bullets per slide, short phrases, no full sentences.
 - Use `class="fragment"` for step-by-step reveals, `<div class="columns">` for two columns.
 - Code: `<pre><code class="language-python" data-trim data-line-numbers>`.
@@ -49,5 +49,4 @@ Style follows the official RIKEN R-CCS `PPT_BLUE.pptx` template.
 ## Do not
 
 - Do not pull in other reveal.js themes or extra CSS frameworks.
-- Do not use the 2048px `hpais_logo.jpg` in slides (too large); use `hpais_logo_small.png`.
 - Do not add RIKEN/R-CCS logos as images; they are already in the backgrounds.

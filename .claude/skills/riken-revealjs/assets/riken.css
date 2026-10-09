@@ -106,11 +106,3 @@
   color: #555;
   z-index: 10;
 }
-
-.riken-logo {
-  position: fixed;
-  bottom: 22px;
-  right: 110px;
-  height: 60px;
-  z-index: 10;
-}
