@@ -1,0 +1,75 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>{{TITLE}}</title>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Sans:wght@400;700&family=Noto+Sans+JP:wght@400;700&display=swap">
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/reveal.js@5/dist/reset.css">
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/reveal.js@5/dist/reveal.css">
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/reveal.js@5/dist/theme/white.css">
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/reveal.js@5/plugin/highlight/github.css">
+  <link rel="stylesheet" href="riken.css">
+</head>
+<body>
+  <div class="reveal">
+    <div class="riken-footer">{{AUTHOR}} · {{EVENT}}</div>
+    <img class="riken-logo" src="hpais_logo_small.png" alt="HPAIS logo">
+    <div class="slides">
+
+      <section class="title-slide">
+        <h1>{{TITLE}}</h1>
+        <p>{{SUBTITLE}}</p>
+        <div class="meta">
+          <p><strong>{{AUTHOR}}</strong><br>{{AFFILIATION}}</p>
+          <p>{{EVENT}} · {{DATE}}</p>
+        </div>
+      </section>
+
+      <section>
+        <h2>Outline</h2>
+        <ul>
+          <li class="fragment">First point</li>
+          <li class="fragment">Second point</li>
+          <li class="fragment">Third point</li>
+        </ul>
+      </section>
+
+      <section>
+        <h2>Two columns</h2>
+        <div class="columns">
+          <div><ul><li>Left item</li><li>Left item</li></ul></div>
+          <div><ul><li>Right item</li><li>Right item</li></ul></div>
+        </div>
+      </section>
+
+      <section>
+        <h2>Code</h2>
+        <pre><code class="language-python" data-trim data-line-numbers>
+def hello(name):
+    return f"Hello, {name}!"
+        </code></pre>
+        <aside class="notes">Speaker notes go here.</aside>
+      </section>
+
+      <section class="title-slide">
+        <h1>Thank you</h1>
+        <p>{{AUTHOR}} · {{AFFILIATION}}</p>
+      </section>
+
+    </div>
+  </div>
+  <script src="https://cdn.jsdelivr.net/npm/reveal.js@5/dist/reveal.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/reveal.js@5/plugin/notes/notes.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/reveal.js@5/plugin/highlight/highlight.js"></script>
+  <script>
+    Reveal.initialize({
+      hash: true,
+      slideNumber: "c/t",
+      width: 1280,
+      height: 720,
+      plugins: [RevealNotes, RevealHighlight],
+    });
+  </script>
+</body>
+</html>
