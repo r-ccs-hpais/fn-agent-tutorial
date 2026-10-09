@@ -190,3 +190,22 @@
   font-weight: bold;
   color: var(--riken-blue);
 }
+
+.equation.stacked {
+  flex-direction: column;
+}
+
+.reveal p.note {
+  font-size: 0.7em;
+  color: var(--riken-gray);
+}
+
+.reveal pre.tree {
+  flex: 0 0 auto;
+  align-self: center;
+  box-shadow: none;
+}
+
+.reveal pre.tree b {
+  color: var(--riken-blue);
+}

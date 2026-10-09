@@ -48,6 +48,9 @@ Style follows the official RIKEN R-CCS `PPT_BLUE.pptx` template.
   `<div class="equation">` with `<div class="card">` children, each holding `<h3>` name, `<p class="lead">` bold
   one-liner, `<p class="detail">` small lines (`<br>`-separated, no bullets), `<p class="examples">e.g. …</p>`
   (pinned to the card bottom). Put `<div class="operator">+</div>` (or `=`, `→`, `vs`) between cards, or omit operators.
+  Add `stacked` (`<div class="equation stacked">`) to stack cards vertically, e.g. next to a code block in `.columns`.
+- File trees: `<pre class="tree"><code class="nohighlight" data-trim data-noescape>` with `├──`/`└──`; wrap key entries in `<b>` (rendered RIKEN blue).
+- Side remarks under the content: `<p class="note">` (small, gray).
 - Code: `<pre><code class="language-python" data-trim data-line-numbers>`.
 - Speaker notes: `<aside class="notes">…</aside>`.
 - To override a background on one slide, set `data-background-image` or `data-background-color` on its `<section>`; the RIKEN R-CCS logo is then overlaid automatically.

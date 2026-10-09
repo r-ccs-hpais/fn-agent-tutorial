@@ -66,13 +66,32 @@
       </section>
 
       <section class="side-bar">
-        <h2>Skills</h2>
-        <ul>
-          <li>Folder: <code>.claude/skills/&lt;name&gt;/SKILL.md</code></li>
-          <li>Frontmatter: <code>name</code>, <code>description</code></li>
-          <li>Loaded on demand when the description matches</li>
-          <li>Can bundle assets: templates, CSS, scripts</li>
-        </ul>
+        <h2>AGENTS.md and Skills</h2>
+        <div class="columns">
+          <pre class="tree"><code class="nohighlight" data-trim data-noescape>
+project/
+├── <b>AGENTS.md</b>
+└── <b>.agents/</b>
+    └── skills/
+        └── riken-revealjs/
+            ├── <b>SKILL.md</b>
+            ├── assets/
+            └── scripts/
+          </code></pre>
+          <div class="equation stacked">
+            <div class="card">
+              <h3>AGENTS.md</h3>
+              <p class="lead">Project instructions</p>
+              <p class="detail">Always loaded into the context<br>Conventions, commands, rules</p>
+            </div>
+            <div class="card">
+              <h3>Skills</h3>
+              <p class="lead">Know-how, loaded on demand</p>
+              <p class="detail">SKILL.md frontmatter: <code>name</code>, <code>description</code><br>Loaded when the description matches<br>Bundles assets: templates, CSS, scripts</p>
+            </div>
+          </div>
+        </div>
+        <p class="note">Claude Code uses <code>CLAUDE.md</code> and <code>.claude/</code> instead of <code>AGENTS.md</code> and <code>.agents/</code></p>
       </section>
 
       <section class="title-slide">
