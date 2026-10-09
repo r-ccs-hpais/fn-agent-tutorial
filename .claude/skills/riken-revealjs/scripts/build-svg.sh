@@ -17,7 +17,7 @@ build_one() {
   local source="$1" name build_dir
   name="$(basename "${source%.tex}")"
   build_dir="$(mktemp -d)"
-  TEXINPUTS="$skill_dir/assets:$(dirname "$source"):" \
+  TEXINPUTS="$skill_dir/assets/figures:$(dirname "$source"):" \
     xelatex -halt-on-error -interaction=nonstopmode \
     -output-directory "$build_dir" "$source" >"$build_dir/log.txt" \
     || { tail -n 30 "$build_dir/$name.log"; return 1; }

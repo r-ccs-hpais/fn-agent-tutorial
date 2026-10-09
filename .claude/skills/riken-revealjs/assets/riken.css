@@ -1,6 +1,6 @@
 /* Geometry and colors follow the RIKEN R-CCS PPT_BLUE.pptx template (1280x720). */
 :root {
-  /* Palette shared with riken-svg (riken-figure.sty). */
+  /* Palette shared with the TikZ figures (assets/figures/riken-figure.sty). */
   --riken-blue: #14378f;
   --riken-navy: #003894;
   --riken-sky: #84befa;
