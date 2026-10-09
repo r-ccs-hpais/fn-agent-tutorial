@@ -31,23 +31,27 @@
       </section>
 
       <section>
-        <h2>Agent vs. harness</h2>
-        <div class="columns">
-          <div>
-            <h3>Agent</h3>
-            <ul>
-              <li>LLM in a loop</li>
-              <li>Decides next action</li>
-              <li>Calls tools</li>
-            </ul>
+        <h2>Model + Harness = Agent</h2>
+        <div class="equation">
+          <div class="card">
+            <h3>Model</h3>
+            <p class="lead">The LLM</p>
+            <p class="detail">Text in, text out<br>Stateless, cannot act</p>
+            <p class="examples">e.g. Claude Opus, GPT, Gemini, Qwen, Llama</p>
           </div>
-          <div>
+          <div class="operator">+</div>
+          <div class="card">
             <h3>Harness</h3>
-            <ul>
-              <li>Runs the loop</li>
-              <li>Provides tools and permissions</li>
-              <li>Loads context and skills</li>
-            </ul>
+            <p class="lead">Runs the loop</p>
+            <p class="detail">Provides tools and permissions<br>Loads context and skills</p>
+            <p class="examples">e.g. Claude Code, Codex CLI, OpenCode, Aider</p>
+          </div>
+          <div class="operator">=</div>
+          <div class="card">
+            <h3>Agent</h3>
+            <p class="lead">LLM in a loop</p>
+            <p class="detail">Decides next action<br>Calls tools</p>
+            <p class="examples">e.g. Claude Code + Opus, Codex CLI + GPT</p>
           </div>
         </div>
         <aside class="notes">Stress that the same model behaves differently in different harnesses.</aside>

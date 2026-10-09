@@ -101,6 +101,8 @@
 
 .columns > * {
   flex: 1;
+  display: flex;
+  flex-direction: column;
 }
 
 .riken-footer {
@@ -135,4 +137,56 @@
 .columns.figures > img {
   flex: 0 0 auto;
   margin: 0;
+}
+
+.reveal p.examples {
+  margin-top: auto;
+  padding-top: 0.6em;
+  font-size: 0.7em;
+  color: var(--riken-gray);
+  text-align: left;
+}
+
+.equation {
+  display: flex;
+  align-items: stretch;
+  gap: 0.4em;
+}
+
+.equation .card {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  padding: 0.4em 0.6em;
+  border: 3px solid var(--riken-blue);
+  border-radius: 12px;
+  background: color-mix(in srgb, var(--riken-sky) 20%, white);
+}
+
+.reveal .equation .card > * {
+  margin: 0 0 0.3em 0;
+  text-align: left;
+}
+
+.reveal .equation .card h3 {
+  color: var(--riken-blue);
+}
+
+.reveal .equation .card .lead {
+  font-weight: bold;
+}
+
+.reveal .equation .card .detail {
+  font-size: 0.7em;
+}
+
+.reveal .equation .card .examples {
+  margin: auto 0 0 0;
+}
+
+.equation .operator {
+  align-self: center;
+  font-size: 1.6em;
+  font-weight: bold;
+  color: var(--riken-blue);
 }

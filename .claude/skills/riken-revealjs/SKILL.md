@@ -10,7 +10,7 @@ Style follows the official RIKEN R-CCS `PPT_BLUE.pptx` template.
 ## Files
 
 - `assets/riken.css` — theme overrides on top of reveal.js `white` theme (positions, fonts and colors taken from the PPTX master).
-- `assets/template.html` — starting deck (title, section, content, two-column, code, closing slides) incl. the script that assigns backgrounds.
+- `assets/template.html` — starting deck (title, section, content, two-column, card/equation, code, closing slides) incl. the script that assigns backgrounds.
 - `assets/riken-rccs-logo.png` — RIKEN + R-CCS logo cropped from the PPTX backgrounds (the PPTX has no separate logo file).
 - `assets/backgrounds/` — 1920x1080 backgrounds extracted from the PPTX (they already contain the RIKEN and R-CCS logos, top-left):
 
@@ -44,6 +44,10 @@ Style follows the official RIKEN R-CCS `PPT_BLUE.pptx` template.
 - Footer text (author · event) bottom-left.
 - At most ~6 bullets per slide, short phrases, no full sentences.
 - Use `class="fragment"` for step-by-step reveals, `<div class="columns">` for two columns.
+- Prefer cards over bulleted columns when comparing/defining 2–4 concepts (more compact):
+  `<div class="equation">` with `<div class="card">` children, each holding `<h3>` name, `<p class="lead">` bold
+  one-liner, `<p class="detail">` small lines (`<br>`-separated, no bullets), `<p class="examples">e.g. …</p>`
+  (pinned to the card bottom). Put `<div class="operator">+</div>` (or `=`, `→`, `vs`) between cards, or omit operators.
 - Code: `<pre><code class="language-python" data-trim data-line-numbers>`.
 - Speaker notes: `<aside class="notes">…</aside>`.
 - To override a background on one slide, set `data-background-image` or `data-background-color` on its `<section>`; the RIKEN R-CCS logo is then overlaid automatically.
