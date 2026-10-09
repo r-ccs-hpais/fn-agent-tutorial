@@ -1,7 +1,12 @@
 /* Geometry and colors follow the RIKEN R-CCS PPT_BLUE.pptx template (1280x720). */
 :root {
+  /* Palette shared with riken-svg (riken-figure.sty). */
   --riken-blue: #14378f;
-  --riken-accent: #1fb5d6;
+  --riken-navy: #003894;
+  --riken-sky: #84befa;
+  --riken-red: #d2141f;
+  --riken-green: #249a80;
+  --riken-gray: #555555;
   --riken-dark: #000000;
   --r-heading-color: var(--riken-dark);
   --r-main-color: var(--riken-dark);
@@ -103,7 +108,7 @@
   bottom: 22px;
   left: 20px;
   font-size: 16px;
-  color: #555;
+  color: var(--riken-gray);
   z-index: 10;
 }
 
@@ -120,4 +125,14 @@
 
 .reveal-viewport.custom-background .riken-logo {
   display: block;
+}
+
+.columns.figures {
+  align-items: flex-end;
+  justify-content: space-around;
+}
+
+.columns.figures > img {
+  flex: 0 0 auto;
+  margin: 0;
 }

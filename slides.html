@@ -66,15 +66,10 @@
 
       <section>
         <h2>The agent loop</h2>
-        <pre><code class="language-python" data-trim data-line-numbers="3-7">
-def agent_loop(task, model, tools):
-    history = [task]
-    while True:
-        action = model.next_action(history)
-        if action.is_final:
-            return action.answer
-        history.append(tools.run(action))
-        </code></pre>
+        <div class="columns figures">
+          <img src="figures/chat-loop.svg" alt="Chat: user and LLM exchange prompts and responses">
+          <img src="figures/agent-loop.svg" alt="Agent: the harness sits between user, LLM and tools">
+        </div>
       </section>
 
       <section class="side-bar">

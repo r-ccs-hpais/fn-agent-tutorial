@@ -1,0 +1,14 @@
+\documentclass[tikz,border=4pt]{standalone}
+\usepackage{riken-figure}
+
+\begin{document}
+\begin{tikzpicture}[node distance=5.6cm]
+  \node[box]             (user) {User};
+  \node[box, below=of user] (llm) {LLM};
+
+  \draw[arrow] ([xshift=-0.6cm]user.south) -- node[left, caption]  {prompt}   ([xshift=-0.6cm]llm.north);
+  \draw[arrow] ([xshift=0.6cm]llm.north)   -- node[right, caption] {response} ([xshift=0.6cm]user.south);
+
+  \node[heading, above=0.6cm of user] {Chat};
+\end{tikzpicture}
+\end{document}

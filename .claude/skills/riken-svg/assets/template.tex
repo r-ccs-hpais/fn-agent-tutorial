@@ -1,0 +1,14 @@
+\documentclass[tikz,border=4pt]{standalone}
+\usepackage{riken-figure}
+
+\begin{document}
+\begin{tikzpicture}[node distance=1.2cm and 2cm]
+  \node[box]                       (model)   {LLM};
+  \node[box, right=of model]       (harness) {Harness};
+  \node[emph box, right=of harness] (tools)  {Tools};
+
+  \draw[arrow]      (model)   -- node[above, caption] {action} (harness);
+  \draw[emph arrow] (harness) -- node[above, caption] {call}   (tools);
+  \draw[arrow] (tools.south) to[bend left=30] node[below, caption] {result} (model.south);
+\end{tikzpicture}
+\end{document}

@@ -1,0 +1,45 @@
+\NeedsTeXFormat{LaTeX2e}
+\ProvidesPackage{riken-figure}[2026/10/09 RIKEN R-CCS figure style for reveal.js slides]
+
+\RequirePackage{fontspec}
+\RequirePackage{xeCJK}
+\RequirePackage{xcolor}
+\RequirePackage{tikz}
+\usetikzlibrary{arrows.meta,positioning,calc,fit,backgrounds,shapes.geometric}
+
+% Fonts: same family as riken.css (Meiryo is not available on Linux; Noto is its fallback there).
+\setmainfont{Noto Sans}
+\setsansfont{Noto Sans}
+\setCJKmainfont{Noto Sans CJK JP}
+\setCJKsansfont{Noto Sans CJK JP}
+\renewcommand{\familydefault}{\sfdefault}
+
+% Sizes in pt; an SVG shown at natural size on the 1280x720 slide gives 1pt = 4/3px,
+% so 24pt matches the slide body text (33px) closely.
+\newcommand{\rikenLarge}{\fontsize{30}{36}\selectfont}
+\newcommand{\rikenNormal}{\fontsize{24}{29}\selectfont}
+\newcommand{\rikenSmall}{\fontsize{18}{22}\selectfont}
+
+% Palette: sampled from PPT_BLUE.pptx (master text, backgrounds, logo); mirrored in riken.css.
+\definecolor{rikenblue}{HTML}{14378F}
+\definecolor{rikennavy}{HTML}{003894}
+\definecolor{rikensky}{HTML}{84BEFA}
+\definecolor{rikenred}{HTML}{D2141F}
+\definecolor{rikengreen}{HTML}{249A80}
+\definecolor{rikengray}{HTML}{555555}
+
+\tikzset{
+  every picture/.style={line width=1.6pt, line join=round, line cap=round},
+  every node/.style={font=\rikenNormal, text=black},
+  box/.style={draw=rikenblue, fill=rikensky!25, rounded corners=6pt,
+              minimum height=1.4cm, minimum width=3cm, inner sep=8pt, align=center},
+  emph box/.style={box, draw=rikenred, fill=rikenred!8},
+  note box/.style={box, draw=rikengray, fill=white, dashed},
+  arrow/.style={-{Stealth[length=10pt, width=8pt]}, draw=rikenblue},
+  emph arrow/.style={arrow, draw=rikenred},
+  caption/.style={font=\rikenSmall, text=rikengray, align=center},
+  heading/.style={font=\rikenLarge\bfseries, text=rikenblue},
+  group/.style={draw=rikenblue, dashed, rounded corners=8pt, inner sep=12pt},
+}
+
+\endinput

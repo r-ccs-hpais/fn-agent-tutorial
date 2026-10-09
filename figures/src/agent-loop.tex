@@ -1,0 +1,22 @@
+\documentclass[tikz,border=4pt]{standalone}
+\usepackage{riken-figure}
+
+\begin{document}
+\begin{tikzpicture}[node distance=1.6cm and 1.2cm]
+  \node[box]                        (user)    {User};
+  \node[emph box, below=of user]    (harness) {Agent /\\ Harness};
+  \node[box, below left=of harness]  (llm)    {LLM};
+  \node[box, below right=of harness] (tools)  {Tools};
+
+  \draw[arrow] ([xshift=-0.5cm]user.south)    -- node[left, caption]  {task}     ([xshift=-0.5cm]harness.north);
+  \draw[arrow] ([xshift=0.5cm]harness.north)  -- node[right, caption] {question /\\ result} ([xshift=0.5cm]user.south);
+
+  \draw[arrow] (harness.west) to[bend right=25] node[above left, caption] {context} (llm.north);
+  \draw[arrow] (llm.east)     to[bend right=25] node[below right=-2pt, caption] {action} (harness.south west);
+
+  \draw[emph arrow] (harness.east)     to[bend left=25]  node[above right, caption] {call}   (tools.north);
+  \draw[arrow]      (tools.west)       to[bend left=25]  node[below left=-2pt, caption] {result} (harness.south east);
+
+  \node[heading, above=0.6cm of user] {Agent};
+\end{tikzpicture}
+\end{document}
