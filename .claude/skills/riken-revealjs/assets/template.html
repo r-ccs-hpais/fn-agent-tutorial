@@ -26,6 +26,10 @@
         </div>
       </section>
 
+      <section class="section-slide">
+        <h1>Section title</h1>
+      </section>
+
       <section>
         <h2>Outline</h2>
         <ul>
@@ -43,7 +47,7 @@
         </div>
       </section>
 
-      <section>
+      <section class="side-bar">
         <h2>Code</h2>
         <pre><code class="language-python" data-trim data-line-numbers>
 def hello(name):
@@ -63,6 +67,20 @@ def hello(name):
   <script src="https://cdn.jsdelivr.net/npm/reveal.js@5/plugin/notes/notes.js"></script>
   <script src="https://cdn.jsdelivr.net/npm/reveal.js@5/plugin/highlight/highlight.js"></script>
   <script>
+    const BACKGROUND_BY_CLASS = {
+      "title-slide": "backgrounds/title.png",
+      "section-slide": "backgrounds/section.png",
+      "side-bar": "backgrounds/content-side.png",
+    };
+
+    function backgroundFor(slide) {
+      const match = Object.keys(BACKGROUND_BY_CLASS).find(c => slide.classList.contains(c));
+      return match ? BACKGROUND_BY_CLASS[match] : "backgrounds/content.png";
+    }
+
+    document.querySelectorAll(".slides > section:not([data-background-image])")
+      .forEach(slide => slide.dataset.backgroundImage = backgroundFor(slide));
+
     Reveal.initialize({
       hash: true,
       center: false,

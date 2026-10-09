@@ -5,33 +5,49 @@ description: Create or edit reveal.js slide decks styled like RIKEN (R-CCS / HPA
 
 # RIKEN-style reveal.js slides
 
+Style follows the official RIKEN R-CCS `PPT_BLUE.pptx` template.
+
 ## Files
 
-- `assets/riken.css` — theme overrides on top of reveal.js `white` theme (RIKEN blue, title bar, footer, logo).
-- `assets/template.html` — starting deck (title slide, content slide, two-column slide, code slide, closing slide).
+- `assets/riken.css` — theme overrides on top of reveal.js `white` theme (positions, fonts and colors taken from the PPTX master).
+- `assets/template.html` — starting deck (title, section, content, two-column, code, closing slides) incl. the script that assigns backgrounds.
+- `assets/backgrounds/` — 1920x1080 backgrounds extracted from the PPTX (they already contain the RIKEN and R-CCS logos, top-left):
+
+| File               | PPTX layout                         | Slide class     |
+|--------------------|-------------------------------------|-----------------|
+| `title.png`        | タイトル スライド (title)            | `title-slide`   |
+| `section.png`      | 中表紙 (section divider)             | `section-slide` |
+| `content.png`      | master (blue bottom band)           | *(none)*        |
+| `content-side.png` | 白背景 copy (blue left bar)          | `side-bar`      |
 
 ## Creating a deck
 
-1. Copy the template and theme next to the logo in the repo root:
+1. Copy the template, theme and backgrounds next to the logo in the repo root:
    ```sh
-   cp .claude/skills/riken-revealjs/assets/template.html slides.html
-   cp .claude/skills/riken-revealjs/assets/riken.css riken.css
+   A=.claude/skills/riken-revealjs/assets
+   cp $A/template.html slides.html
+   cp $A/riken.css riken.css
+   cp -r $A/backgrounds backgrounds
    ```
 2. Fill in `{{TITLE}}`, `{{SUBTITLE}}`, `{{AUTHOR}}`, `{{AFFILIATION}}`, `{{EVENT}}`, `{{DATE}}`.
-3. Replace the example slides with real content; keep one `<section>` per slide.
+3. Replace the example slides with real content; one `<section>` per slide, background chosen by the class from the table above.
 4. Preview: `python -m http.server 8000` and open `http://localhost:8000/slides.html`.
 
 ## Style rules
 
-- White background, RIKEN blue (`--riken-blue`) for headings and the top bar; accent cyan (`--riken-accent`) matches the HPAIS logo.
-- Every content slide starts with an `<h2>` (rendered as the blue title bar).
-- Logo `hpais_logo_small.png` sits bottom-right on every slide; footer text (author · event) bottom-left.
+- Content slides start with an `<h2>`: black, bold, centered at the top (right of the logos).
+- Title slide: `<h1>` + `<p>` + `<div class="meta">`, left-aligned. Section slide: just an `<h1>`.
+- Body text is bold black; bullets are RIKEN blue (`--riken-blue: #14378f`) `●`.
+- Keep the top-left ~150x80px free: the RIKEN / R-CCS logos are part of the backgrounds.
+- `hpais_logo_small.png` sits bottom-right; footer text (author · event) bottom-left.
 - At most ~6 bullets per slide, short phrases, no full sentences.
 - Use `class="fragment"` for step-by-step reveals, `<div class="columns">` for two columns.
 - Code: `<pre><code class="language-python" data-trim data-line-numbers>`.
 - Speaker notes: `<aside class="notes">…</aside>`.
+- To override a background on one slide, set `data-background-image` on its `<section>` explicitly.
 
 ## Do not
 
 - Do not pull in other reveal.js themes or extra CSS frameworks.
 - Do not use the 2048px `hpais_logo.jpg` in slides (too large); use `hpais_logo_small.png`.
+- Do not add RIKEN/R-CCS logos as images; they are already in the backgrounds.
