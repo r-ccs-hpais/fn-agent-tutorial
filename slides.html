@@ -116,6 +116,24 @@ project/
         <p class="note">Claude Code uses <code>CLAUDE.md</code> and <code>.claude/</code> instead of <code>AGENTS.md</code> and <code>.agents/</code></p>
       </section>
 
+      <section>
+        <h2>Security</h2>
+        <div class="equation">
+          <div class="card">
+            <h3>Risks</h3>
+            <p class="lead">Acts with your permissions</p>
+            <p class="detail">Destructive commands: <code>rm -rf</code>, force push<br>Prompt injection: files, web, tool output<br>Leaked secrets: <code>.env</code>, SSH keys, tokens<br>Supply chain: packages, MCP servers, skills</p>
+          </div>
+          <div class="operator">→</div>
+          <div class="card">
+            <h3>Mitigations</h3>
+            <p class="lead">Limit what it can do</p>
+            <p class="detail">Permission prompts and allowlists<br>Sandbox / container, no production access<br>Work on a git branch, review every diff<br>Keep secrets out of the repo and the context</p>
+          </div>
+        </div>
+        <p class="note">Treat the agent like a new colleague with shell access: trust, but verify</p>
+      </section>
+
       <section class="title-slide">
         <h1>Thank you</h1>
         <p>WG18 · RIKEN R-CCS</p>
