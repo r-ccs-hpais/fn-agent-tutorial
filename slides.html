@@ -155,7 +155,7 @@ EOF
 
       <section>
         <h2>Claude Code modes</h2>
-        <table class="modes">
+        <table class="compact">
           <thead><tr><th>Mode</th><th>What it does</th><th>Use for</th></tr></thead>
           <tbody>
             <tr class="danger-0"><td>Plan<br><code>plan</code></td><td>Reads and explores, writes a plan; no edits until you approve</td><td>Before changing anything</td></tr>
@@ -168,6 +168,22 @@ EOF
         </table>
         <p class="note">Row color = danger level: green (safe) → red (dangerous)<br><code>Shift+Tab</code> cycles auto → manual → accept edits → plan<br><code>/plan</code> for one prompt · <code>claude --permission-mode plan</code> at startup</p>
         <p class="note">Claude Code is just an example: other harnesses have similar modes (e.g. OpenCode: Plan / Build)</p>
+      </section>
+
+      <section>
+        <h2>Effort</h2>
+        <p class="story">How much the model thinks per step: faster and cheaper ↔ deeper reasoning</p>
+        <table class="compact">
+          <thead><tr><th>Level</th><th>Use for</th></tr></thead>
+          <tbody>
+            <tr class="effort-0"><td><code>low</code></td><td>Quick changes you review: brainstorming, renames</td></tr>
+            <tr class="effort-1"><td><code>medium</code></td><td>Everyday work with a clear scope (default on newest models)</td></tr>
+            <tr class="effort-2"><td><code>high</code></td><td>Bug fixes, edge cases, verification matters</td></tr>
+            <tr class="effort-3"><td><code>xhigh</code></td><td>Deeper reasoning, more tokens</td></tr>
+            <tr class="effort-4"><td><code>max</code></td><td>Hard problems worked through alone; may overthink</td></tr>
+          </tbody>
+        </table>
+        <p class="note"><code>/effort high</code> · <code>claude --effort high</code><br><code>ultrathink</code> in a prompt → deeper reasoning for that turn only<br>Other harnesses have the same knob, often called "reasoning effort"</p>
       </section>
 
       <section>
