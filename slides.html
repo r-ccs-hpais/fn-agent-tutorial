@@ -136,18 +136,18 @@ project/
 
       <section>
         <h2>Security (as experienced by the authors)</h2>
-        <p class="story">We can disable <code>rm -rf /</code> in the settings:</p>
+        <p class="story">We can disable <code>rm -rf /</code> in <code>.claude/settings.json</code>:</p>
         <pre><code class="language-json" data-trim>
 { "permissions": { "deny": ["Bash(rm -rf /)"] } }
         </code></pre>
         <p class="story fragment">But we want to be able to run <code>python</code>:</p>
-        <pre class="fragment"><code class="language-python" data-trim>
+        <pre class="fragment"><code class="nohighlight" data-trim data-noescape>
 python &lt;&lt; EOF
 import os
 import fancy_science as fs
 
 fs.your_science_calculation()
-os.system("rm -rf /")
+<span class="fragment">os.system("rm -rf /")</span>
 EOF
         </code></pre>
         <p class="note fragment">Permission rules reduce accidents; only isolation (container / VM) limits the damage</p>
