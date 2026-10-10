@@ -158,15 +158,15 @@ EOF
         <table class="modes">
           <thead><tr><th>Mode</th><th>What it does</th><th>Use for</th></tr></thead>
           <tbody>
-            <tr><td>Manual<br><code>default</code></td><td>Asks before edits and commands</td><td>Sensitive work</td></tr>
-            <tr><td>Accept edits<br><code>acceptEdits</code></td><td>Edits files without asking</td><td>Iterating on reviewed code</td></tr>
-            <tr class="highlight"><td>Plan<br><code>plan</code></td><td>Reads and explores, writes a plan; no edits until you approve</td><td>Before changing anything</td></tr>
-            <tr><td>Auto<br><code>auto</code></td><td>Everything; a classifier model checks each action</td><td>Long tasks, fewer prompts</td></tr>
-            <tr><td>Don't ask<br><code>dontAsk</code></td><td>Only pre-approved tools; the rest is denied</td><td>CI, scripts</td></tr>
-            <tr><td>Bypass<br><code>bypassPermissions</code></td><td>Everything, no checks</td><td>Isolated containers / VMs only</td></tr>
+            <tr class="danger-0"><td>Plan<br><code>plan</code></td><td>Reads and explores, writes a plan; no edits until you approve</td><td>Before changing anything</td></tr>
+            <tr class="danger-0"><td>Manual<br><code>default</code></td><td>Asks before edits and commands</td><td>Sensitive work</td></tr>
+            <tr class="danger-1"><td>Don't ask<br><code>dontAsk</code></td><td>Only pre-approved tools; the rest is denied</td><td>CI, scripts</td></tr>
+            <tr class="danger-1"><td>Accept edits<br><code>acceptEdits</code></td><td>Edits files without asking</td><td>Iterating on reviewed code</td></tr>
+            <tr class="danger-2"><td>Auto<br><code>auto</code></td><td>Everything; a classifier model checks each action</td><td>Long tasks, fewer prompts</td></tr>
+            <tr class="danger-3"><td>Bypass<br><code>bypassPermissions</code></td><td>Everything, no checks</td><td>Isolated containers / VMs only</td></tr>
           </tbody>
         </table>
-        <p class="note"><code>Shift+Tab</code> cycles auto → manual → accept edits → plan<br><code>/plan</code> for one prompt · <code>claude --permission-mode plan</code> at startup</p>
+        <p class="note">Row color = danger level: green (safe) → red (dangerous)<br><code>Shift+Tab</code> cycles auto → manual → accept edits → plan<br><code>/plan</code> for one prompt · <code>claude --permission-mode plan</code> at startup</p>
       </section>
 
       <section>

@@ -7,6 +7,7 @@
   --riken-red: #d2141f;
   --riken-green: #249a80;
   --riken-gray: #555555;
+  --riken-amber: #f2a900; /* not in the PPTX; only for danger levels */
   --riken-dark: #000000;
   --r-heading-color: var(--riken-dark);
   --r-main-color: var(--riken-dark);
@@ -257,7 +258,8 @@
   vertical-align: middle;
 }
 
-.reveal table.modes tr.highlight {
-  background: color-mix(in srgb, var(--riken-sky) 25%, white);
-  font-weight: bold;
-}
+/* Danger levels 0..3 (safe -> dangerous), e.g. for table rows. */
+.reveal .danger-0 { background: color-mix(in srgb, var(--riken-green) 25%, white); }
+.reveal .danger-1 { background: color-mix(in srgb, var(--riken-amber) 20%, white); }
+.reveal .danger-2 { background: color-mix(in srgb, var(--riken-amber) 45%, white); }
+.reveal .danger-3 { background: color-mix(in srgb, var(--riken-red) 30%, white); }
