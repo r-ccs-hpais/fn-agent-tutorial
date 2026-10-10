@@ -216,3 +216,13 @@
   display: block;
   margin: 0 auto 0.4em auto;
 }
+
+.reveal .bad {
+  color: var(--riken-red);
+  font-weight: bold;
+}
+
+.reveal .good {
+  color: var(--riken-green);
+  font-weight: bold;
+}
