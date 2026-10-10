@@ -187,6 +187,32 @@ EOF
       </section>
 
       <section>
+        <h2>MCP: Model Context Protocol</h2>
+        <p class="story">An open standard for plugging extra tools into any harness:</p>
+        <pre><code class="language-bash" data-trim>
+# local server (stdio)
+claude mcp add playwright -- npx @playwright/mcp@latest
+# remote server (HTTP)
+claude mcp add --transport http github https://api.githubcopilot.com/mcp/
+        </code></pre>
+        <div class="equation">
+          <div class="card">
+            <h3>What</h3>
+            <p class="detail">Server exposes tools + data<br>LLM sees them as tools<br>Local or remote</p>
+          </div>
+          <div class="card">
+            <h3>Examples</h3>
+            <p class="detail">Browser (Playwright), GitHub<br>Databases, issue trackers, chat<br>Documentation search</p>
+          </div>
+          <div class="card">
+            <h3>Costs</h3>
+            <p class="detail">Tool lists fill the context<br>Third-party code<br>Outputs can inject prompts</p>
+          </div>
+        </div>
+        <p class="note">Project config: <code>.mcp.json</code> (Claude Code), <code>opencode.json</code> (OpenCode) · often a CLI tool + skill is enough</p>
+      </section>
+
+      <section>
         <h2>OpenCode</h2>
         <pre><code class="language-bash" data-trim>
 curl -fsSL https://opencode.ai/install | bash
