@@ -1,0 +1,42 @@
+\documentclass[tikz,border=4pt]{standalone}
+\usepackage{riken-figure}
+\usetikzlibrary{decorations.pathreplacing}
+
+\newcommand{\blockwidth}{2.6}
+\newcommand{\rowgap}{1.7}
+
+\tikzset{
+  block/.style={draw=rikenblue, minimum width=\blockwidth cm, minimum height=1.1cm,
+                inner sep=2pt, text height=1.4ex, text depth=0pt, font=\rikenSmall, anchor=west},
+  sys/.style={block, fill=rikengray!20, node contents=System},
+  user/.style={block, fill=rikensky!40, node contents=User},
+  llm/.style={block, fill=rikenblue, text=white, node contents=LLM},
+  tool/.style={block, fill=rikengreen!30, node contents=Tool},
+  next/.style={block, dashed, fill=white, node contents=LLM},
+}
+
+% \request{row}{comma-separated block styles}: the whole history so far is sent, the LLM appends its output.
+% With node contents the node ends right after its options, so "at" must come before them.
+\newcommand{\request}[2]{%
+  \node[caption, anchor=east] at (-0.3, -#1*\rowgap) {Request #1};
+  \foreach \kind [count=\i from 0] in {#2} {
+    \node at (\i*\blockwidth, -#1*\rowgap) [\kind];
+    \xdef\lastindex{\i}
+  }
+  \draw[arrow] ({(\lastindex+1)*\blockwidth}, -#1*\rowgap) -- ++(0.6, 0)
+    node[anchor=west, inner sep=0pt] [next];
+}
+
+\begin{document}
+\begin{tikzpicture}
+  \request{1}{sys,user}
+  \request{2}{sys,user,llm,tool}
+  \request{3}{sys,user,llm,tool,llm,user}
+
+  \draw[rikenred, dashed] (20, -0.9) node[above, caption, text=rikenred] {context window limit}
+    -- (20, -3*\rowgap-0.7);
+  \draw[decorate, decoration={brace, amplitude=10pt}, rikenblue]
+    (-3.6, -3*\rowgap-0.6) -- node[left=14pt, heading, rotate=90, anchor=south] {Session}
+    (-3.6, -\rowgap+0.6);
+\end{tikzpicture}
+\end{document}

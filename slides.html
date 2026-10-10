@@ -65,6 +65,25 @@
         <aside class="notes">Stress that the same model behaves differently in different harnesses.</aside>
       </section>
 
+      <section>
+        <h2>Context window = Session</h2>
+        <img class="figure" src="figures/context-window.svg" alt="Each request resends the whole history; the history grows until the context window limit">
+        <div class="equation">
+          <div class="card">
+            <h3>Stateless LLM</h3>
+            <p class="detail">Every request resends<br>the whole history</p>
+          </div>
+          <div class="card">
+            <h3>Session</h3>
+            <p class="detail">History = context<br>New session = empty context</p>
+          </div>
+          <div class="card">
+            <h3>Context window</h3>
+            <p class="detail">Token limit per request<br>Full → compaction / new session</p>
+          </div>
+        </div>
+      </section>
+
       <section class="side-bar">
         <h2>AGENTS.md and Skills</h2>
         <div class="columns">

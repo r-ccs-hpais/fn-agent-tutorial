@@ -170,6 +170,7 @@
 
 .reveal .equation .card h3 {
   color: var(--riken-blue);
+  font-size: 1.1em;
 }
 
 .reveal .equation .card .lead {
@@ -209,4 +210,9 @@
 
 .reveal pre.tree b {
   color: var(--riken-blue);
+}
+
+.reveal img.figure {
+  display: block;
+  margin: 0 auto 0.4em auto;
 }
