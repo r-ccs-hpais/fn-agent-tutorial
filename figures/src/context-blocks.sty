@@ -1,0 +1,22 @@
+\NeedsTeXFormat{LaTeX2e}
+\ProvidesPackage{context-blocks}[2026/10/10 Context blocks shared by the context figures]
+
+\RequirePackage{riken-figure}
+\usetikzlibrary{decorations.pathreplacing}
+
+\newcommand{\blockwidth}{2.6}
+
+% With node contents the node ends right after its options, so "at" must come before them.
+\tikzset{
+  block/.style={draw=rikenblue, minimum width=\blockwidth cm, minimum height=1.1cm,
+                inner sep=2pt, text height=1.4ex, text depth=0pt, font=\rikenSmall, anchor=west},
+  sys/.style={block, fill=rikengray!20, node contents=System},
+  user/.style={block, fill=rikensky!40, node contents=User},
+  llm/.style={block, fill=rikenblue, text=white, node contents=LLM},
+  tool/.style={block, fill=rikengreen!30, node contents=Tool},
+  next/.style={block, dashed, fill=white, node contents=LLM},
+  thinking/.style={block, dashed, fill=rikenblue!15, minimum width=2*\blockwidth cm, node contents=Thinking},
+  brace/.style={decorate, decoration={brace, amplitude=10pt}, rikenblue},
+}
+
+\endinput

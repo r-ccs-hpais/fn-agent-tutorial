@@ -1,0 +1,16 @@
+\documentclass[tikz,border=4pt]{standalone}
+\usepackage{context-blocks}
+
+\begin{document}
+\begin{tikzpicture}
+  \node (sys)      at (0, 0) [sys];
+  \node (user)     [user, right=0pt of sys];
+  \node (thinking) [thinking, right=0.6cm of user];
+  \node (answer)   [llm, node contents=Answer, right=0pt of thinking];
+  \draw[arrow] (user) -- (thinking);
+
+  \draw[brace] (thinking.north west) -- node[above=10pt, heading] {effort} (thinking.north east);
+  \draw[brace] (user.south east) -- node[below=10pt, caption] {context} (sys.south west);
+  \draw[brace] (answer.south east) -- node[below=10pt, caption] {LLM output} (thinking.south west);
+\end{tikzpicture}
+\end{document}

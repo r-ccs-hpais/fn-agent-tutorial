@@ -213,7 +213,7 @@
   color: var(--riken-blue);
 }
 
-.reveal img.figure {
+.reveal .slides section > img.figure {
   display: block;
   margin: 0 auto 0.4em auto;
 }
