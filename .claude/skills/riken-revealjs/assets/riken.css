@@ -245,3 +245,19 @@
   text-align: left;
   font-size: 0.85em;
 }
+
+.reveal table.modes {
+  font-size: 0.6em;
+  margin: 0 auto;
+}
+
+.reveal table.modes th,
+.reveal table.modes td {
+  padding: 0.25em 0.6em;
+  vertical-align: middle;
+}
+
+.reveal table.modes tr.highlight {
+  background: color-mix(in srgb, var(--riken-sky) 25%, white);
+  font-weight: bold;
+}
