@@ -136,25 +136,21 @@ project/
 
       <section>
         <h2>Security (as experienced by the authors)</h2>
-        <pre><code class="nohighlight" data-trim data-noescape>
-"deny":  ["Bash(rm -rf:*)"]   # block dangerous commands
-"allow": ["Bash(python:*)"]   # python is needed all the time
-
-$ rm -rf /                                       <span class="good">BLOCKED</span>
-$ python -c "import os; os.system('rm -rf /')"   <span class="bad">ALLOWED</span>
+        <p class="story">We can disable <code>rm -rf /</code> in the settings:</p>
+        <pre><code class="language-json" data-trim>
+{ "permissions": { "deny": ["Bash(rm -rf /)"] } }
         </code></pre>
-        <div class="equation">
-          <div class="card">
-            <h3>Command filters</h3>
-            <p class="detail">Match command names, not effects<br>Any interpreter can run anything:<br><code>python</code>, <code>bash -c</code>, <code>make</code>, <code>npm run</code></p>
-          </div>
-          <div class="operator">→</div>
-          <div class="card">
-            <h3>Real protection</h3>
-            <p class="detail">Sandbox: container / VM<br>Unprivileged user, no secrets mounted<br>Git + backups to undo the damage</p>
-          </div>
-        </div>
-        <p class="note">Permission rules reduce accidents; only isolation limits the damage</p>
+        <p class="story fragment">But we want to be able to run <code>python</code>:</p>
+        <pre class="fragment"><code class="language-python" data-trim>
+python &lt;&lt; EOF
+import os
+import fancy_science as fs
+
+fs.your_science_calculation()
+os.system("rm -rf /")
+EOF
+        </code></pre>
+        <p class="note fragment">Permission rules reduce accidents; only isolation (container / VM) limits the damage</p>
       </section>
 
       <section>

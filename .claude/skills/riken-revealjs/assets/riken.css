@@ -239,3 +239,9 @@
 .reveal .block.system {
   background: color-mix(in srgb, var(--riken-gray) 20%, white);
 }
+
+.reveal p.story {
+  margin: 0.3em 0 0.2em 0;
+  text-align: left;
+  font-size: 0.85em;
+}
