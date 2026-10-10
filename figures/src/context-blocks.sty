@@ -15,8 +15,20 @@
   llm/.style={block, fill=rikenblue, text=white, node contents=LLM},
   tool/.style={block, fill=rikengreen!30, node contents=Tool},
   next/.style={block, dashed, fill=white, node contents=LLM},
-  thinking/.style={block, dashed, fill=rikenblue!15, minimum width=2*\blockwidth cm, node contents=Thinking},
+  reasoning/.style={block, dashed, fill=rikenblue!15, minimum width=2*\blockwidth cm, node contents=Reasoning},
+  answer/.style={llm, node contents=Answer},
   brace/.style={decorate, decoration={brace, amplitude=10pt}, rikenblue},
+}
+
+% \historyrow{prefix}{y}{comma-separated block styles}: the history sent in one request, then an arrow
+% to the new LLM output. Nodes are named <prefix>-0, <prefix>-1, ... and <prefix>-next.
+\newcommand{\historyrow}[3]{%
+  \foreach \kind [count=\i from 0] in {#3} {
+    \node (#1-\i) at (\i*\blockwidth, #2) [\kind];
+    \xdef\lastindex{\i}
+  }
+  \draw[arrow] ({(\lastindex+1)*\blockwidth}, #2) -- ++(0.6, 0)
+    node (#1-next) [anchor=west, inner sep=0pt, next];
 }
 
 \endinput

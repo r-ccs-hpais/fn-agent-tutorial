@@ -3,14 +3,18 @@
 
 \begin{document}
 \begin{tikzpicture}
-  \node (sys)      at (0, 0) [sys];
-  \node (user)     [user, right=0pt of sys];
-  \node (thinking) [thinking, right=0.6cm of user];
-  \node (answer)   [llm, node contents=Answer, right=0pt of thinking];
-  \draw[arrow] (user) -- (thinking);
+  \historyrow{row}{0}{sys,user,llm,tool,llm,user}
 
-  \draw[brace] (thinking.north west) -- node[above=10pt, heading] {effort} (thinking.north east);
-  \draw[brace] (user.south east) -- node[below=10pt, caption] {context} (sys.south west);
-  \draw[brace] (answer.south east) -- node[below=10pt, caption] {LLM output} (thinking.south west);
+  % Earlier LLM blocks in the history: answers only.
+  \draw[rikengray] (row-2.south) -- ++(0, -0.5)
+    node[below, caption] {earlier answer, reasoning dropped};
+
+  % The new LLM output, expanded: reasoning + answer; effort controls the reasoning.
+  \node (reasoning) at ([xshift=-1.6cm, yshift=-1.5cm]row-next.south east) [reasoning, anchor=north east];
+  \node (answer) [answer, right=0pt of reasoning];
+  \draw[rikengray, dashed] (row-next.south west) -- (reasoning.north west);
+  \draw[rikengray, dashed] (row-next.south east) -- (answer.north east);
+  \draw[brace] (reasoning.south east) -- node[below=10pt, heading] {effort} (reasoning.south west);
+  \node[caption, anchor=east] at ([xshift=-0.4cm]reasoning.west) {new output};
 \end{tikzpicture}
 \end{document}
