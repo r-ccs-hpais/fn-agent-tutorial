@@ -158,32 +158,6 @@
         </section>
 
         <section>
-          <h2>MCP: Model Context Protocol</h2>
-          <p class="story">An open standard for plugging extra tools into any harness:</p>
-          <pre><code class="language-bash" data-trim>
-  # local server (stdio)
-  claude mcp add playwright -- npx @playwright/mcp@latest
-  # remote server (HTTP)
-  claude mcp add --transport http github https://api.githubcopilot.com/mcp/
-          </code></pre>
-          <div class="equation">
-            <div class="card">
-              <h3>What</h3>
-              <p class="detail">Server exposes tools + data<br>LLM sees them as tools<br>Local or remote</p>
-            </div>
-            <div class="card">
-              <h3>Examples</h3>
-              <p class="detail">Browser (Playwright), GitHub<br>Databases, issue trackers, chat<br>Documentation search</p>
-            </div>
-            <div class="card">
-              <h3>Costs</h3>
-              <p class="detail">Tool lists fill the context<br>Third-party code<br>Outputs can inject prompts</p>
-            </div>
-          </div>
-          <p class="note">Project config: <code>.mcp.json</code> (Claude Code), <code>opencode.json</code> (OpenCode) · often a CLI tool + skill is enough</p>
-        </section>
-
-        <section>
           <h2>Custom tools in OpenCode (no MCP)</h2>
           <p class="story"><code>.opencode/tools/wordcount.ts</code> defines a tool named <code>wordcount</code>:</p>
           <pre><code class="language-typescript" data-trim>
@@ -208,6 +182,59 @@
             </div>
           </div>
           <p class="note">Claude Code has no equivalent: custom tools only via MCP (or a skill that wraps a script)</p>
+        </section>
+
+        <section>
+          <h2>Custom tools in Emacs gptel</h2>
+          <p class="story">A tool is an Emacs Lisp function plus a description for the LLM:</p>
+          <pre><code class="language-lisp" data-trim>
+  (gptel-make-tool
+   :name "read_buffer"
+   :description "Return the contents of an Emacs buffer"
+   :args (list '(:name "buffer" :type string
+                 :description "the buffer name"))
+   :function (lambda (buffer)
+               (with-current-buffer buffer (buffer-string)))
+   :category "emacs"
+   :confirm t)   ; ask before running
+          </code></pre>
+          <div class="equation">
+            <div class="card">
+              <h3>Same recipe</h3>
+              <p class="detail">Name, description, args, function<br>Enable per chat in <code>gptel-menu</code></p>
+            </div>
+            <div class="card">
+              <h3>Why it matters</h3>
+              <p class="detail">Runs inside Emacs: buffers, projects, org<br>Any provider: Claude, OpenAI, Ollama…</p>
+            </div>
+          </div>
+          <p class="note">Harness-native tools are a few lines of code; MCP is the portable version of the same idea</p>
+        </section>
+
+        <section>
+          <h2>MCP: Model Context Protocol</h2>
+          <p class="story">An open standard for plugging extra tools into any harness:</p>
+          <pre><code class="language-bash" data-trim>
+  # local server (stdio)
+  claude mcp add playwright -- npx @playwright/mcp@latest
+  # remote server (HTTP)
+  claude mcp add --transport http github https://api.githubcopilot.com/mcp/
+          </code></pre>
+          <div class="equation">
+            <div class="card">
+              <h3>What</h3>
+              <p class="detail">Server exposes tools + data<br>LLM sees them as tools<br>Local or remote</p>
+            </div>
+            <div class="card">
+              <h3>Examples</h3>
+              <p class="detail">Browser (Playwright), GitHub<br>Databases, issue trackers, chat<br>Documentation search</p>
+            </div>
+            <div class="card">
+              <h3>Costs</h3>
+              <p class="detail">Tool lists fill the context<br>Third-party code<br>Outputs can inject prompts</p>
+            </div>
+          </div>
+          <p class="note">Project config: <code>.mcp.json</code> (Claude Code), <code>opencode.json</code> (OpenCode) · often a CLI tool + skill is enough</p>
         </section>
       </section>
 
