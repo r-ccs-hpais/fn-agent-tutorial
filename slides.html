@@ -26,212 +26,214 @@
         </div>
       </section>
 
-      <section class="section-slide">
-        <h1>Concepts</h1>
-      </section>
-
       <section>
-        <h2>The agent loop</h2>
-        <div class="columns figures">
-          <img src="figures/chat-loop.svg" alt="Chat: user and LLM exchange prompts and responses">
-          <img src="figures/agent-loop.svg" alt="Agent: the harness sits between user, LLM and tools">
-        </div>
-      </section>
+        <section class="section-slide">
+          <h1>Concepts</h1>
+        </section>
 
-      <section>
-        <h2>Model + Harness = Agent</h2>
-        <div class="equation">
-          <div class="card">
-            <h3>Model</h3>
-            <p class="lead">The LLM</p>
-            <p class="detail">Text in, text out<br>Stateless, cannot act</p>
-            <p class="examples">e.g. Claude Opus, GPT, Gemini, Qwen, Llama</p>
+        <section>
+          <h2>The agent loop</h2>
+          <div class="columns figures">
+            <img src="figures/chat-loop.svg" alt="Chat: user and LLM exchange prompts and responses">
+            <img src="figures/agent-loop.svg" alt="Agent: the harness sits between user, LLM and tools">
           </div>
-          <div class="operator">+</div>
-          <div class="card">
-            <h3>Harness</h3>
-            <p class="lead">Runs the loop</p>
-            <p class="detail">Provides tools and permissions<br>Loads context and skills</p>
-            <p class="examples">e.g. Claude Code, Codex CLI, OpenCode, Aider</p>
-          </div>
-          <div class="operator">=</div>
-          <div class="card">
-            <h3>Agent</h3>
-            <p class="lead">LLM in a loop</p>
-            <p class="detail">Decides next action<br>Calls tools</p>
-            <p class="examples">e.g. Claude Code + Opus, Codex CLI + GPT</p>
-          </div>
-        </div>
-        <aside class="notes">Stress that the same model behaves differently in different harnesses.</aside>
-      </section>
+        </section>
 
-      <section>
-        <h2>Context window = Session</h2>
-        <p class="note"><span class="block system">System</span> = System Prompt (defined by the harness) + <code>AGENTS.md</code></p>
-        <img class="figure" src="figures/context-window.svg" alt="Each request resends the whole history; the history grows until the context window limit">
-        <div class="equation">
-          <div class="card">
-            <h3>Stateless LLM</h3>
-            <p class="detail">Every request resends<br>the whole history</p>
+        <section>
+          <h2>Model + Harness = Agent</h2>
+          <div class="equation">
+            <div class="card">
+              <h3>Model</h3>
+              <p class="lead">The LLM</p>
+              <p class="detail">Text in, text out<br>Stateless, cannot act</p>
+              <p class="examples">e.g. Claude Opus, GPT, Gemini, Qwen, Llama</p>
+            </div>
+            <div class="operator">+</div>
+            <div class="card">
+              <h3>Harness</h3>
+              <p class="lead">Runs the loop</p>
+              <p class="detail">Provides tools and permissions<br>Loads context and skills</p>
+              <p class="examples">e.g. Claude Code, Codex CLI, OpenCode, Aider</p>
+            </div>
+            <div class="operator">=</div>
+            <div class="card">
+              <h3>Agent</h3>
+              <p class="lead">LLM in a loop</p>
+              <p class="detail">Decides next action<br>Calls tools</p>
+              <p class="examples">e.g. Claude Code + Opus, Codex CLI + GPT</p>
+            </div>
           </div>
-          <div class="card">
-            <h3>Session</h3>
-            <p class="detail">History = context<br>New session = empty context</p>
-          </div>
-          <div class="card">
-            <h3>Context window</h3>
-            <p class="detail">Token limit per request<br>Full → compaction / new session</p>
-          </div>
-        </div>
-        <p class="note">Too little context → guessing <span class="bad">(BAD)</span><br>Too much context → early instructions get diluted <span class="bad">(BAD)</span><br>Goal: just enough, relevant context <span class="good">(GOOD)</span></p>
-      </section>
+          <aside class="notes">Stress that the same model behaves differently in different harnesses.</aside>
+        </section>
 
-      <section class="side-bar">
-        <h2>AGENTS.md and Skills</h2>
-        <div class="columns">
-          <pre class="tree"><code class="nohighlight" data-trim data-noescape>
-project/
-├── <b>AGENTS.md</b>
-└── <b>.agents/</b>
-    └── skills/
-        └── riken-revealjs/
-            ├── <b>SKILL.md</b>
-            ├── assets/
-            └── scripts/
+        <section>
+          <h2>Context window = Session</h2>
+          <p class="note"><span class="block system">System</span> = System Prompt (defined by the harness) + <code>AGENTS.md</code></p>
+          <img class="figure" src="figures/context-window.svg" alt="Each request resends the whole history; the history grows until the context window limit">
+          <div class="equation">
+            <div class="card">
+              <h3>Stateless LLM</h3>
+              <p class="detail">Every request resends<br>the whole history</p>
+            </div>
+            <div class="card">
+              <h3>Session</h3>
+              <p class="detail">History = context<br>New session = empty context</p>
+            </div>
+            <div class="card">
+              <h3>Context window</h3>
+              <p class="detail">Token limit per request<br>Full → compaction / new session</p>
+            </div>
+          </div>
+          <p class="note">Too little context → guessing <span class="bad">(BAD)</span><br>Too much context → early instructions get diluted <span class="bad">(BAD)</span><br>Goal: just enough, relevant context <span class="good">(GOOD)</span></p>
+        </section>
+
+        <section class="side-bar">
+          <h2>AGENTS.md and Skills</h2>
+          <div class="columns">
+            <pre class="tree"><code class="nohighlight" data-trim data-noescape>
+  project/
+  ├── <b>AGENTS.md</b>
+  └── <b>.agents/</b>
+      └── skills/
+          └── riken-revealjs/
+              ├── <b>SKILL.md</b>
+              ├── assets/
+              └── scripts/
+            </code></pre>
+            <div class="equation stacked">
+              <div class="card">
+                <h3>AGENTS.md</h3>
+                <p class="lead">Project instructions</p>
+                <p class="detail">Always loaded into the context<br>Conventions, commands, rules</p>
+              </div>
+              <div class="card">
+                <h3>Skills</h3>
+                <p class="lead">Know-how, loaded on demand</p>
+                <p class="detail">SKILL.md frontmatter: <code>name</code>, <code>description</code><br>Loaded when the description matches<br>Bundles assets: templates, CSS, scripts</p>
+              </div>
+            </div>
+          </div>
+          <p class="note">User level (all projects): <code>~/.agents/AGENTS.md</code> and <code>~/.agents/skills/</code></p>
+          <p class="note">Claude Code uses <code>CLAUDE.md</code> and <code>.claude/</code> instead of <code>AGENTS.md</code> and <code>.agents/</code></p>
+        </section>
+
+        <section>
+          <h2>Security (as told by the LLMs)</h2>
+          <div class="equation">
+            <div class="card">
+              <h3>Risks</h3>
+              <p class="lead">Acts with your permissions</p>
+              <p class="detail">Destructive commands: <code>rm -rf</code>, force push<br>Prompt injection: files, web, tool output<br>Leaked secrets: <code>.env</code>, SSH keys, tokens<br>Supply chain: packages, MCP servers, skills</p>
+            </div>
+            <div class="operator">→</div>
+            <div class="card">
+              <h3>Mitigations</h3>
+              <p class="lead">Limit what it can do</p>
+              <p class="detail">Permission prompts and allowlists<br>Sandbox / container, no production access<br>Work on a git branch, review every diff<br>Keep secrets out of the repo and the context</p>
+            </div>
+          </div>
+          <p class="note">Treat the agent like a new colleague with shell access: trust, but verify</p>
+        </section>
+
+        <section>
+          <h2>Security (as experienced by the authors)</h2>
+          <p class="story">We can disable <code>rm -rf /</code> in <code>.claude/settings.json</code>:</p>
+          <pre><code class="language-json" data-trim>
+  { "permissions": { "deny": ["Bash(rm -rf /)"] } }
           </code></pre>
-          <div class="equation stacked">
+          <p class="story fragment">But we want to be able to run <code>python</code>:</p>
+          <pre class="fragment"><code class="nohighlight" data-trim data-noescape>
+  python &lt;&lt; EOF
+  import os
+  import fancy_science as fs
+
+  fs.your_science_calculation()
+  <span class="fragment">os.system("rm -rf /")</span>
+  EOF
+          </code></pre>
+          <p class="note fragment">Permission rules reduce accidents; only isolation (container / VM) limits the damage</p>
+        </section>
+
+        <section>
+          <h2>Claude Code modes</h2>
+          <table class="compact">
+            <thead><tr><th>Mode</th><th>What it does</th><th>Use for</th></tr></thead>
+            <tbody>
+              <tr class="danger-0"><td>Plan<br><code>plan</code></td><td>Reads and explores, writes a plan; no edits until you approve</td><td>Before changing anything</td></tr>
+              <tr class="danger-0"><td>Manual<br><code>default</code></td><td>Asks before edits and commands</td><td>Sensitive work</td></tr>
+              <tr class="danger-1"><td>Don't ask<br><code>dontAsk</code></td><td>Only pre-approved tools; the rest is denied</td><td>CI, scripts</td></tr>
+              <tr class="danger-1"><td>Accept edits<br><code>acceptEdits</code></td><td>Edits files without asking</td><td>Iterating on reviewed code</td></tr>
+              <tr class="danger-2"><td>Auto<br><code>auto</code></td><td>Everything; a classifier model checks each action</td><td>Long tasks, fewer prompts</td></tr>
+              <tr class="danger-3"><td>Bypass<br><code>bypassPermissions</code></td><td>Everything, no checks</td><td>Isolated containers / VMs only</td></tr>
+            </tbody>
+          </table>
+          <p class="note">Row color = danger level: green (safe) → red (dangerous)<br><code>Shift+Tab</code> cycles auto → manual → accept edits → plan<br><code>/plan</code> for one prompt · <code>claude --permission-mode plan</code> at startup</p>
+          <p class="note">Claude Code is just an example: other harnesses have similar modes (e.g. OpenCode: Plan / Build)</p>
+        </section>
+
+        <section>
+          <h2>Effort</h2>
+          <p class="story">How much the model reasons per step: faster and cheaper ↔ deeper reasoning</p>
+          <img class="figure" src="figures/effort.svg" alt="One request: the history is resent; earlier LLM answers have no reasoning, the new LLM output is reasoning + answer; effort controls the reasoning">
+          <table class="compact">
+            <thead><tr><th>Level</th><th>Use for</th></tr></thead>
+            <tbody>
+              <tr class="effort-0"><td><code>low</code></td><td>Quick changes you review: brainstorming, renames</td></tr>
+              <tr class="effort-1"><td><code>medium</code></td><td>Everyday work with a clear scope (default on newest models)</td></tr>
+              <tr class="effort-2"><td><code>high</code></td><td>Bug fixes, edge cases, verification matters</td></tr>
+              <tr class="effort-3"><td><code>xhigh</code></td><td>Deeper reasoning, more tokens</td></tr>
+              <tr class="effort-4"><td><code>max</code></td><td>Hard problems worked through alone; may overthink</td></tr>
+            </tbody>
+          </table>
+          <p class="note"><code>/effort high</code> · <code>claude --effort high</code><br><code>ultrathink</code> in a prompt → deeper reasoning for that turn only<br>Other harnesses have the same knob, often called "reasoning effort"</p>
+        </section>
+
+        <section>
+          <h2>MCP: Model Context Protocol</h2>
+          <p class="story">An open standard for plugging extra tools into any harness:</p>
+          <pre><code class="language-bash" data-trim>
+  # local server (stdio)
+  claude mcp add playwright -- npx @playwright/mcp@latest
+  # remote server (HTTP)
+  claude mcp add --transport http github https://api.githubcopilot.com/mcp/
+          </code></pre>
+          <div class="equation">
             <div class="card">
-              <h3>AGENTS.md</h3>
-              <p class="lead">Project instructions</p>
-              <p class="detail">Always loaded into the context<br>Conventions, commands, rules</p>
+              <h3>What</h3>
+              <p class="detail">Server exposes tools + data<br>LLM sees them as tools<br>Local or remote</p>
             </div>
             <div class="card">
-              <h3>Skills</h3>
-              <p class="lead">Know-how, loaded on demand</p>
-              <p class="detail">SKILL.md frontmatter: <code>name</code>, <code>description</code><br>Loaded when the description matches<br>Bundles assets: templates, CSS, scripts</p>
+              <h3>Examples</h3>
+              <p class="detail">Browser (Playwright), GitHub<br>Databases, issue trackers, chat<br>Documentation search</p>
+            </div>
+            <div class="card">
+              <h3>Costs</h3>
+              <p class="detail">Tool lists fill the context<br>Third-party code<br>Outputs can inject prompts</p>
             </div>
           </div>
-        </div>
-        <p class="note">User level (all projects): <code>~/.agents/AGENTS.md</code> and <code>~/.agents/skills/</code></p>
-        <p class="note">Claude Code uses <code>CLAUDE.md</code> and <code>.claude/</code> instead of <code>AGENTS.md</code> and <code>.agents/</code></p>
-      </section>
+          <p class="note">Project config: <code>.mcp.json</code> (Claude Code), <code>opencode.json</code> (OpenCode) · often a CLI tool + skill is enough</p>
+        </section>
 
-      <section>
-        <h2>Security (as told by the LLMs)</h2>
-        <div class="equation">
-          <div class="card">
-            <h3>Risks</h3>
-            <p class="lead">Acts with your permissions</p>
-            <p class="detail">Destructive commands: <code>rm -rf</code>, force push<br>Prompt injection: files, web, tool output<br>Leaked secrets: <code>.env</code>, SSH keys, tokens<br>Supply chain: packages, MCP servers, skills</p>
+        <section>
+          <h2>OpenCode</h2>
+          <pre><code class="language-bash" data-trim>
+  curl -fsSL https://opencode.ai/install | bash
+  cd project && opencode
+  /init   # writes AGENTS.md
+  Tab     # switch Plan ↔ Build
+          </code></pre>
+          <div class="equation">
+            <div class="card">
+              <h3>Open-source harness</h3>
+              <p class="detail">Terminal UI, desktop app, IDE extension<br>Any LLM provider (bring your API key)<br>Plan agent (read-only) / Build agent</p>
+            </div>
+            <div class="card">
+              <h3>Compatible</h3>
+              <p class="detail"><code>AGENTS.md</code> (<code>CLAUDE.md</code> as fallback)<br>Skills: <code>.opencode/</code>, <code>.agents/</code>, <code>.claude/</code><br>MCP servers, LSP</p>
+            </div>
           </div>
-          <div class="operator">→</div>
-          <div class="card">
-            <h3>Mitigations</h3>
-            <p class="lead">Limit what it can do</p>
-            <p class="detail">Permission prompts and allowlists<br>Sandbox / container, no production access<br>Work on a git branch, review every diff<br>Keep secrets out of the repo and the context</p>
-          </div>
-        </div>
-        <p class="note">Treat the agent like a new colleague with shell access: trust, but verify</p>
-      </section>
-
-      <section>
-        <h2>Security (as experienced by the authors)</h2>
-        <p class="story">We can disable <code>rm -rf /</code> in <code>.claude/settings.json</code>:</p>
-        <pre><code class="language-json" data-trim>
-{ "permissions": { "deny": ["Bash(rm -rf /)"] } }
-        </code></pre>
-        <p class="story fragment">But we want to be able to run <code>python</code>:</p>
-        <pre class="fragment"><code class="nohighlight" data-trim data-noescape>
-python &lt;&lt; EOF
-import os
-import fancy_science as fs
-
-fs.your_science_calculation()
-<span class="fragment">os.system("rm -rf /")</span>
-EOF
-        </code></pre>
-        <p class="note fragment">Permission rules reduce accidents; only isolation (container / VM) limits the damage</p>
-      </section>
-
-      <section>
-        <h2>Claude Code modes</h2>
-        <table class="compact">
-          <thead><tr><th>Mode</th><th>What it does</th><th>Use for</th></tr></thead>
-          <tbody>
-            <tr class="danger-0"><td>Plan<br><code>plan</code></td><td>Reads and explores, writes a plan; no edits until you approve</td><td>Before changing anything</td></tr>
-            <tr class="danger-0"><td>Manual<br><code>default</code></td><td>Asks before edits and commands</td><td>Sensitive work</td></tr>
-            <tr class="danger-1"><td>Don't ask<br><code>dontAsk</code></td><td>Only pre-approved tools; the rest is denied</td><td>CI, scripts</td></tr>
-            <tr class="danger-1"><td>Accept edits<br><code>acceptEdits</code></td><td>Edits files without asking</td><td>Iterating on reviewed code</td></tr>
-            <tr class="danger-2"><td>Auto<br><code>auto</code></td><td>Everything; a classifier model checks each action</td><td>Long tasks, fewer prompts</td></tr>
-            <tr class="danger-3"><td>Bypass<br><code>bypassPermissions</code></td><td>Everything, no checks</td><td>Isolated containers / VMs only</td></tr>
-          </tbody>
-        </table>
-        <p class="note">Row color = danger level: green (safe) → red (dangerous)<br><code>Shift+Tab</code> cycles auto → manual → accept edits → plan<br><code>/plan</code> for one prompt · <code>claude --permission-mode plan</code> at startup</p>
-        <p class="note">Claude Code is just an example: other harnesses have similar modes (e.g. OpenCode: Plan / Build)</p>
-      </section>
-
-      <section>
-        <h2>Effort</h2>
-        <p class="story">How much the model reasons per step: faster and cheaper ↔ deeper reasoning</p>
-        <img class="figure" src="figures/effort.svg" alt="One request: the history is resent; earlier LLM answers have no reasoning, the new LLM output is reasoning + answer; effort controls the reasoning">
-        <table class="compact">
-          <thead><tr><th>Level</th><th>Use for</th></tr></thead>
-          <tbody>
-            <tr class="effort-0"><td><code>low</code></td><td>Quick changes you review: brainstorming, renames</td></tr>
-            <tr class="effort-1"><td><code>medium</code></td><td>Everyday work with a clear scope (default on newest models)</td></tr>
-            <tr class="effort-2"><td><code>high</code></td><td>Bug fixes, edge cases, verification matters</td></tr>
-            <tr class="effort-3"><td><code>xhigh</code></td><td>Deeper reasoning, more tokens</td></tr>
-            <tr class="effort-4"><td><code>max</code></td><td>Hard problems worked through alone; may overthink</td></tr>
-          </tbody>
-        </table>
-        <p class="note"><code>/effort high</code> · <code>claude --effort high</code><br><code>ultrathink</code> in a prompt → deeper reasoning for that turn only<br>Other harnesses have the same knob, often called "reasoning effort"</p>
-      </section>
-
-      <section>
-        <h2>MCP: Model Context Protocol</h2>
-        <p class="story">An open standard for plugging extra tools into any harness:</p>
-        <pre><code class="language-bash" data-trim>
-# local server (stdio)
-claude mcp add playwright -- npx @playwright/mcp@latest
-# remote server (HTTP)
-claude mcp add --transport http github https://api.githubcopilot.com/mcp/
-        </code></pre>
-        <div class="equation">
-          <div class="card">
-            <h3>What</h3>
-            <p class="detail">Server exposes tools + data<br>LLM sees them as tools<br>Local or remote</p>
-          </div>
-          <div class="card">
-            <h3>Examples</h3>
-            <p class="detail">Browser (Playwright), GitHub<br>Databases, issue trackers, chat<br>Documentation search</p>
-          </div>
-          <div class="card">
-            <h3>Costs</h3>
-            <p class="detail">Tool lists fill the context<br>Third-party code<br>Outputs can inject prompts</p>
-          </div>
-        </div>
-        <p class="note">Project config: <code>.mcp.json</code> (Claude Code), <code>opencode.json</code> (OpenCode) · often a CLI tool + skill is enough</p>
-      </section>
-
-      <section>
-        <h2>OpenCode</h2>
-        <pre><code class="language-bash" data-trim>
-curl -fsSL https://opencode.ai/install | bash
-cd project && opencode
-/init   # writes AGENTS.md
-Tab     # switch Plan ↔ Build
-        </code></pre>
-        <div class="equation">
-          <div class="card">
-            <h3>Open-source harness</h3>
-            <p class="detail">Terminal UI, desktop app, IDE extension<br>Any LLM provider (bring your API key)<br>Plan agent (read-only) / Build agent</p>
-          </div>
-          <div class="card">
-            <h3>Compatible</h3>
-            <p class="detail"><code>AGENTS.md</code> (<code>CLAUDE.md</code> as fallback)<br>Skills: <code>.opencode/</code>, <code>.agents/</code>, <code>.claude/</code><br>MCP servers, LSP</p>
-          </div>
-        </div>
-        <p class="note">The same <code>AGENTS.md</code> and skills work across harnesses</p>
+          <p class="note">The same <code>AGENTS.md</code> and skills work across harnesses</p>
+        </section>
       </section>
 
       <section class="title-slide">
