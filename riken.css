@@ -280,3 +280,8 @@
   text-align: center;
   margin: 0.1em 0;
 }
+
+/* highlight.js theme adds 1em padding; keep reveal's compact code blocks */
+.reveal pre code.hljs {
+  padding: 5px;
+}
