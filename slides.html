@@ -219,6 +219,22 @@
           </code></pre>
           <p class="note fragment">Permission rules reduce accidents; only isolation (container / VM) limits the damage</p>
         </section>
+
+        <section>
+          <h2>Security (the trust prompt)</h2>
+          <p class="story">Starting Claude Code in a project folder:</p>
+          <pre><code class="nohighlight" data-trim data-noescape>
+  Do you trust the files in this folder?  /home/vatai/code/fn-agent-tutorial
+  Claude Code may read files in this folder. Reading untrusted
+  files may lead Claude Code to behave in unexpected ways.
+  ❯ 1. Yes, proceed
+    2. No, exit
+          </code></pre>
+          <p class="story fragment">So the agent can only touch <code>fn-agent-tutorial/</code>, right?</p>
+          <p class="verdict fragment">WRONG!</p>
+          <p class="story fragment">The harness runs as <em>you</em>: it can read and write everything you can, e.g. <code>~/.ssh/id_ed25519</code>, <code>~/.aws/credentials</code>, <code>~/.bashrc</code></p>
+          <p class="note fragment">The prompt is about trusting the <em>folder's files</em> (prompt injection), not about restricting the agent</p>
+        </section>
       </section>
 
       <section>
