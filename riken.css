@@ -34,7 +34,7 @@
   text-align: center;
 }
 
-.reveal .slides section > :not(h2):not(aside) {
+.reveal .slides section > :not(h2):not(aside):not(section) {
   margin-left: 67px;
   margin-right: 67px;
 }
