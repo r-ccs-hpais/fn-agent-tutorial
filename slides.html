@@ -176,27 +176,6 @@
           </div>
           <p class="note">Project config: <code>.mcp.json</code> (Claude Code), <code>opencode.json</code> (OpenCode) · often a CLI tool + skill is enough</p>
         </section>
-
-        <section>
-          <h2>OpenCode</h2>
-          <pre><code class="language-bash" data-trim>
-  curl -fsSL https://opencode.ai/install | bash
-  cd project && opencode
-  /init   # writes AGENTS.md
-  Tab     # switch Plan ↔ Build
-          </code></pre>
-          <div class="equation">
-            <div class="card">
-              <h3>Open-source harness</h3>
-              <p class="detail">Terminal UI, desktop app, IDE extension<br>Any LLM provider (bring your API key)<br>Plan agent (read-only) / Build agent</p>
-            </div>
-            <div class="card">
-              <h3>Compatible</h3>
-              <p class="detail"><code>AGENTS.md</code> (<code>CLAUDE.md</code> as fallback)<br>Skills: <code>.opencode/</code>, <code>.agents/</code>, <code>.claude/</code><br>MCP servers, LSP</p>
-            </div>
-          </div>
-          <p class="note">The same <code>AGENTS.md</code> and skills work across harnesses</p>
-        </section>
       </section>
 
       <section>
@@ -239,6 +218,33 @@
   EOF
           </code></pre>
           <p class="note fragment">Permission rules reduce accidents; only isolation (container / VM) limits the damage</p>
+        </section>
+      </section>
+
+      <section>
+        <section class="section-slide">
+          <h1>RiVault</h1>
+        </section>
+
+        <section>
+          <h2>OpenCode</h2>
+          <pre><code class="language-bash" data-trim>
+  curl -fsSL https://opencode.ai/install | bash
+  cd project && opencode
+  /init   # writes AGENTS.md
+  Tab     # switch Plan ↔ Build
+          </code></pre>
+          <div class="equation">
+            <div class="card">
+              <h3>Open-source harness</h3>
+              <p class="detail">Terminal UI, desktop app, IDE extension<br>Any LLM provider (bring your API key)<br>Plan agent (read-only) / Build agent</p>
+            </div>
+            <div class="card">
+              <h3>Compatible</h3>
+              <p class="detail"><code>AGENTS.md</code> (<code>CLAUDE.md</code> as fallback)<br>Skills: <code>.opencode/</code>, <code>.agents/</code>, <code>.claude/</code><br>MCP servers, LSP</p>
+            </div>
+          </div>
+          <p class="note">The same <code>AGENTS.md</code> and skills work across harnesses</p>
         </section>
       </section>
 
