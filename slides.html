@@ -236,6 +236,33 @@
         </section>
 
         <section>
+          <h2>wordcount as an MCP server (Python, FastMCP)</h2>
+          <p class="story"><code>wc_mcp.py</code>: name, description and args come from the function itself:</p>
+          <pre><code class="language-python" data-trim>
+  from mcp.server.fastmcp import FastMCP
+  mcp = FastMCP("wordcount")
+
+  @mcp.tool()
+  def wordcount(path: str) -> int:
+      """Count words in a file"""
+      return len(open(path).read().split())
+
+  mcp.run()   # stdio: the harness starts it as a subprocess
+          </code></pre>
+          <div class="equation">
+            <div class="card">
+              <h3>What the LLM sees</h3>
+              <p class="detail">Name (<code>wordcount</code>, the function name)<br>Description: docstring; args: type hints</p>
+            </div>
+            <div class="card">
+              <h3>Register once per harness</h3>
+              <p class="detail"><code>claude mcp add wc -- python wc_mcp.py</code><br>OpenCode: <code>opencode.json</code>; gptel: <code>mcp.el</code></p>
+            </div>
+          </div>
+          <p class="note">Same tool, every harness: the server is the portable unit</p>
+        </section>
+
+        <section>
           <h2>MCP: Model Context Protocol</h2>
           <p class="story">An open standard for plugging extra tools into any harness:</p>
           <pre><code class="language-bash" data-trim>
