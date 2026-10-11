@@ -150,6 +150,12 @@
           </table>
           <p class="note"><code>/effort high</code> · <code>claude --effort high</code><br><code>ultrathink</code> in a prompt → deeper reasoning for that turn only<br>Other harnesses have the same knob, often called "reasoning effort"</p>
         </section>
+      </section>
+
+      <section>
+        <section class="section-slide">
+          <h1>Tools/MCPs</h1>
+        </section>
 
         <section>
           <h2>MCP: Model Context Protocol</h2>
@@ -175,6 +181,33 @@
             </div>
           </div>
           <p class="note">Project config: <code>.mcp.json</code> (Claude Code), <code>opencode.json</code> (OpenCode) · often a CLI tool + skill is enough</p>
+        </section>
+
+        <section>
+          <h2>Custom tools in OpenCode (no MCP)</h2>
+          <p class="story"><code>.opencode/tools/wordcount.ts</code> defines a tool named <code>wordcount</code>:</p>
+          <pre><code class="language-typescript" data-trim>
+  import { tool } from "@opencode-ai/plugin"
+  export default tool({
+    description: "Count words in a file",
+    args: { path: tool.schema.string().describe("file path") },
+    async execute({ path }) {
+      const text = await Bun.file(path).text()
+      return String(text.split(/\s+/).filter(Boolean).length)
+    },
+  })
+          </code></pre>
+          <div class="equation">
+            <div class="card">
+              <h3>What the LLM sees</h3>
+              <p class="detail">Name, description, argument schema<br>Same as an MCP tool, no server needed</p>
+            </div>
+            <div class="card">
+              <h3>Where it lives</h3>
+              <p class="detail"><code>.opencode/tools/</code> (project)<br><code>~/.config/opencode/tools/</code> (global)</p>
+            </div>
+          </div>
+          <p class="note">Claude Code has no equivalent: custom tools only via MCP (or a skill that wraps a script)</p>
         </section>
       </section>
 
@@ -261,33 +294,6 @@
             </div>
           </div>
           <p class="note">The same <code>AGENTS.md</code> and skills work across harnesses</p>
-        </section>
-
-        <section>
-          <h2>Custom tools in OpenCode (no MCP)</h2>
-          <p class="story"><code>.opencode/tools/wordcount.ts</code> defines a tool named <code>wordcount</code>:</p>
-          <pre><code class="language-typescript" data-trim>
-  import { tool } from "@opencode-ai/plugin"
-  export default tool({
-    description: "Count words in a file",
-    args: { path: tool.schema.string().describe("file path") },
-    async execute({ path }) {
-      const text = await Bun.file(path).text()
-      return String(text.split(/\s+/).filter(Boolean).length)
-    },
-  })
-          </code></pre>
-          <div class="equation">
-            <div class="card">
-              <h3>What the LLM sees</h3>
-              <p class="detail">Name, description, argument schema<br>Same as an MCP tool, no server needed</p>
-            </div>
-            <div class="card">
-              <h3>Where it lives</h3>
-              <p class="detail"><code>.opencode/tools/</code> (project)<br><code>~/.config/opencode/tools/</code> (global)</p>
-            </div>
-          </div>
-          <p class="note">Claude Code has no equivalent: custom tools only via MCP (or a skill that wraps a script)</p>
         </section>
       </section>
 
