@@ -174,7 +174,7 @@
           <div class="equation">
             <div class="card">
               <h3>What the LLM sees</h3>
-              <p class="detail">Name, description, argument schema<br>Same as an MCP tool, no server needed</p>
+              <p class="detail">Name (<code>wordcount</code>, from the file name), description, args<br>Same as an MCP tool, no server needed</p>
             </div>
             <div class="card">
               <h3>Where it lives</h3>
@@ -189,19 +189,19 @@
           <p class="story">A tool is an Emacs Lisp function plus a description for the LLM:</p>
           <pre><code class="language-lisp" data-trim>
   (gptel-make-tool
-   :name "read_buffer"
-   :description "Return the contents of an Emacs buffer"
-   :args (list '(:name "buffer" :type string
-                 :description "the buffer name"))
-   :function (lambda (buffer)
-               (with-current-buffer buffer (buffer-string)))
-   :category "emacs"
+   :name "wordcount"
+   :description "Count words in a file"
+   :args (list '(:name "path" :type string :description "file path"))
+   :function (lambda (path)
+               (with-temp-buffer
+                 (insert-file-contents path)
+                 (number-to-string (count-words (point-min) (point-max)))))
    :confirm t)   ; ask before running
           </code></pre>
           <div class="equation">
             <div class="card">
               <h3>Same recipe</h3>
-              <p class="detail">Name, description, args, function<br>Enable per chat in <code>gptel-menu</code></p>
+              <p class="detail">Name (<code>wordcount</code>), description, args, function<br>Enable per chat in <code>gptel-menu</code></p>
             </div>
             <div class="card">
               <h3>Why it matters</h3>
