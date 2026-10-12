@@ -369,7 +369,7 @@
           <h2>Security (plan mode)</h2>
           <p class="story">Plan mode: the agent only plans, no edits, so it is safe, right?</p>
           <p class="verdict fragment">WRONG!</p>
-          <p class="story fragment">It still runs read-only commands to explore:</p>
+          <p class="story fragment">It still runs commands it <span class="bad">considers</span> read-only to explore:</p>
           <pre class="fragment"><code class="nohighlight" data-trim data-noescape>
   ● Bash(cat ~/.aws/credentials)
   ● Bash(grep -r "password" ~/)
