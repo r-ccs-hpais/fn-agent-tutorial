@@ -5,11 +5,11 @@ Usage: python tools/build_pptx.py [slides.html] [PPT_BLUE.pptx] [slides.pptx]
 Positions, sizes and colors are measured in the browser (tools/extract_layout.sh),
 so the PPTX follows the HTML layout; fragments are shown in their final state.
 """
+import argparse
 import copy
 import json
 import re
 import subprocess
-import sys
 import tempfile
 from pathlib import Path
 
@@ -41,6 +41,10 @@ ALIGNMENT = {"center": PP_ALIGN.CENTER, "right": PP_ALIGN.RIGHT}
 
 def px(value):
     return Emu(round(value * EMU_PER_PX))
+
+
+def emu_box(rect):
+    return px(rect["x"]), px(rect["y"]), px(rect["w"]), px(rect["h"])
 
 
 def font_size(css_px):
@@ -133,7 +137,16 @@ def style_run(run, style):
     if color is not None:
         font.color.rgb = color
     if style["mono"]:
-        font.name = MONO_FONT
+        use_mono_font(font)
+
+
+def use_mono_font(font):
+    """Also set the East Asian/complex-script fonts: otherwise box-drawing characters (├──) fall back to the
+    template's Japanese font and render full-width."""
+    font.name = MONO_FONT
+    properties = font._rPr
+    for tag in ("a:ea", "a:cs"):
+        SubElement(properties, qn(tag)).set("typeface", MONO_FONT)
 
 
 def paragraphs_of(runs, keep_whitespace):
@@ -183,12 +196,13 @@ def add_text_block(slide, block):
 def add_code_block(slide, block):
     rect = block["rect"]
     if "tree" not in block["classes"]:
-        frame = slide.shapes.add_shape(MSO_SHAPE.RECTANGLE, px(rect["x"]), px(rect["y"]), px(rect["w"]), px(rect["h"]))
+        frame = slide.shapes.add_shape(MSO_SHAPE.RECTANGLE, *emu_box(rect))
         frame.fill.solid()
         frame.fill.fore_color.rgb = css_color(block["background"]) or RGBColor(0xFF, 0xFF, 0xFF)
         frame.line.color.rgb = CODE_BORDER
         frame.shadow.inherit = False
-    box = slide.shapes.add_textbox(px(rect["x"]), px(rect["y"]), px(rect["w"]), px(rect["h"]))
+    box = slide.shapes.add_textbox(0, 0, 0, 0)
+    place(box, rect)
     prepare_frame(box.text_frame, CODE_PADDING_PX)
     box.text_frame.word_wrap = False
     fill_text(box.text_frame, block["runs"], "left", keep_whitespace=True)
@@ -196,7 +210,7 @@ def add_code_block(slide, block):
 
 def add_card(slide, block):
     rect = block["rect"]
-    card = slide.shapes.add_shape(MSO_SHAPE.ROUNDED_RECTANGLE, px(rect["x"]), px(rect["y"]), px(rect["w"]), px(rect["h"]))
+    card = slide.shapes.add_shape(MSO_SHAPE.ROUNDED_RECTANGLE, *emu_box(rect))
     card.adjustments[0] = 12 / min(rect["w"], rect["h"])
     card.fill.solid()
     card.fill.fore_color.rgb = css_color(block["background"])
@@ -212,10 +226,9 @@ def svg_as_png(svg_path, work_dir):
 
 
 def add_image(slide, block, deck_dir, work_dir):
-    rect = block["rect"]
     source = deck_dir / block["src"]
     image = svg_as_png(source, work_dir) if source.suffix == ".svg" else source
-    slide.shapes.add_picture(str(image), px(rect["x"]), px(rect["y"]), px(rect["w"]), px(rect["h"]))
+    slide.shapes.add_picture(str(image), *emu_box(block["rect"]))
 
 
 def style_table_cell(cell, data):
@@ -295,6 +308,14 @@ def build(deck, template, output):
     presentation.save(str(output))
 
 
+def parse_arguments():
+    parser = argparse.ArgumentParser(description=__doc__.splitlines()[0])
+    parser.add_argument("deck", nargs="?", type=Path, default=Path("slides.html"))
+    parser.add_argument("template", nargs="?", type=Path, default=Path("PPT_BLUE.pptx"))
+    parser.add_argument("output", nargs="?", type=Path, default=Path("slides.pptx"))
+    return parser.parse_args()
+
+
 if __name__ == "__main__":
-    arguments = sys.argv[1:] + ["slides.html", "PPT_BLUE.pptx", "slides.pptx"][len(sys.argv) - 1:]
-    build(*(Path(a) for a in arguments))
+    arguments = parse_arguments()
+    build(arguments.deck, arguments.template, arguments.output)
