@@ -478,8 +478,6 @@
                            awk '/api.class2/{print $4}')
   # pass
   export RIVAULT_API_KEY=$(pass show rivault)
-  # nothing stored: paste it (not echoed, not in the shell history)
-  read -rs RIVAULT_API_KEY &amp;&amp; export RIVAULT_API_KEY
           </code></pre>
           <p class="story">Windows (PowerShell):</p>
           <pre><code class="language-powershell" data-trim>
