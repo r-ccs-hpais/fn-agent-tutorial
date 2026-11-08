@@ -428,7 +428,7 @@
   pass insert rivault
   RIVAULT_API_KEY=$(pass show rivault) opencode
           </code></pre>
-          <p class="story"><code>~/.authinfo.gpg</code>: add a key without a plain-text copy:</p>
+          <p class="story">Add the key securely (no plain-text copy) to <code>~/.authinfo.gpg</code>:</p>
           <pre><code class="language-bash" data-trim>
   read -rs KEY   # paste the key: not echoed, not in the shell history
   { gpg -qd ~/.authinfo.gpg 2&gt;/dev/null   # existing entries, if any
