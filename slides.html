@@ -470,6 +470,25 @@
         </section>
 
         <section>
+          <h2>Setting RIVAULT_API_KEY</h2>
+          <p class="story">Export the key in the shell that starts the agent, from where you stored it:</p>
+          <pre><code class="language-bash" data-trim>
+  # ~/.authinfo.gpg
+  export RIVAULT_API_KEY=$(gpg -qd ~/.authinfo.gpg |
+                           awk '/api.class2/{print $4}')
+  # pass
+  export RIVAULT_API_KEY=$(pass show rivault)
+  # nothing stored: paste it (not echoed, not in the shell history)
+  read -rs RIVAULT_API_KEY &amp;&amp; export RIVAULT_API_KEY
+          </code></pre>
+          <p class="story">Windows (PowerShell):</p>
+          <pre><code class="language-powershell" data-trim>
+  $env:RIVAULT_API_KEY = Get-Secret rivault -AsPlainText
+          </code></pre>
+          <p class="story">The following slides assume <code>RIVAULT_API_KEY</code> is set in the agent's shell</p>
+        </section>
+
+        <section>
           <h2>Agent assisted coding with OpenCode</h2>
           <p class="story">Install (<a href="https://opencode.ai">opencode.ai</a>): <code>curl -fsSL https://opencode.ai/install | bash</code></p>
           <p class="story">Configure: put this in<br>&nbsp;&nbsp;project: <code>opencode.json</code> (in the project root)<br>&nbsp;&nbsp;global: <code>~/.config/opencode/opencode.json</code></p>
@@ -483,7 +502,7 @@
           </code></pre>
           <p class="story">Use: start, then <code>/models</code> → <code>rivault/&lt;MODEL NAME&gt;</code></p>
           <pre><code class="language-bash" data-trim>
-  RIVAULT_API_KEY=&lt;YOUR API KEY&gt; opencode
+  opencode
           </code></pre>
           <p class="note">TL;DR · full setup guide: <a href="https://opencode.ai/docs/providers/">opencode.ai/docs/providers</a></p>
         </section>
@@ -500,7 +519,7 @@
           </code></pre>
           <p class="story">Use: start, then <code>Ctrl+L</code> → <code>rivault/&lt;MODEL NAME&gt;</code></p>
           <pre><code class="language-bash" data-trim>
-  RIVAULT_API_KEY=&lt;YOUR API KEY&gt; crush
+  crush
           </code></pre>
           <p class="note"><code>crushrc</code> runs in a shell: only start Crush in folders whose config you reviewed</p>
           <p class="note">TL;DR · full setup guide: <a href="https://github.com/charmbracelet/crush#configuration">github.com/charmbracelet/crush#configuration</a></p>
@@ -516,7 +535,7 @@
           <ul>
             <li>API Provider: OpenAI Compatible</li>
             <li>Base URL: <code>https://api.class2.llm.ai.r-ccs.riken.jp/v1</code></li>
-            <li>API Key: <code>&lt;YOUR API KEY&gt;</code></li>
+            <li>API Key: the value of <code>$RIVAULT_API_KEY</code></li>
             <li>Model ID: <code>&lt;MODEL NAME&gt;</code></li>
           </ul>
           <p class="story">Use: open the Cline panel, describe the task; Plan mode first, then Act</p>
@@ -539,7 +558,7 @@
   }]
           </code></pre>
           <p class="story">Use: Chat view → Agent → pick <code>&lt;MODEL NAME&gt;</code> in the model picker</p>
-          <p class="note">Saved in <code>chatLanguageModels.json</code> · <code>toolCalling: true</code> is needed for agent mode</p>
+          <p class="note">Paste the value of <code>$RIVAULT_API_KEY</code> when VS Code asks for <code>rivaultApiKey</code><br>Saved in <code>chatLanguageModels.json</code> · <code>toolCalling: true</code> is needed for agent mode</p>
           <p class="note">TL;DR · full setup guide: <a href="https://code.visualstudio.com/docs/agent-customization/language-models">code.visualstudio.com/docs/agent-customization/language-models</a></p>
         </section>
 
@@ -552,7 +571,7 @@
           <p class="story">Configure and use: point it at RiVault with environment variables</p>
           <pre><code class="language-bash" data-trim>
   ANTHROPIC_BASE_URL=https://api.class2.llm.ai.r-ccs.riken.jp \
-  ANTHROPIC_AUTH_TOKEN=&lt;YOUR API KEY&gt; \
+  ANTHROPIC_AUTH_TOKEN=$RIVAULT_API_KEY \
   claude --model &lt;MODEL NAME&gt;
           </code></pre>
           <p class="note">No Anthropic account needed: requests go to RiVault, not to Anthropic</p>
