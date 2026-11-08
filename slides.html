@@ -428,9 +428,13 @@
   pass insert rivault
   RIVAULT_API_KEY=$(pass show rivault) opencode
           </code></pre>
-          <p class="story"><code>~/.authinfo.gpg</code>: GPG-encrypted, also used by Emacs; add this line:</p>
-          <pre><code class="nohighlight" data-trim>
-  machine rivault login apikey password &lt;YOUR API KEY&gt;
+          <p class="story"><code>~/.authinfo.gpg</code>: also used by Emacs; add a key without a plain-text copy:</p>
+          <pre><code class="language-bash" data-trim>
+  read -rs KEY   # paste the key: not echoed, not in the shell history
+  { gpg -qd ~/.authinfo.gpg 2&gt;/dev/null   # existing entries, if any
+    echo "machine rivault login apikey password $KEY"; } |
+    gpg -e -r &lt;YOUR GPG KEY ID&gt; -o ~/.authinfo.gpg.new &amp;&amp;
+    mv ~/.authinfo.gpg.new ~/.authinfo.gpg; unset KEY
           </code></pre>
           <p class="story">Use:</p>
           <pre><code class="language-bash" data-trim>
