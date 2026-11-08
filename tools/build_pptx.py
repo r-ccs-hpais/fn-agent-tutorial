@@ -29,6 +29,8 @@ CODE_PADDING_PX = 5
 CODE_BORDER = RGBColor(0xDD, 0xDD, 0xDD)
 FOOTER_GRAY = RGBColor(0x55, 0x55, 0x55)
 TOOLS_DIR = Path(__file__).resolve().parent
+HTML_WHITESPACE_CHARS = " \t\r\n"  # unlike str.strip()/\s, keeps &nbsp; used for indentation
+HTML_WHITESPACE = f"[{HTML_WHITESPACE_CHARS}]+"
 
 LAYOUT_BY_CLASS = {
     "title-slide": "タイトル スライド_入力エリア少",
@@ -156,7 +158,7 @@ def paragraphs_of(runs, keep_whitespace):
         if run.get("br"):
             lines.append([])
             continue
-        text = run["text"] if keep_whitespace else re.sub(r"\s+", " ", run["text"])
+        text = run["text"] if keep_whitespace else re.sub(HTML_WHITESPACE, " ", run["text"])
         for index, piece in enumerate(text.split("\n")):
             if index:
                 lines.append([])
@@ -167,8 +169,8 @@ def paragraphs_of(runs, keep_whitespace):
 def strip_line(line):
     """Drop the whitespace HTML indentation leaves at both ends of a line."""
     if line:
-        line[0] = {**line[0], "text": line[0]["text"].lstrip()}
-        line[-1] = {**line[-1], "text": line[-1]["text"].rstrip()}
+        line[0] = {**line[0], "text": line[0]["text"].lstrip(HTML_WHITESPACE_CHARS)}
+        line[-1] = {**line[-1], "text": line[-1]["text"].rstrip(HTML_WHITESPACE_CHARS)}
     return [run for run in line if run["text"]]
 
 

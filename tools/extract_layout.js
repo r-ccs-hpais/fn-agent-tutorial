@@ -19,9 +19,16 @@ function styleOf(element) {
   };
 }
 
+const NESTED_LIST = "UL, OL";
+
+function skipNestedLists(node) {
+  const isList = node.nodeType === Node.ELEMENT_NODE && node.matches(NESTED_LIST);
+  return isList ? NodeFilter.FILTER_REJECT : NodeFilter.FILTER_ACCEPT;
+}
+
 function runsOf(element) {
   const runs = [];
-  const walker = document.createTreeWalker(element, NodeFilter.SHOW_TEXT | NodeFilter.SHOW_ELEMENT);
+  const walker = document.createTreeWalker(element, NodeFilter.SHOW_TEXT | NodeFilter.SHOW_ELEMENT, skipNestedLists);
   for (let node = walker.nextNode(); node; node = walker.nextNode()) {
     if (node.nodeType === Node.ELEMENT_NODE && node.tagName === "BR") runs.push({ br: true });
     else if (node.nodeType === Node.TEXT_NODE && node.textContent) runs.push({ text: node.textContent, ...styleOf(node.parentElement) });
@@ -46,8 +53,24 @@ function leafOf(element, section) {
   return leaf;
 }
 
+// Bullets are drawn by CSS (ul: ::before "●") or by the browser (ol: numbers), so they are added as a text run.
+function markerRunOf(item) {
+  if (item.parentElement.tagName === "OL") return { text: `${[...item.parentElement.children].indexOf(item) + 1}. `, ...styleOf(item) };
+  const marker = getComputedStyle(item, "::before");
+  return { text: "● ", ...styleOf(item), color: marker.color, size: parseFloat(marker.fontSize) };
+}
+
+function listItemOf(item, section) {
+  const leaf = { kind: "li", classes: [], rect: slideRectOf(item, section), ...styleOf(item) };
+  leaf.rect.h = leaf.size * 1.3;
+  leaf.runs = [markerRunOf(item), ...runsOf(item)];
+  const nested = [...item.children].filter(child => child.matches(NESTED_LIST));
+  return [leaf, ...nested.flatMap(list => blocksOf(list, section))];
+}
+
 function blocksOf(element, section) {
   if (element.tagName === "ASIDE" || getComputedStyle(element).display === "none") return [];
+  if (element.tagName === "LI") return listItemOf(element, section);
   if (element.matches(LEAF_SELECTOR)) return [leafOf(element, section)];
   const children = [...element.children].flatMap(child => blocksOf(child, section));
   if (!element.matches(BOX_SELECTOR)) return children;
