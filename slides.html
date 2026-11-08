@@ -437,7 +437,7 @@
   { "providers": { "rivault": {
       "name": "RiVault", "env": ["RIVAULT_API_KEY"],
       "package": "@opencode/ai/providers/openai-compatible",
-      "settings": { "baseURL": "&lt;API ACCESS URL&gt;" },
+      "settings": { "baseURL": "&lt;API ACCESS URL&gt;/v1" },
       "models": { "&lt;MODEL NAME&gt;": { "name": "&lt;MODEL NAME&gt;" } } } } }
           </code></pre>
           <p class="story">Use: start, then <code>/models</code> → <code>rivault/&lt;MODEL NAME&gt;</code></p>
@@ -456,7 +456,7 @@
           <p class="story">Configure: put these lines in<br>&nbsp;&nbsp;project: <code>.crushrc</code> (in the project root)<br>&nbsp;&nbsp;global: <code>~/.config/crush/crushrc</code></p>
           <pre><code class="language-bash" data-trim>
   provider add rivault --type completions \
-    --base-url "&lt;API ACCESS URL&gt;" \
+    --base-url "&lt;API ACCESS URL&gt;/v1" \
     --api-key "$RIVAULT_API_KEY"
   model add rivault/&lt;MODEL NAME&gt; --name "&lt;MODEL NAME&gt;"
           </code></pre>
@@ -477,7 +477,7 @@
           <p class="story">Configure: Cline panel → ⚙️ settings</p>
           <ul>
             <li>API Provider: OpenAI Compatible</li>
-            <li>Base URL: <code>&lt;API ACCESS URL&gt;</code></li>
+            <li>Base URL: <code>&lt;API ACCESS URL&gt;/v1</code></li>
             <li>API Key: <code>&lt;YOUR API KEY&gt;</code></li>
             <li>Model ID: <code>&lt;MODEL NAME&gt;</code></li>
           </ul>
@@ -495,7 +495,7 @@
     "apiKey": "${input:rivaultApiKey}", "apiType": "chat-completions",
     "models": [{
       "id": "&lt;MODEL NAME&gt;", "name": "&lt;MODEL NAME&gt;",
-      "url": "&lt;API ACCESS URL&gt;/chat/completions",
+      "url": "&lt;API ACCESS URL&gt;/v1/chat/completions",
       "toolCalling": true, "maxInputTokens": 128000, "maxOutputTokens": 16000
     }]
   }]
