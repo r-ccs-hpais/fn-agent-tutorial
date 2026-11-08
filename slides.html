@@ -429,13 +429,13 @@
   gpg --quick-gen-key &lt;YOUR EMAIL&gt;   # once, if you have no GPG key yet
   read -rs KEY   # paste the key: not echoed, not in the shell history
   { gpg -qd ~/.authinfo.gpg 2&gt;/dev/null   # existing entries, if any
-    echo "machine rivault login apikey password $KEY"; } |
+    echo "machine api.class2.llm.ai.r-ccs.riken.jp password $KEY"; } |
     gpg -e -r &lt;YOUR EMAIL&gt; -o ~/.authinfo.gpg.new &amp;&amp;
     mv ~/.authinfo.gpg.new ~/.authinfo.gpg; unset KEY
           </code></pre>
           <p class="note">Or just open <code>~/.authinfo.gpg</code> in Emacs and add the line (Emacs encrypts on save)</p>
           <pre><code class="language-bash" data-trim>
-  RIVAULT_API_KEY=$(gpg -qd ~/.authinfo.gpg | awk '/rivault/{print $6}') \
+  RIVAULT_API_KEY=$(gpg -qd ~/.authinfo.gpg | awk '/api.class2/{print $4}') \
     opencode
           </code></pre>
           <p class="story">Or additionally set up <code>pass</code> (GPG-encrypted password store) and store the key:</p>
