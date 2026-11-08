@@ -403,6 +403,22 @@
           </ul>
           <p class="note">Repo and docs: <a href="https://github.com/RIKEN-RCCS/RiVault">github.com/RIKEN-RCCS/RiVault</a></p>
         </section>
+
+        <section>
+          <h2>RiVault: getting API access</h2>
+          <ol>
+            <li>Visit <code>&lt;RIVAULT URL&gt;</code></li>
+            <li>Log in with SSO</li>
+            <li>Create a new key</li>
+            <li>Copy the key into a secure location (e.g. <code>~/.authinfo.gpg</code>)</li>
+          </ol>
+          <p class="story">List the available models:</p>
+          <pre><code class="language-bash" data-trim>
+  curl -s https://api.class2.llm.ai.r-ccs.riken.jp/v1/models \
+    -H "Content-Type: application/json" \
+    -H "Authorization: Bearer $KEY" | jq
+          </code></pre>
+        </section>
       </section>
 
       <section>
