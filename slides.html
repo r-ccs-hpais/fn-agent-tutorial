@@ -386,6 +386,24 @@
         </section>
 
         <section>
+          <h2>RiVault</h2>
+          <p class="story">RIKEN's security-first AI inference service (RIKEN intranet only):</p>
+          <div class="equation">
+            <div class="card">
+              <h3>Access</h3>
+              <p class="lead">Web UI, API, MCP</p>
+              <p class="detail">Web UI: <code>llm.ai.r-ccs.riken.jp</code><br>API endpoints for harnesses and scripts<br>MCP servers: paper search, time<br>RAG (RAGFlow), onDemand custom models</p>
+            </div>
+            <div class="card">
+              <h3>Models</h3>
+              <p class="lead">Open-weight, on RIKEN HW</p>
+              <p class="detail">Coding: qwen3-coder, GLM-4.7-Flash<br>Reasoning: Kimi-K2-Thinking, DeepSeek-V4<br>Also: Llama 4, Qwen3.6, gemma3, bge-m3<br>Served by liteLLM + vLLM / SGLang</p>
+            </div>
+          </div>
+          <p class="note">Repo and docs: <a href="https://github.com/RIKEN-RCCS/RiVault">github.com/RIKEN-RCCS/RiVault</a></p>
+        </section>
+
+        <section>
           <h2>OpenCode</h2>
           <pre><code class="language-bash" data-trim>
   curl -fsSL https://opencode.ai/install | bash
