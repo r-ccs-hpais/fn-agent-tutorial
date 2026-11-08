@@ -438,10 +438,10 @@
   RIVAULT_API_KEY=$(gpg -qd ~/.authinfo.gpg | awk '/rivault/{print $6}') \
     opencode
           </code></pre>
-          <p class="story"><code>pass</code>: GPG-encrypted password store; store, then use:</p>
+          <p class="story">Or additionally set up <code>pass</code> (GPG-encrypted password store) and store the key:</p>
           <pre><code class="language-bash" data-trim>
   pass init &lt;YOUR EMAIL&gt;   # once
-  pass insert rivault
+  pass insert rivault   # then paste the key when prompted
   RIVAULT_API_KEY=$(pass show rivault) opencode
           </code></pre>
         </section>
