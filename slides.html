@@ -412,6 +412,7 @@
             <li>Create a new key</li>
             <li>Copy the key into a secure location (next slides)</li>
           </ol>
+          <p class="note">Never in plain-text files, shell rc files, the repo or a prompt (the context is sent to the provider)</p>
           <p class="story">List the available models:</p>
           <pre><code class="language-bash" data-trim>
   curl -s https://api.class2.llm.ai.r-ccs.riken.jp/v1/models \
@@ -423,17 +424,13 @@
 
         <section>
           <h2>Storing API keys securely (Linux/macOS)</h2>
-          <p class="story"><code>pass</code>: GPG-encrypted password store; store, then use:</p>
+          <p class="story">Set up GPG and add the key securely (no plain-text copy) to <code>~/.authinfo.gpg</code>:</p>
           <pre><code class="language-bash" data-trim>
-  pass insert rivault
-  RIVAULT_API_KEY=$(pass show rivault) opencode
-          </code></pre>
-          <p class="story">Add the key securely (no plain-text copy) to <code>~/.authinfo.gpg</code>:</p>
-          <pre><code class="language-bash" data-trim>
+  gpg --quick-gen-key &lt;YOUR EMAIL&gt;   # once, if you have no GPG key yet
   read -rs KEY   # paste the key: not echoed, not in the shell history
   { gpg -qd ~/.authinfo.gpg 2&gt;/dev/null   # existing entries, if any
     echo "machine rivault login apikey password $KEY"; } |
-    gpg -e -r &lt;YOUR GPG KEY ID&gt; -o ~/.authinfo.gpg.new &amp;&amp;
+    gpg -e -r &lt;YOUR EMAIL&gt; -o ~/.authinfo.gpg.new &amp;&amp;
     mv ~/.authinfo.gpg.new ~/.authinfo.gpg; unset KEY
           </code></pre>
           <p class="note">Or just open <code>~/.authinfo.gpg</code> in Emacs and add the line (Emacs encrypts on save)</p>
@@ -441,7 +438,12 @@
   RIVAULT_API_KEY=$(gpg -qd ~/.authinfo.gpg | awk '/rivault/{print $6}') \
     opencode
           </code></pre>
-          <p class="note">Never in plain-text files, shell rc files, the repo or a prompt (the context is sent to the provider)</p>
+          <p class="story"><code>pass</code>: GPG-encrypted password store; store, then use:</p>
+          <pre><code class="language-bash" data-trim>
+  pass init &lt;YOUR EMAIL&gt;   # once
+  pass insert rivault
+  RIVAULT_API_KEY=$(pass show rivault) opencode
+          </code></pre>
         </section>
 
         <section>
