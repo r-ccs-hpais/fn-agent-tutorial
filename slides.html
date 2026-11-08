@@ -433,11 +433,11 @@
 
         <section>
           <h2>Agent assisted coding with OpenCode</h2>
-          <p class="story">Install:</p>
+          <p class="story">Install (<a href="https://opencode.ai">opencode.ai</a>):</p>
           <pre><code class="language-bash" data-trim>
   curl -fsSL https://opencode.ai/install | bash
           </code></pre>
-          <p class="story">Configure:<br>&nbsp;&nbsp;project: <code>opencode.json</code> (in the project root)<br>&nbsp;&nbsp;global: <code>~/.config/opencode/opencode.json</code></p>
+          <p class="story">Configure: put this in<br>&nbsp;&nbsp;project: <code>opencode.json</code> (in the project root)<br>&nbsp;&nbsp;global: <code>~/.config/opencode/opencode.json</code></p>
           <pre><code class="language-json" data-trim>
   { "providers": { "rivault": {
       "name": "RiVault", "env": ["RIVAULT_API_KEY"],
@@ -449,15 +449,16 @@
           <pre><code class="language-bash" data-trim>
   RIVAULT_API_KEY=&lt;YOUR API KEY&gt; opencode
           </code></pre>
+          <p class="note">TL;DR · full setup guide: <a href="https://opencode.ai/docs/providers/">opencode.ai/docs/providers</a></p>
         </section>
 
         <section>
           <h2>Agent assisted coding with Crush</h2>
-          <p class="story">Install:</p>
+          <p class="story">Install (<a href="https://github.com/charmbracelet/crush">github.com/charmbracelet/crush</a>):</p>
           <pre><code class="language-bash" data-trim>
   npm install -g @charmland/crush   # or: brew install charmbracelet/tap/crush
           </code></pre>
-          <p class="story">Configure:<br>&nbsp;&nbsp;project: <code>.crushrc</code> (in the project root)<br>&nbsp;&nbsp;global: <code>~/.config/crush/crushrc</code></p>
+          <p class="story">Configure: put these lines in<br>&nbsp;&nbsp;project: <code>.crushrc</code> (in the project root)<br>&nbsp;&nbsp;global: <code>~/.config/crush/crushrc</code></p>
           <pre><code class="language-bash" data-trim>
   provider add rivault --type completions \
     --base-url "&lt;API ACCESS URL&gt;" \
@@ -469,11 +470,12 @@
   RIVAULT_API_KEY=&lt;YOUR API KEY&gt; crush
           </code></pre>
           <p class="note"><code>crushrc</code> runs in a shell: only start Crush in folders whose config you reviewed</p>
+          <p class="note">TL;DR · full setup guide: <a href="https://github.com/charmbracelet/crush#configuration">github.com/charmbracelet/crush#configuration</a></p>
         </section>
 
         <section>
           <h2>Agent assisted coding with Cline</h2>
-          <p class="story">Install (VS Code extension):</p>
+          <p class="story">Install (<a href="https://cline.bot">cline.bot</a>, VS Code extension):</p>
           <pre><code class="language-bash" data-trim>
   code --install-extension saoudrizwan.claude-dev
           </code></pre>
@@ -485,17 +487,17 @@
             <li>Model ID: <code>&lt;MODEL NAME&gt;</code></li>
           </ul>
           <p class="story">Use: open the Cline panel, describe the task; Plan mode first, then Act</p>
+          <p class="note">TL;DR · full setup guide: <a href="https://docs.cline.bot/provider-config/openai-compatible">docs.cline.bot/provider-config/openai-compatible</a></p>
         </section>
 
         <section>
           <h2>Agent assisted coding with VS Code</h2>
+          <p class="story">Install: <a href="https://code.visualstudio.com">code.visualstudio.com</a></p>
           <p class="story">Configure: Chat → Manage Language Models → Add Models → Custom Endpoint</p>
           <pre><code class="language-json" data-trim>
   [{
-    "name": "RiVault",
-    "vendor": "customendpoint",
-    "apiKey": "${input:rivaultApiKey}",
-    "apiType": "chat-completions",
+    "name": "RiVault", "vendor": "customendpoint",
+    "apiKey": "${input:rivaultApiKey}", "apiType": "chat-completions",
     "models": [{
       "id": "&lt;MODEL NAME&gt;", "name": "&lt;MODEL NAME&gt;",
       "url": "&lt;API ACCESS URL&gt;/chat/completions",
@@ -505,11 +507,12 @@
           </code></pre>
           <p class="story">Use: Chat view → Agent → pick <code>&lt;MODEL NAME&gt;</code> in the model picker</p>
           <p class="note">Saved in <code>chatLanguageModels.json</code> · <code>toolCalling: true</code> is needed for agent mode</p>
+          <p class="note">TL;DR · full setup guide: <a href="https://code.visualstudio.com/docs/agent-customization/language-models">code.visualstudio.com/docs/agent-customization/language-models</a></p>
         </section>
 
         <section>
           <h2>Agent assisted coding with Claude Code</h2>
-          <p class="story">Install:</p>
+          <p class="story">Install (<a href="https://code.claude.com/docs">code.claude.com/docs</a>):</p>
           <pre><code class="language-bash" data-trim>
   curl -fsSL https://claude.ai/install.sh | bash
           </code></pre>
@@ -520,6 +523,7 @@
   claude --model &lt;MODEL NAME&gt;
           </code></pre>
           <p class="note">No Anthropic account needed: requests go to RiVault, not to Anthropic</p>
+          <p class="note">TL;DR · full setup guide: <a href="https://code.claude.com/docs/en/llm-gateway">code.claude.com/docs/en/llm-gateway</a></p>
         </section>
       </section>
 
