@@ -426,6 +426,103 @@
         </section>
       </section>
 
+      <section>
+        <section class="section-slide">
+          <h1>Agent assisted coding</h1>
+        </section>
+
+        <section>
+          <h2>Agent assisted coding with OpenCode</h2>
+          <p class="story">Install:</p>
+          <pre><code class="language-bash" data-trim>
+  curl -fsSL https://opencode.ai/install | bash
+          </code></pre>
+          <p class="story">Configure: <code>opencode.jsonc</code> (project) or <code>~/.config/opencode/</code> (global)</p>
+          <pre><code class="language-json" data-trim>
+  { "providers": { "rivault": {
+      "name": "RiVault", "env": ["RIVAULT_API_KEY"],
+      "package": "@opencode/ai/providers/openai-compatible",
+      "settings": { "baseURL": "&lt;API ACCESS URL&gt;" },
+      "models": { "&lt;MODEL NAME&gt;": { "name": "&lt;MODEL NAME&gt;" } } } } }
+          </code></pre>
+          <p class="story">Use: start, then <code>/models</code> → <code>rivault/&lt;MODEL NAME&gt;</code></p>
+          <pre><code class="language-bash" data-trim>
+  RIVAULT_API_KEY=&lt;YOUR API KEY&gt; opencode
+          </code></pre>
+        </section>
+
+        <section>
+          <h2>Agent assisted coding with Crush</h2>
+          <p class="story">Install:</p>
+          <pre><code class="language-bash" data-trim>
+  npm install -g @charmland/crush   # or: brew install charmbracelet/tap/crush
+          </code></pre>
+          <p class="story">Configure: <code>.crushrc</code> (project) or <code>~/.config/crush/crushrc</code> (global)</p>
+          <pre><code class="language-bash" data-trim>
+  provider add rivault --type completions \
+    --base-url "&lt;API ACCESS URL&gt;" \
+    --api-key "$RIVAULT_API_KEY"
+  model add rivault/&lt;MODEL NAME&gt; --name "&lt;MODEL NAME&gt;"
+          </code></pre>
+          <p class="story">Use: start, then <code>Ctrl+L</code> → <code>rivault/&lt;MODEL NAME&gt;</code></p>
+          <pre><code class="language-bash" data-trim>
+  RIVAULT_API_KEY=&lt;YOUR API KEY&gt; crush
+          </code></pre>
+          <p class="note"><code>crushrc</code> runs in a shell: only start Crush in folders whose config you reviewed</p>
+        </section>
+
+        <section>
+          <h2>Agent assisted coding with Cline</h2>
+          <p class="story">Install (VS Code extension):</p>
+          <pre><code class="language-bash" data-trim>
+  code --install-extension saoudrizwan.claude-dev
+          </code></pre>
+          <p class="story">Configure: Cline panel → ⚙️ settings</p>
+          <ul>
+            <li>API Provider: OpenAI Compatible</li>
+            <li>Base URL: <code>&lt;API ACCESS URL&gt;</code></li>
+            <li>API Key: <code>&lt;YOUR API KEY&gt;</code></li>
+            <li>Model ID: <code>&lt;MODEL NAME&gt;</code></li>
+          </ul>
+          <p class="story">Use: open the Cline panel, describe the task; Plan mode first, then Act</p>
+        </section>
+
+        <section>
+          <h2>Agent assisted coding with VS Code</h2>
+          <p class="story">Configure: Chat → Manage Language Models → Add Models → Custom Endpoint</p>
+          <pre><code class="language-json" data-trim>
+  [{
+    "name": "RiVault",
+    "vendor": "customendpoint",
+    "apiKey": "${input:rivaultApiKey}",
+    "apiType": "chat-completions",
+    "models": [{
+      "id": "&lt;MODEL NAME&gt;", "name": "&lt;MODEL NAME&gt;",
+      "url": "&lt;API ACCESS URL&gt;/chat/completions",
+      "toolCalling": true, "maxInputTokens": 128000, "maxOutputTokens": 16000
+    }]
+  }]
+          </code></pre>
+          <p class="story">Use: Chat view → Agent → pick <code>&lt;MODEL NAME&gt;</code> in the model picker</p>
+          <p class="note">Saved in <code>chatLanguageModels.json</code> · <code>toolCalling: true</code> is needed for agent mode</p>
+        </section>
+
+        <section>
+          <h2>Agent assisted coding with Claude Code</h2>
+          <p class="story">Install:</p>
+          <pre><code class="language-bash" data-trim>
+  curl -fsSL https://claude.ai/install.sh | bash
+          </code></pre>
+          <p class="story">Configure and use: point it at RiVault with environment variables</p>
+          <pre><code class="language-bash" data-trim>
+  ANTHROPIC_BASE_URL=&lt;API ACCESS URL&gt; \
+  ANTHROPIC_AUTH_TOKEN=&lt;YOUR API KEY&gt; \
+  claude --model &lt;MODEL NAME&gt;
+          </code></pre>
+          <p class="note">No Anthropic account needed: requests go to RiVault, not to Anthropic</p>
+        </section>
+      </section>
+
       <section class="title-slide">
         <h1>Thank you</h1>
         <p>WG18 · RIKEN R-CCS</p>
