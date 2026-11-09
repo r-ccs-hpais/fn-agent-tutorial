@@ -424,9 +424,14 @@
 
         <section>
           <h2>Storing API keys securely</h2>
-          <p class="story">Set up GPG and add the key securely (no plain-text copy) to <code>~/.authinfo.gpg</code>:</p>
+          <p class="story">Set up GPG and <code>pass</code> (GPG-encrypted password store), then store the key:</p>
           <pre class="small"><code class="language-bash" data-trim>
   gpg --quick-gen-key &lt;YOUR EMAIL&gt;   # once, if you have no GPG key yet
+  pass init &lt;YOUR EMAIL&gt;   # once
+  pass insert rivault   # then paste the key when prompted
+          </code></pre>
+          <p class="story">Without <code>pass</code> (just GPG), add the key to the encrypted <code>~/.authinfo.gpg</code>:</p>
+          <pre class="small"><code class="language-bash" data-trim>
   read -rs KEY   # paste the key: not echoed, not in the shell history
   { gpg -qd ~/.authinfo.gpg 2&gt;/dev/null   # existing entries, if any
     echo "machine api.class2.llm.ai.r-ccs.riken.jp password $KEY"; } |
@@ -434,11 +439,6 @@
     mv ~/.authinfo.gpg.new ~/.authinfo.gpg; unset KEY
           </code></pre>
           <p class="note">Or just open <code>~/.authinfo.gpg</code> in Emacs and add the line (Emacs encrypts on save)</p>
-          <p class="story">Or additionally set up <code>pass</code> (GPG-encrypted password store) and store the key:</p>
-          <pre class="small"><code class="language-bash" data-trim>
-  pass init &lt;YOUR EMAIL&gt;   # once
-  pass insert rivault   # then paste the key when prompted
-          </code></pre>
           <p class="story">Windows (PowerShell SecretManagement):</p>
           <pre class="small"><code class="language-powershell" data-trim>
   Install-Module Microsoft.PowerShell.SecretManagement   # once
@@ -458,11 +458,11 @@
           <h2>Setting RIVAULT_API_KEY</h2>
           <p class="story">Export the key in the shell that starts the agent, from where you stored it:</p>
           <pre><code class="language-bash" data-trim>
+  # pass
+  export RIVAULT_API_KEY=$(pass show rivault)
   # ~/.authinfo.gpg
   export RIVAULT_API_KEY=$(gpg -qd ~/.authinfo.gpg |
                            awk '/api.class2/{print $4}')
-  # pass
-  export RIVAULT_API_KEY=$(pass show rivault)
           </code></pre>
           <p class="story">Windows (PowerShell):</p>
           <pre><code class="language-powershell" data-trim>
