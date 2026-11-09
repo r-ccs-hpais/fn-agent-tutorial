@@ -410,7 +410,7 @@
             <li>Visit <code>&lt;RIVAULT URL&gt;</code></li>
             <li>Log in with SSO</li>
             <li>Create a new key</li>
-            <li>Copy the key into a secure location (next slides)</li>
+            <li>Copy the key into a secure location (next slide)</li>
           </ol>
           <p class="note">Never in plain-text files, shell rc files, the repo or a prompt (the context is sent to the provider)</p>
           <p class="story">List the available models:</p>
@@ -423,9 +423,9 @@
         </section>
 
         <section>
-          <h2>Storing API keys securely (Linux/macOS)</h2>
+          <h2>Storing API keys securely</h2>
           <p class="story">Set up GPG and add the key securely (no plain-text copy) to <code>~/.authinfo.gpg</code>:</p>
-          <pre><code class="language-bash" data-trim>
+          <pre class="small"><code class="language-bash" data-trim>
   gpg --quick-gen-key &lt;YOUR EMAIL&gt;   # once, if you have no GPG key yet
   read -rs KEY   # paste the key: not echoed, not in the shell history
   { gpg -qd ~/.authinfo.gpg 2&gt;/dev/null   # existing entries, if any
@@ -434,33 +434,18 @@
     mv ~/.authinfo.gpg.new ~/.authinfo.gpg; unset KEY
           </code></pre>
           <p class="note">Or just open <code>~/.authinfo.gpg</code> in Emacs and add the line (Emacs encrypts on save)</p>
-          <pre><code class="language-bash" data-trim>
-  RIVAULT_API_KEY=$(gpg -qd ~/.authinfo.gpg | awk '/api.class2/{print $4}') \
-    opencode
-          </code></pre>
           <p class="story">Or additionally set up <code>pass</code> (GPG-encrypted password store) and store the key:</p>
-          <pre><code class="language-bash" data-trim>
+          <pre class="small"><code class="language-bash" data-trim>
   pass init &lt;YOUR EMAIL&gt;   # once
   pass insert rivault   # then paste the key when prompted
-  RIVAULT_API_KEY=$(pass show rivault) opencode
           </code></pre>
-        </section>
-
-        <section>
-          <h2>Storing API keys securely (Windows)</h2>
-          <p class="story">PowerShell SecretManagement, one-time setup:</p>
-          <pre><code class="language-powershell" data-trim>
-  Install-Module Microsoft.PowerShell.SecretManagement
-  Install-Module Microsoft.PowerShell.SecretStore
-  Register-SecretVault local -ModuleName Microsoft.PowerShell.SecretStore `
-    -DefaultVault
-          </code></pre>
-          <p class="story">Store the key, then use it:</p>
-          <pre><code class="language-powershell" data-trim>
+          <p class="story">Windows (PowerShell SecretManagement):</p>
+          <pre class="small"><code class="language-powershell" data-trim>
+  Install-Module Microsoft.PowerShell.SecretManagement   # once
+  Install-Module Microsoft.PowerShell.SecretStore   # once
+  Register-SecretVault local -ModuleName Microsoft.PowerShell.SecretStore -DefaultVault
   Set-Secret -Name rivault -Secret "&lt;YOUR API KEY&gt;"
-  $env:RIVAULT_API_KEY = Get-Secret rivault -AsPlainText; opencode
           </code></pre>
-          <p class="note">Never in plain-text files, shell profiles, the repo or a prompt (the context is sent to the provider)</p>
         </section>
       </section>
 
