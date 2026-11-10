@@ -715,38 +715,44 @@
         </section>
 
         <section>
-          <h2>Autonomy vs. intervention</h2>
+          <h2>Autonomy vs. ownership</h2>
           <p class="story">The more the agent does alone, the less you see</p>
-          <img class="figure" src="figures/autonomy.svg" alt="Trade-off curve: agent autonomy (x) vs. user intervention (y); 1. Manual, 2. Auto, 3. Plan + loop, 4. + Subagents">
+          <img class="figure" src="figures/autonomy.svg" alt="Trade-off curve: agent autonomy (x) vs. intellectual ownership (y); 0. Organic programming, 1. Manual, 2. Auto, 3. Plan + loop, 4. + Subagents">
           <p class="note">Every step right buys your time with <b>control over the code</b></p>
         </section>
 
         <section>
+          <h2>Level 0: Organic programming</h2>
+          <p class="story">How we coded before the AI era</p>
+          <p class="note"><span class="good">Full ownership</span>: you typed every line and understand it (bugs included)</p>
+          <p class="note"><span class="bad">But</span>: slow; most of the time goes into debugging, docs and Stack Overflow</p>
+        </section>
+
+        <section>
           <h2>Level 1: Manual mode</h2>
-          <p class="story">You approve every edit and every command</p>
-          <div class="equation">
-            <div class="card">
-              <h3><span class="good">Pro</span></h3>
-              <p class="lead">Full control</p>
-              <p class="detail">You "read" every diff<br>Nothing runs unseen</p>
-            </div>
-            <div class="card">
-              <h3><span class="bad">Con</span></h3>
-              <p class="lead">Slow</p>
-              <p class="detail">You are the bottleneck<br>Approval fatigue → "yes, yes, yes"</p>
-            </div>
-          </div>
-          <p class="note">Realistically, nobody stays here: people switch to auto mode</p>
+          <p class="story">You approve every edit and every command:</p>
+          <pre><code class="nohighlight" data-trim data-noescape>
+  ● Edit kernel.c (+42 -7)   → <b>approve?</b> yes
+  ● Run make                 → <b>approve?</b> yes
+  ● Edit Makefile (+3 -1)    → <b>approve?</b> yes
+  ● Run ./bench.sh           → <b>approve?</b> yes
+  ● Delete tests/ (12 files) → <b>approve?</b> <span class="bad">yes, yes, yes...</span>
+          </code></pre>
+          <p class="note"><span class="good">Full control</span>: you "read" every diff, nothing runs unseen</p>
+          <p class="note"><span class="bad">Approval fatigue</span>: after the 20th prompt you approve without reading</p>
+          <p class="note">So people escape: switch to <b>auto mode</b>, or write the code themselves (asking an AI chat)</p>
         </section>
 
         <section>
           <h2>Level 2: Auto mode</h2>
           <p class="story">The agent asks only at the important points:</p>
-          <pre><code class="nohighlight" data-trim>
-  > Add a blocked version of the matmul kernel and benchmark it.
-  ● Plan: 1. add blocking  2. build  3. run bench.sh  → approve?
-  ● ... edits, builds, runs ...
-  ● Speedup 1.8x, results match. What next?
+          <pre><code class="nohighlight" data-trim data-noescape>
+  &gt; Add a blocked version of the matmul kernel and benchmark it.
+  Plan: 1. add blocking  2. build  3. run bench.sh  → approve?
+  ... edits, builds, runs ...
+  Speedup 1.8x, results match. <b>What next?</b>
+
+  &gt; ... <span style="color: #aaa">(the model is waiting for the user)</span>
           </code></pre>
           <p class="note"><span class="good">You still steer</span>: review the plan, read the results, give the next step</p>
           <p class="note"><span class="bad">But</span>: the agent idles while waiting for you</p>
@@ -760,16 +766,8 @@
     read the results; fix bugs or retune parameters until the target
     is met, then move to the next task. Write SUMMARY.md at the end.
           </code></pre>
-          <div class="equation">
-            <div class="card">
-              <h3><span class="good">Pro</span></h3>
-              <p class="detail">Works while you sleep<br>In the morning: read summary + results</p>
-            </div>
-            <div class="card">
-              <h3><span class="bad">Con</span></h3>
-              <p class="detail">You no longer see the code<br>Bugs hide behind a good summary</p>
-            </div>
-          </div>
+          <p class="note"><span class="good">Works while you sleep</span>: in the morning, read the summary and results</p>
+          <p class="note"><span class="bad">But</span>: you no longer see the code; bugs hide behind a good summary</p>
         </section>
 
         <section>
