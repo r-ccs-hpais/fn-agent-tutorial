@@ -572,6 +572,143 @@
         </section>
       </section>
 
+      <section>
+        <section class="section-slide">
+          <h1>From prompt to skill to CLAUDE.md</h1>
+        </section>
+
+        <section>
+          <h2>Step 1: "Make it faster"</h2>
+          <p class="story">You clone a repo and ask Claude to optimize it:</p>
+          <pre><code class="nohighlight" data-trim>
+  $ git clone https://github.com/someone/solver && cd solver && claude
+  > Make this code faster.
+          </code></pre>
+          <div class="equation">
+            <div class="card">
+              <h3>Claude has to guess</h3>
+              <p class="detail">Faster on which machine?<br>Portable, or tuned for one CPU / GPU?<br>How much accuracy may change?</p>
+            </div>
+            <div class="card">
+              <h3>Typical result</h3>
+              <p class="detail">Generic micro-optimizations<br>No baseline, no benchmark<br>"Should be faster now"</p>
+            </div>
+          </div>
+          <p class="note">The model is not missing skill; it is missing <b>your intent</b></p>
+        </section>
+
+        <section>
+          <h2>Step 2: Describe your optimization plan</h2>
+          <p class="story">Tell it what "faster" means for you:</p>
+          <pre><code class="nohighlight" data-trim>
+  > Optimize this code for machine XYZ (A64FX, 48 cores, SVE 512-bit).
+    1. Build with the Fujitsu compiler, -Kfast,openmp; record the baseline.
+    2. Profile first; only touch the top 3 hotspots.
+    3. Vectorize (SVE) and parallelize (OpenMP); keep data in L2.
+    4. Results must match the baseline (rel. error &lt; 1e-12).
+    5. Report speedup per change in a table; one commit per change.
+          </code></pre>
+          <p class="note"><span class="good">Works</span>: baseline, measured speedups, correctness checked</p>
+          <p class="note"><span class="bad">But</span>: you have 10 repos, and you retype (or copy-paste) this prompt in every one</p>
+        </section>
+
+        <section>
+          <h2>Step 3: Turn the plan into a skill</h2>
+          <p class="story"><code>~/.claude/skills/optimization-for-machine-XYZ/SKILL.md</code> (+ <code>scripts/bench.sh</code>):</p>
+          <pre><code class="nohighlight" data-trim>
+  ---
+  name: optimization-for-machine-XYZ
+  description: Optimize code for machine XYZ (A64FX, SVE). Use when
+    asked to make code faster, profile, or tune performance.
+  ---
+  1. Build with -Kfast,openmp; run scripts/bench.sh for the baseline.
+  2. Profile first; only touch the top 3 hotspots.
+  ...
+          </code></pre>
+          <p class="note">User level (<code>~/.claude/skills/</code>): available in <b>every</b> project, written once</p>
+          <p class="note">The <code>description</code> decides when it is used: say <b>what</b> and <b>when</b></p>
+        </section>
+
+        <section>
+          <h2>Step 4: Claude does not use the skill</h2>
+          <p class="story">New repo, same request:</p>
+          <pre><code class="nohighlight" data-trim>
+  > Make this code faster.
+          </code></pre>
+          <div class="equation">
+            <div class="card">
+              <h3>What happens</h3>
+              <p class="detail">Only skill descriptions are in context<br>The model decides whether to load one<br>Short prompt → it just starts coding</p>
+            </div>
+            <div class="card">
+              <h3>Fix</h3>
+              <p class="detail">Make it a rule, not a hope<br>Rules that apply to every session<br>go into <code>CLAUDE.md</code></p>
+            </div>
+          </div>
+          <p class="note">Skills are loaded on demand, with <span class="bad">no guarantee</span> (see Concepts)</p>
+        </section>
+
+        <section>
+          <h2>Step 5: Set the behaviour in CLAUDE.md</h2>
+          <p class="story"><code>~/.claude/CLAUDE.md</code>: loaded at the start of every session, in every project:</p>
+          <div class="columns">
+            <pre><code class="language-markdown" data-trim>
+  # Skills
+  - Check the skill list first;
+    load the relevant ones.
+
+  # Communication
+  - Be concise. No filler.
+  - Report numbers, not adjectives.
+
+  # Coding
+  - Prefer simple, boring code.
+  - No new dependencies unasked.
+            </code></pre>
+            <pre><code class="language-markdown" data-trim>
+  # Autonomy
+  - Small fixes: just do them.
+  - Large changes: ask first.
+
+  # Testing
+  - Run the tests after each change.
+
+  # Git
+  - Never push unasked.
+  - One commit per change.
+            </code></pre>
+          </div>
+          <p class="note">While you are at it: add the preferences you would otherwise repeat in every prompt</p>
+        </section>
+
+        <section>
+          <h2>Recap: write it once, at the right level</h2>
+          <div class="equation">
+            <div class="card">
+              <h3>Prompt</h3>
+              <p class="lead">One session</p>
+              <p class="detail">Your intent, spelled out<br>Gone after the session</p>
+              <p class="examples">e.g. "Optimize for XYZ: …"</p>
+            </div>
+            <div class="operator">→</div>
+            <div class="card">
+              <h3>Skill</h3>
+              <p class="lead">Reusable</p>
+              <p class="detail">Loaded on demand<br>Shared across projects</p>
+              <p class="examples">e.g. optimization-for-machine-XYZ</p>
+            </div>
+            <div class="operator">→</div>
+            <div class="card">
+              <h3>CLAUDE.md</h3>
+              <p class="lead">Always on</p>
+              <p class="detail">Loaded every session<br>Keep it short</p>
+              <p class="examples">e.g. "check skills first"</p>
+            </div>
+          </div>
+          <p class="note">Repeating yourself is the signal to move a prompt one level to the right</p>
+        </section>
+      </section>
+
       <section class="title-slide">
         <h1>Thank you</h1>
         <p>WG18 · RIKEN R-CCS</p>
