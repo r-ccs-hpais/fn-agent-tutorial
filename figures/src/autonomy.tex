@@ -1,0 +1,28 @@
+\documentclass[tikz,border=4pt]{standalone}
+\usepackage{riken-figure}
+
+\begin{document}
+\begin{tikzpicture}[y=0.8cm,
+    pt/.style={circle, fill=rikenblue, draw=white, line width=2pt, minimum size=16pt, inner sep=0pt},
+  ]
+  % Axes
+  \draw[arrow, draw=black] (0,0) -- (21,0);
+  \draw[arrow, draw=black] (0,0) -- (0,10.5);
+  \node[anchor=north] at (10.5,-0.9) {Agent autonomy};
+  \node[rotate=90, anchor=south] at (-0.2,5.25) {User intervention};
+  \node[caption, anchor=north west] at (0,-0.2) {you see the code};
+  \node[caption, anchor=north east] at (21,-0.2) {you read the summary};
+
+  % Trade-off curve with the four levels on it
+  \draw[rikensky, line width=4pt] (1.2,9.3) .. controls (5,5) and (11,2.2) .. (20,1.0)
+    node[pt, pos=0.03] (l1) {}
+    node[pt, pos=0.25] (l2) {}
+    node[pt, pos=0.55] (l3) {}
+    node[pt, pos=0.90, fill=rikengreen] (l4) {};
+
+  \node[font=\rikenNormal\bfseries, anchor=west] at ([xshift=10pt]l1.east) {1. Manual};
+  \node[font=\rikenNormal\bfseries, anchor=south west] at ([xshift=4pt, yshift=4pt]l2.north east) {2. Auto};
+  \node[font=\rikenNormal\bfseries, anchor=south west] at ([xshift=4pt, yshift=4pt]l3.north east) {3. Plan + loop};
+  \node[font=\rikenNormal\bfseries, anchor=south] at ([yshift=10pt]l4.north) {4. + Subagents};
+\end{tikzpicture}
+\end{document}

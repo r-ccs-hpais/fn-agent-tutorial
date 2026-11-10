@@ -709,6 +709,95 @@
         </section>
       </section>
 
+      <section>
+        <section class="section-slide">
+          <h1>Model autonomy</h1>
+        </section>
+
+        <section>
+          <h2>Autonomy vs. intervention</h2>
+          <p class="story">The more the agent does alone, the less you see</p>
+          <img class="figure" src="figures/autonomy.svg" alt="Trade-off curve: agent autonomy (x) vs. user intervention (y); 1. Manual, 2. Auto, 3. Plan + loop, 4. + Subagents">
+          <p class="note">Every step right buys your time with <b>control over the code</b></p>
+        </section>
+
+        <section>
+          <h2>Level 1: Manual mode</h2>
+          <p class="story">You approve every edit and every command</p>
+          <div class="equation">
+            <div class="card">
+              <h3><span class="good">Pro</span></h3>
+              <p class="lead">Full control</p>
+              <p class="detail">You "read" every diff<br>Nothing runs unseen</p>
+            </div>
+            <div class="card">
+              <h3><span class="bad">Con</span></h3>
+              <p class="lead">Slow</p>
+              <p class="detail">You are the bottleneck<br>Approval fatigue → "yes, yes, yes"</p>
+            </div>
+          </div>
+          <p class="note">Realistically, nobody stays here: people switch to auto mode</p>
+        </section>
+
+        <section>
+          <h2>Level 2: Auto mode</h2>
+          <p class="story">The agent asks only at the important points:</p>
+          <pre><code class="nohighlight" data-trim>
+  > Add a blocked version of the matmul kernel and benchmark it.
+  ● Plan: 1. add blocking  2. build  3. run bench.sh  → approve?
+  ● ... edits, builds, runs ...
+  ● Speedup 1.8x, results match. What next?
+          </code></pre>
+          <p class="note"><span class="good">You still steer</span>: review the plan, read the results, give the next step</p>
+          <p class="note"><span class="bad">But</span>: the agent idles while waiting for you</p>
+        </section>
+
+        <section>
+          <h2>Level 3: Plan + loop (overnight)</h2>
+          <p class="story">Give a task list; the agent decides when to fix, retune, resubmit, or move on</p>
+          <pre><code class="nohighlight" data-trim>
+  > Work through tasks.md. For each task: implement, submit the job,
+    read the results; fix bugs or retune parameters until the target
+    is met, then move to the next task. Write SUMMARY.md at the end.
+          </code></pre>
+          <div class="equation">
+            <div class="card">
+              <h3><span class="good">Pro</span></h3>
+              <p class="detail">Works while you sleep<br>In the morning: read summary + results</p>
+            </div>
+            <div class="card">
+              <h3><span class="bad">Con</span></h3>
+              <p class="detail">You no longer see the code<br>Bugs hide behind a good summary</p>
+            </div>
+          </div>
+        </section>
+
+        <section>
+          <h2>Level 4: Subagents that verify</h2>
+          <p class="story">Separate agents whose only job is to write code, or to check it</p>
+          <div class="equation">
+            <div class="card">
+              <h3>Writer</h3>
+              <p class="lead">Implements</p>
+              <p class="detail">Code, jobs, tuning</p>
+            </div>
+            <div class="operator">→</div>
+            <div class="card">
+              <h3>Reviewer</h3>
+              <p class="lead">Verifies</p>
+              <p class="detail">Fresh context, no bias<br>Tests, bugs, code quality</p>
+            </div>
+            <div class="operator">→</div>
+            <div class="card">
+              <h3>Fixer</h3>
+              <p class="lead">Repairs</p>
+              <p class="detail">Fixes the findings<br>Back to review</p>
+            </div>
+          </div>
+          <p class="note"><span class="good">More reliable code</span>, but <span class="bad">you are still not involved</span> in producing it</p>
+        </section>
+      </section>
+
       <section class="title-slide">
         <h1>Thank you</h1>
         <p>WG18 · RIKEN R-CCS</p>
