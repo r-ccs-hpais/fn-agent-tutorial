@@ -154,140 +154,80 @@
 
       <section>
         <section class="section-slide">
-          <h1>Tools/MCPs</h1>
+          <h1>RiVault</h1>
         </section>
 
         <section>
-          <h2>Custom tools in OpenCode (no MCP)</h2>
-          <p class="story"><code>.opencode/tools/wordcount.ts</code> defines a tool named <code>wordcount</code>:</p>
-          <pre><code class="language-typescript" data-trim>
-  import { tool } from "@opencode-ai/plugin"
-  export default tool({
-    description: "Count words in a file",
-    args: { path: tool.schema.string().describe("file path") },
-    async execute({ path }) {
-      const text = await Bun.file(path).text()
-      return String(text.split(/\s+/).filter(Boolean).length)
-    },
-  })
-          </code></pre>
-          <div class="equation">
-            <div class="card">
-              <h3>What the LLM sees</h3>
-              <p class="detail">Name (<code>wordcount</code>, from the file name), description, args<br>Same as an MCP tool, no server needed</p>
-            </div>
-            <div class="card">
-              <h3>Where it lives</h3>
-              <p class="detail"><code>.opencode/tools/</code> (project)<br><code>~/.config/opencode/tools/</code> (global)</p>
-            </div>
-          </div>
-          <p class="note">Claude Code has no equivalent: custom tools only via MCP (or a skill that wraps a script)</p>
+          <h2>RiVault</h2>
+          <p class="story">RIKEN's own AI inference service, built security-first:</p>
+          <ul>
+            <li>Models run on RIKEN hardware: prompts and code stay at RIKEN</li>
+            <li>Reachable only from the RIKEN intranet</li>
+            <li>Open-weight models for coding, reasoning, vision, embeddings</li>
+            <li>Access methods:
+              <ul>
+                <li>Web UI</li>
+                <li>API endpoints (for harnesses and scripts)</li>
+                <li>MCP servers</li>
+                <li>RAG</li>
+              </ul>
+            </li>
+          </ul>
+          <p class="note">Repo and docs: <a href="https://github.com/RIKEN-RCCS/RiVault">github.com/RIKEN-RCCS/RiVault</a></p>
         </section>
 
         <section>
-          <h2>Custom tools in Emacs gptel</h2>
-          <p class="story">gptel: an LLM harness inside Emacs; a tool is a Lisp function:</p>
-          <pre><code class="language-lisp" data-trim>
-  (gptel-make-tool
-   :name "wordcount"
-   :description "Count words in a file"
-   :args (list '(:name "path" :type string :description "file path"))
-   :function (lambda (path)
-               (with-temp-buffer
-                 (insert-file-contents path)
-                 (number-to-string (count-words (point-min) (point-max)))))
-   :confirm t)   ; ask before running
-          </code></pre>
-          <div class="equation">
-            <div class="card">
-              <h3>Same recipe</h3>
-              <p class="detail">Name (<code>wordcount</code>), description, args, function<br>Enable per chat in <code>gptel-menu</code></p>
-            </div>
-            <div class="card">
-              <h3>Why it matters</h3>
-              <p class="detail">Runs inside Emacs: buffers, projects, org<br>Any provider: Ollama, OpenAI, RiVault…</p>
-            </div>
-          </div>
-          <p class="note">Harness-native tools are a few lines of code; MCP is the portable version of the same idea</p>
+          <h2>RiVault: web chat</h2>
+          <ol>
+            <li>Visit <a href="https://chat.class2.llm.ai.r-ccs.riken.jp/"><b>chat.class2.llm.ai.r-ccs.riken.jp</b></a></li>
+            <li>Continue with Riken OKTA</li>
+            <li>Pick a model and chat</li>
+          </ol>
+          <p class="note">No setup needed; reachable only from the RIKEN intranet</p>
         </section>
 
         <section>
-          <h2>wordcount as a skill (no code at all)</h2>
-          <p class="story"><code>.agents/skills/wordcount/SKILL.md</code>: instructions instead of a function:</p>
-          <pre><code class="nohighlight" data-trim>
-  ---
-  name: wordcount
-  description: Count the words in a file. Use when asked how
-    long a text is or for a word count.
-  ---
-  Run `wc -w &lt;path&gt;` with the Bash tool and report the number.
-          </code></pre>
-          <div class="equation">
-            <div class="card">
-              <h3>Skill vs. tool</h3>
-              <p class="detail">Name (<code>wordcount</code>), description: as a tool<br>Body: prose the LLM follows with its tools</p>
-            </div>
-            <div class="card">
-              <h3>Portable</h3>
-              <p class="detail">Works in Claude Code, OpenCode, gptel…<br>No runtime, no API: just a Markdown file</p>
-            </div>
-          </div>
-          <p class="note"><b>Tool</b>: code the harness runs</p>
-          <p class="note"><b>Skill</b>: know-how the LLM applies, with <span class="bad">no guarantee</span> it reads or follows SKILL.md as intended</p>
-          <p class="note">Need an exact, repeatable result? Use a tool</p>
-        </section>
-
-        <section>
-          <h2>wordcount as an MCP server (Python, FastMCP)</h2>
-          <p class="story"><code>wc_mcp.py</code>: name, description and args come from the function itself:</p>
-          <pre><code class="language-python" data-trim>
-  from mcp.server.fastmcp import FastMCP
-  mcp = FastMCP("wordcount")
-
-  @mcp.tool()
-  def wordcount(path: str) -> int:
-      """Count words in a file"""
-      return len(open(path).read().split())
-
-  mcp.run()   # stdio: the harness starts it as a subprocess
-          </code></pre>
-          <div class="equation">
-            <div class="card">
-              <h3>What the LLM sees</h3>
-              <p class="detail">Name (<code>wordcount</code>, the function name)<br>Description: docstring; args: type hints</p>
-            </div>
-            <div class="card">
-              <h3>Register once per harness</h3>
-              <p class="detail"><code>claude mcp add wc -- python wc_mcp.py</code><br>OpenCode: <code>opencode.json</code>; gptel: <code>mcp.el</code></p>
-            </div>
-          </div>
-          <p class="note">Same tool, every harness: the server is the portable unit</p>
-        </section>
-
-        <section>
-          <h2>MCP: Model Context Protocol</h2>
-          <p class="story">An open standard for plugging extra tools into any harness:</p>
+          <h2>RiVault: getting API access</h2>
+          <ol>
+            <li>Visit <a href="https://litellm.class2.llm.ai.r-ccs.riken.jp/"><b>litellm.class2.llm.ai.r-ccs.riken.jp</b></a></li>
+            <li>Log in with SSO</li>
+            <li>Create a new key</li>
+            <li>Copy the key into a secure location (next slide)</li>
+          </ol>
+          <p class="note">Never in plain-text files, shell rc files, the repo or a prompt</p>
+          <p class="story">List the available models:</p>
           <pre><code class="language-bash" data-trim>
-  # local server (stdio)
-  claude mcp add playwright -- npx @playwright/mcp@latest
-  # remote server (HTTP)
-  claude mcp add --transport http github https://api.githubcopilot.com/mcp/
+  curl -s https://api.class2.llm.ai.r-ccs.riken.jp/v1/models \
+    -H "Content-Type: application/json" \
+    -H "Authorization: Bearer $KEY" | jq '.data[]'
           </code></pre>
-          <div class="equation">
-            <div class="card">
-              <h3>What</h3>
-              <p class="detail">Server exposes tools + data<br>LLM sees them as tools<br>Local or remote</p>
-            </div>
-            <div class="card">
-              <h3>Examples</h3>
-              <p class="detail">Browser (Playwright), GitHub<br>Databases, issue trackers, chat<br>Documentation search</p>
-            </div>
-            <div class="card">
-              <h3>Costs</h3>
-              <p class="detail">Tool lists fill the context<br>Third-party code<br>Outputs can inject prompts</p>
-            </div>
-          </div>
-          <p class="note">Project config: <code>.mcp.json</code> (Claude Code), <code>opencode.json</code> (OpenCode) · often a CLI tool + skill is enough</p>
+          <p class="note">Setup for OpenCode, Crush, Cline, VS Code, Claude Code: <a href="#/5">"Configuring coding agents"</a> at the end</p>
+        </section>
+
+        <section>
+          <h2>Storing API keys securely</h2>
+          <p class="story">Set up GPG and <code>pass</code> (GPG-encrypted password store), then store the key:</p>
+          <pre class="small"><code class="language-bash" data-trim>
+  gpg --quick-gen-key &lt;YOUR EMAIL&gt;   # once, if you have no GPG key yet
+  pass init &lt;YOUR EMAIL&gt;   # once
+  pass insert rivault   # then paste the key when prompted
+          </code></pre>
+          <p class="story">Without <code>pass</code> (just GPG), add the key to the encrypted <code>~/.authinfo.gpg</code>:</p>
+          <pre class="small"><code class="language-bash" data-trim>
+  read -rs KEY   # paste the key: not echoed, not in the shell history
+  { gpg -qd ~/.authinfo.gpg 2&gt;/dev/null   # existing entries, if any
+    echo "machine api.class2.llm.ai.r-ccs.riken.jp password $KEY"; } |
+    gpg -e -r &lt;YOUR EMAIL&gt; -o ~/.authinfo.gpg.new &amp;&amp;
+    mv ~/.authinfo.gpg.new ~/.authinfo.gpg; unset KEY
+          </code></pre>
+          <p class="note">Or just open <code>~/.authinfo.gpg</code> in Emacs and add the line (Emacs encrypts on save)</p>
+          <p class="story">On Windows (PowerShell SecretManagement):</p>
+          <pre class="small"><code class="language-powershell" data-trim>
+  Install-Module Microsoft.PowerShell.SecretManagement   # once
+  Install-Module Microsoft.PowerShell.SecretStore   # once
+  Register-SecretVault local -ModuleName Microsoft.PowerShell.SecretStore -DefaultVault
+  Set-Secret -Name rivault -Secret "&lt;YOUR API KEY&gt;"
+          </code></pre>
         </section>
       </section>
 
@@ -377,198 +317,6 @@
           </code></pre>
           <p class="story fragment">Everything it reads is sent to the model provider, and may contain prompt injections</p>
           <p class="note fragment">Plan mode prevents changes, not reading (or leaking) your files</p>
-        </section>
-      </section>
-
-      <section>
-        <section class="section-slide">
-          <h1>RiVault</h1>
-        </section>
-
-        <section>
-          <h2>RiVault</h2>
-          <p class="story">RIKEN's own AI inference service, built security-first:</p>
-          <ul>
-            <li>Models run on RIKEN hardware: prompts and code stay at RIKEN</li>
-            <li>Reachable only from the RIKEN intranet</li>
-            <li>Open-weight models for coding, reasoning, vision, embeddings</li>
-            <li>Access methods:
-              <ul>
-                <li>Web UI</li>
-                <li>API endpoints (for harnesses and scripts)</li>
-                <li>MCP servers</li>
-                <li>RAG</li>
-              </ul>
-            </li>
-          </ul>
-          <p class="note">Repo and docs: <a href="https://github.com/RIKEN-RCCS/RiVault">github.com/RIKEN-RCCS/RiVault</a></p>
-        </section>
-
-        <section>
-          <h2>RiVault: web chat</h2>
-          <ol>
-            <li>Visit <a href="https://chat.class2.llm.ai.r-ccs.riken.jp/"><b>chat.class2.llm.ai.r-ccs.riken.jp</b></a></li>
-            <li>Continue with Riken OKTA</li>
-            <li>Pick a model and chat</li>
-          </ol>
-          <p class="note">No setup needed; reachable only from the RIKEN intranet</p>
-        </section>
-
-        <section>
-          <h2>RiVault: getting API access</h2>
-          <ol>
-            <li>Visit <a href="https://litellm.class2.llm.ai.r-ccs.riken.jp/"><b>litellm.class2.llm.ai.r-ccs.riken.jp</b></a></li>
-            <li>Log in with SSO</li>
-            <li>Create a new key</li>
-            <li>Copy the key into a secure location (next slide)</li>
-          </ol>
-          <p class="note">Never in plain-text files, shell rc files, the repo or a prompt</p>
-          <p class="story">List the available models:</p>
-          <pre><code class="language-bash" data-trim>
-  curl -s https://api.class2.llm.ai.r-ccs.riken.jp/v1/models \
-    -H "Content-Type: application/json" \
-    -H "Authorization: Bearer $KEY" | jq '.data[]'
-          </code></pre>
-          <p class="note">Setup for OpenCode, Crush, Cline, VS Code, Claude Code: <a href="#/5">"Configuring coding agents"</a> at the end</p>
-        </section>
-
-        <section>
-          <h2>Storing API keys securely</h2>
-          <p class="story">Set up GPG and <code>pass</code> (GPG-encrypted password store), then store the key:</p>
-          <pre class="small"><code class="language-bash" data-trim>
-  gpg --quick-gen-key &lt;YOUR EMAIL&gt;   # once, if you have no GPG key yet
-  pass init &lt;YOUR EMAIL&gt;   # once
-  pass insert rivault   # then paste the key when prompted
-          </code></pre>
-          <p class="story">Without <code>pass</code> (just GPG), add the key to the encrypted <code>~/.authinfo.gpg</code>:</p>
-          <pre class="small"><code class="language-bash" data-trim>
-  read -rs KEY   # paste the key: not echoed, not in the shell history
-  { gpg -qd ~/.authinfo.gpg 2&gt;/dev/null   # existing entries, if any
-    echo "machine api.class2.llm.ai.r-ccs.riken.jp password $KEY"; } |
-    gpg -e -r &lt;YOUR EMAIL&gt; -o ~/.authinfo.gpg.new &amp;&amp;
-    mv ~/.authinfo.gpg.new ~/.authinfo.gpg; unset KEY
-          </code></pre>
-          <p class="note">Or just open <code>~/.authinfo.gpg</code> in Emacs and add the line (Emacs encrypts on save)</p>
-          <p class="story">On Windows (PowerShell SecretManagement):</p>
-          <pre class="small"><code class="language-powershell" data-trim>
-  Install-Module Microsoft.PowerShell.SecretManagement   # once
-  Install-Module Microsoft.PowerShell.SecretStore   # once
-  Register-SecretVault local -ModuleName Microsoft.PowerShell.SecretStore -DefaultVault
-  Set-Secret -Name rivault -Secret "&lt;YOUR API KEY&gt;"
-          </code></pre>
-        </section>
-      </section>
-
-      <section>
-        <section class="section-slide">
-          <h1>Configuring coding agents</h1>
-        </section>
-
-        <section>
-          <h2>Setting RIVAULT_API_KEY</h2>
-          <p class="story">Export the key in the shell that starts the agent, from where you stored it:</p>
-          <pre><code class="language-bash" data-trim>
-  # pass
-  export RIVAULT_API_KEY=$(pass show rivault)
-  # ~/.authinfo.gpg
-  export RIVAULT_API_KEY=$(gpg -qd ~/.authinfo.gpg |
-                           awk '/api.class2/{print $4}')
-          </code></pre>
-          <p class="story">Windows (PowerShell):</p>
-          <pre><code class="language-powershell" data-trim>
-  $env:RIVAULT_API_KEY = Get-Secret rivault -AsPlainText
-          </code></pre>
-          <p class="story">The following slides assume <code>RIVAULT_API_KEY</code> is set in the agent's shell</p>
-        </section>
-
-        <section>
-          <h2>Agent assisted coding with OpenCode</h2>
-          <p class="story">Install (<a href="https://opencode.ai">opencode.ai</a>): <code>curl -fsSL https://opencode.ai/install | bash</code></p>
-          <p class="story">Configure: put this in<br>&nbsp;&nbsp;project: <code>opencode.json</code> (in the project root)<br>&nbsp;&nbsp;global: <code>~/.config/opencode/opencode.json</code></p>
-          <pre><code class="language-json" data-trim>
-  { "providers": { "rivault": {
-      "name": "RiVault", "env": ["RIVAULT_API_KEY"],
-      "package": "@opencode/ai/providers/openai-compatible",
-      "settings": {
-        "baseURL": "https://api.class2.llm.ai.r-ccs.riken.jp/v1" },
-      "models": { "&lt;MODEL NAME&gt;": { "name": "&lt;MODEL NAME&gt;" } } } } }
-          </code></pre>
-          <p class="story">Use: start, then <code>/models</code> → <code>rivault/&lt;MODEL NAME&gt;</code></p>
-          <pre><code class="language-bash" data-trim>
-  opencode
-          </code></pre>
-          <p class="note">TL;DR · full setup guide: <a href="https://opencode.ai/docs/providers/">opencode.ai/docs/providers</a></p>
-        </section>
-
-        <section>
-          <h2>Agent assisted coding with Crush</h2>
-          <p class="story">Install (<a href="https://github.com/charmbracelet/crush">github.com/charmbracelet/crush</a>): <code>npm install -g @charmland/crush</code></p>
-          <p class="story">Configure: put these lines in<br>&nbsp;&nbsp;project: <code>.crushrc</code> (in the project root)<br>&nbsp;&nbsp;global: <code>~/.config/crush/crushrc</code></p>
-          <pre><code class="language-bash" data-trim>
-  provider add rivault --type completions \
-    --base-url "https://api.class2.llm.ai.r-ccs.riken.jp/v1" \
-    --api-key "$RIVAULT_API_KEY"
-  model add rivault/&lt;MODEL NAME&gt; --name "&lt;MODEL NAME&gt;"
-          </code></pre>
-          <p class="story">Use: start, then <code>Ctrl+L</code> → <code>rivault/&lt;MODEL NAME&gt;</code></p>
-          <pre><code class="language-bash" data-trim>
-  crush
-          </code></pre>
-          <p class="note"><code>crushrc</code> runs in a shell: only start Crush in folders whose config you reviewed</p>
-          <p class="note">TL;DR · full setup guide: <a href="https://github.com/charmbracelet/crush#configuration">github.com/charmbracelet/crush#configuration</a></p>
-        </section>
-
-        <section>
-          <h2>Agent assisted coding with Cline</h2>
-          <p class="story">Install (<a href="https://cline.bot">cline.bot</a>, VS Code extension):</p>
-          <pre><code class="language-bash" data-trim>
-  code --install-extension saoudrizwan.claude-dev
-          </code></pre>
-          <p class="story">Configure: Cline panel → ⚙️ settings</p>
-          <ul>
-            <li>API Provider: OpenAI Compatible</li>
-            <li>Base URL: <code>https://api.class2.llm.ai.r-ccs.riken.jp/v1</code></li>
-            <li>API Key: the value of <code>$RIVAULT_API_KEY</code></li>
-            <li>Model ID: <code>&lt;MODEL NAME&gt;</code></li>
-          </ul>
-          <p class="story">Use: open the Cline panel, describe the task; Plan mode first, then Act</p>
-          <p class="note">TL;DR · full setup guide: <a href="https://docs.cline.bot/provider-config/openai-compatible">docs.cline.bot/provider-config/openai-compatible</a></p>
-        </section>
-
-        <section>
-          <h2>Agent assisted coding with VS Code</h2>
-          <p class="story">Install: <a href="https://code.visualstudio.com">code.visualstudio.com</a></p>
-          <p class="story">Configure: Chat → Manage Language Models → Add Models → Custom Endpoint</p>
-          <pre><code class="language-json" data-trim>
-  [{
-    "name": "RiVault", "vendor": "customendpoint",
-    "apiKey": "${input:rivaultApiKey}", "apiType": "chat-completions",
-    "models": [{
-      "id": "&lt;MODEL NAME&gt;", "name": "&lt;MODEL NAME&gt;",
-      "url": "https://api.class2.llm.ai.r-ccs.riken.jp/v1/chat/completions",
-      "toolCalling": true, "maxInputTokens": 128000, "maxOutputTokens": 16000
-    }]
-  }]
-          </code></pre>
-          <p class="story">Use: Chat view → Agent → pick <code>&lt;MODEL NAME&gt;</code> in the model picker</p>
-          <p class="note">Paste the value of <code>$RIVAULT_API_KEY</code> when VS Code asks for <code>rivaultApiKey</code><br>Saved in <code>chatLanguageModels.json</code> · <code>toolCalling: true</code> is needed for agent mode</p>
-          <p class="note">TL;DR · full setup guide: <a href="https://code.visualstudio.com/docs/agent-customization/language-models">code.visualstudio.com/docs/agent-customization/language-models</a></p>
-        </section>
-
-        <section>
-          <h2>Agent assisted coding with Claude Code</h2>
-          <p class="story">Install (<a href="https://code.claude.com/docs">code.claude.com/docs</a>):</p>
-          <pre><code class="language-bash" data-trim>
-  curl -fsSL https://claude.ai/install.sh | bash
-          </code></pre>
-          <p class="story">Configure and use: point it at RiVault with environment variables</p>
-          <pre><code class="language-bash" data-trim>
-  ANTHROPIC_BASE_URL=https://api.class2.llm.ai.r-ccs.riken.jp \
-  ANTHROPIC_AUTH_TOKEN=$RIVAULT_API_KEY \
-  claude --model &lt;MODEL NAME&gt;
-          </code></pre>
-          <p class="note">No Anthropic account needed: requests go to RiVault, not to Anthropic</p>
-          <p class="note">TL;DR · full setup guide: <a href="https://code.claude.com/docs/en/llm-gateway">code.claude.com/docs/en/llm-gateway</a></p>
         </section>
       </section>
 
@@ -793,6 +541,258 @@
             </div>
           </div>
           <p class="note"><span class="good">More reliable code</span>, but <span class="bad">you are still not involved</span> in producing it</p>
+        </section>
+      </section>
+
+      <section>
+        <section class="section-slide">
+          <h1>Tools/MCPs</h1>
+        </section>
+
+        <section>
+          <h2>Custom tools in OpenCode (no MCP)</h2>
+          <p class="story"><code>.opencode/tools/wordcount.ts</code> defines a tool named <code>wordcount</code>:</p>
+          <pre><code class="language-typescript" data-trim>
+  import { tool } from "@opencode-ai/plugin"
+  export default tool({
+    description: "Count words in a file",
+    args: { path: tool.schema.string().describe("file path") },
+    async execute({ path }) {
+      const text = await Bun.file(path).text()
+      return String(text.split(/\s+/).filter(Boolean).length)
+    },
+  })
+          </code></pre>
+          <div class="equation">
+            <div class="card">
+              <h3>What the LLM sees</h3>
+              <p class="detail">Name (<code>wordcount</code>, from the file name), description, args<br>Same as an MCP tool, no server needed</p>
+            </div>
+            <div class="card">
+              <h3>Where it lives</h3>
+              <p class="detail"><code>.opencode/tools/</code> (project)<br><code>~/.config/opencode/tools/</code> (global)</p>
+            </div>
+          </div>
+          <p class="note">Claude Code has no equivalent: custom tools only via MCP (or a skill that wraps a script)</p>
+        </section>
+
+        <section>
+          <h2>Custom tools in Emacs gptel</h2>
+          <p class="story">gptel: an LLM harness inside Emacs; a tool is a Lisp function:</p>
+          <pre><code class="language-lisp" data-trim>
+  (gptel-make-tool
+   :name "wordcount"
+   :description "Count words in a file"
+   :args (list '(:name "path" :type string :description "file path"))
+   :function (lambda (path)
+               (with-temp-buffer
+                 (insert-file-contents path)
+                 (number-to-string (count-words (point-min) (point-max)))))
+   :confirm t)   ; ask before running
+          </code></pre>
+          <div class="equation">
+            <div class="card">
+              <h3>Same recipe</h3>
+              <p class="detail">Name (<code>wordcount</code>), description, args, function<br>Enable per chat in <code>gptel-menu</code></p>
+            </div>
+            <div class="card">
+              <h3>Why it matters</h3>
+              <p class="detail">Runs inside Emacs: buffers, projects, org<br>Any provider: Ollama, OpenAI, RiVault…</p>
+            </div>
+          </div>
+          <p class="note">Harness-native tools are a few lines of code; MCP is the portable version of the same idea</p>
+        </section>
+
+        <section>
+          <h2>wordcount as a skill (no code at all)</h2>
+          <p class="story"><code>.agents/skills/wordcount/SKILL.md</code>: instructions instead of a function:</p>
+          <pre><code class="nohighlight" data-trim>
+  ---
+  name: wordcount
+  description: Count the words in a file. Use when asked how
+    long a text is or for a word count.
+  ---
+  Run `wc -w &lt;path&gt;` with the Bash tool and report the number.
+          </code></pre>
+          <div class="equation">
+            <div class="card">
+              <h3>Skill vs. tool</h3>
+              <p class="detail">Name (<code>wordcount</code>), description: as a tool<br>Body: prose the LLM follows with its tools</p>
+            </div>
+            <div class="card">
+              <h3>Portable</h3>
+              <p class="detail">Works in Claude Code, OpenCode, gptel…<br>No runtime, no API: just a Markdown file</p>
+            </div>
+          </div>
+          <p class="note"><b>Tool</b>: code the harness runs</p>
+          <p class="note"><b>Skill</b>: know-how the LLM applies, with <span class="bad">no guarantee</span> it reads or follows SKILL.md as intended</p>
+          <p class="note">Need an exact, repeatable result? Use a tool</p>
+        </section>
+
+        <section>
+          <h2>wordcount as an MCP server (Python, FastMCP)</h2>
+          <p class="story"><code>wc_mcp.py</code>: name, description and args come from the function itself:</p>
+          <pre><code class="language-python" data-trim>
+  from mcp.server.fastmcp import FastMCP
+  mcp = FastMCP("wordcount")
+
+  @mcp.tool()
+  def wordcount(path: str) -> int:
+      """Count words in a file"""
+      return len(open(path).read().split())
+
+  mcp.run()   # stdio: the harness starts it as a subprocess
+          </code></pre>
+          <div class="equation">
+            <div class="card">
+              <h3>What the LLM sees</h3>
+              <p class="detail">Name (<code>wordcount</code>, the function name)<br>Description: docstring; args: type hints</p>
+            </div>
+            <div class="card">
+              <h3>Register once per harness</h3>
+              <p class="detail"><code>claude mcp add wc -- python wc_mcp.py</code><br>OpenCode: <code>opencode.json</code>; gptel: <code>mcp.el</code></p>
+            </div>
+          </div>
+          <p class="note">Same tool, every harness: the server is the portable unit</p>
+        </section>
+
+        <section>
+          <h2>MCP: Model Context Protocol</h2>
+          <p class="story">An open standard for plugging extra tools into any harness:</p>
+          <pre><code class="language-bash" data-trim>
+  # local server (stdio)
+  claude mcp add playwright -- npx @playwright/mcp@latest
+  # remote server (HTTP)
+  claude mcp add --transport http github https://api.githubcopilot.com/mcp/
+          </code></pre>
+          <div class="equation">
+            <div class="card">
+              <h3>What</h3>
+              <p class="detail">Server exposes tools + data<br>LLM sees them as tools<br>Local or remote</p>
+            </div>
+            <div class="card">
+              <h3>Examples</h3>
+              <p class="detail">Browser (Playwright), GitHub<br>Databases, issue trackers, chat<br>Documentation search</p>
+            </div>
+            <div class="card">
+              <h3>Costs</h3>
+              <p class="detail">Tool lists fill the context<br>Third-party code<br>Outputs can inject prompts</p>
+            </div>
+          </div>
+          <p class="note">Project config: <code>.mcp.json</code> (Claude Code), <code>opencode.json</code> (OpenCode) · often a CLI tool + skill is enough</p>
+        </section>
+      </section>
+
+      <section>
+        <section class="section-slide">
+          <h1>Configuring coding agents</h1>
+        </section>
+
+        <section>
+          <h2>Setting RIVAULT_API_KEY</h2>
+          <p class="story">Export the key in the shell that starts the agent, from where you stored it:</p>
+          <pre><code class="language-bash" data-trim>
+  # pass
+  export RIVAULT_API_KEY=$(pass show rivault)
+  # ~/.authinfo.gpg
+  export RIVAULT_API_KEY=$(gpg -qd ~/.authinfo.gpg |
+                           awk '/api.class2/{print $4}')
+          </code></pre>
+          <p class="story">Windows (PowerShell):</p>
+          <pre><code class="language-powershell" data-trim>
+  $env:RIVAULT_API_KEY = Get-Secret rivault -AsPlainText
+          </code></pre>
+          <p class="story">The following slides assume <code>RIVAULT_API_KEY</code> is set in the agent's shell</p>
+        </section>
+
+        <section>
+          <h2>Agent assisted coding with OpenCode</h2>
+          <p class="story">Install (<a href="https://opencode.ai">opencode.ai</a>): <code>curl -fsSL https://opencode.ai/install | bash</code></p>
+          <p class="story">Configure: put this in<br>&nbsp;&nbsp;project: <code>opencode.json</code> (in the project root)<br>&nbsp;&nbsp;global: <code>~/.config/opencode/opencode.json</code></p>
+          <pre><code class="language-json" data-trim>
+  { "providers": { "rivault": {
+      "name": "RiVault", "env": ["RIVAULT_API_KEY"],
+      "package": "@opencode/ai/providers/openai-compatible",
+      "settings": {
+        "baseURL": "https://api.class2.llm.ai.r-ccs.riken.jp/v1" },
+      "models": { "&lt;MODEL NAME&gt;": { "name": "&lt;MODEL NAME&gt;" } } } } }
+          </code></pre>
+          <p class="story">Use: start, then <code>/models</code> → <code>rivault/&lt;MODEL NAME&gt;</code></p>
+          <pre><code class="language-bash" data-trim>
+  opencode
+          </code></pre>
+          <p class="note">TL;DR · full setup guide: <a href="https://opencode.ai/docs/providers/">opencode.ai/docs/providers</a></p>
+        </section>
+
+        <section>
+          <h2>Agent assisted coding with Crush</h2>
+          <p class="story">Install (<a href="https://github.com/charmbracelet/crush">github.com/charmbracelet/crush</a>): <code>npm install -g @charmland/crush</code></p>
+          <p class="story">Configure: put these lines in<br>&nbsp;&nbsp;project: <code>.crushrc</code> (in the project root)<br>&nbsp;&nbsp;global: <code>~/.config/crush/crushrc</code></p>
+          <pre><code class="language-bash" data-trim>
+  provider add rivault --type completions \
+    --base-url "https://api.class2.llm.ai.r-ccs.riken.jp/v1" \
+    --api-key "$RIVAULT_API_KEY"
+  model add rivault/&lt;MODEL NAME&gt; --name "&lt;MODEL NAME&gt;"
+          </code></pre>
+          <p class="story">Use: start, then <code>Ctrl+L</code> → <code>rivault/&lt;MODEL NAME&gt;</code></p>
+          <pre><code class="language-bash" data-trim>
+  crush
+          </code></pre>
+          <p class="note"><code>crushrc</code> runs in a shell: only start Crush in folders whose config you reviewed</p>
+          <p class="note">TL;DR · full setup guide: <a href="https://github.com/charmbracelet/crush#configuration">github.com/charmbracelet/crush#configuration</a></p>
+        </section>
+
+        <section>
+          <h2>Agent assisted coding with Cline</h2>
+          <p class="story">Install (<a href="https://cline.bot">cline.bot</a>, VS Code extension):</p>
+          <pre><code class="language-bash" data-trim>
+  code --install-extension saoudrizwan.claude-dev
+          </code></pre>
+          <p class="story">Configure: Cline panel → ⚙️ settings</p>
+          <ul>
+            <li>API Provider: OpenAI Compatible</li>
+            <li>Base URL: <code>https://api.class2.llm.ai.r-ccs.riken.jp/v1</code></li>
+            <li>API Key: the value of <code>$RIVAULT_API_KEY</code></li>
+            <li>Model ID: <code>&lt;MODEL NAME&gt;</code></li>
+          </ul>
+          <p class="story">Use: open the Cline panel, describe the task; Plan mode first, then Act</p>
+          <p class="note">TL;DR · full setup guide: <a href="https://docs.cline.bot/provider-config/openai-compatible">docs.cline.bot/provider-config/openai-compatible</a></p>
+        </section>
+
+        <section>
+          <h2>Agent assisted coding with VS Code</h2>
+          <p class="story">Install: <a href="https://code.visualstudio.com">code.visualstudio.com</a></p>
+          <p class="story">Configure: Chat → Manage Language Models → Add Models → Custom Endpoint</p>
+          <pre><code class="language-json" data-trim>
+  [{
+    "name": "RiVault", "vendor": "customendpoint",
+    "apiKey": "${input:rivaultApiKey}", "apiType": "chat-completions",
+    "models": [{
+      "id": "&lt;MODEL NAME&gt;", "name": "&lt;MODEL NAME&gt;",
+      "url": "https://api.class2.llm.ai.r-ccs.riken.jp/v1/chat/completions",
+      "toolCalling": true, "maxInputTokens": 128000, "maxOutputTokens": 16000
+    }]
+  }]
+          </code></pre>
+          <p class="story">Use: Chat view → Agent → pick <code>&lt;MODEL NAME&gt;</code> in the model picker</p>
+          <p class="note">Paste the value of <code>$RIVAULT_API_KEY</code> when VS Code asks for <code>rivaultApiKey</code><br>Saved in <code>chatLanguageModels.json</code> · <code>toolCalling: true</code> is needed for agent mode</p>
+          <p class="note">TL;DR · full setup guide: <a href="https://code.visualstudio.com/docs/agent-customization/language-models">code.visualstudio.com/docs/agent-customization/language-models</a></p>
+        </section>
+
+        <section>
+          <h2>Agent assisted coding with Claude Code</h2>
+          <p class="story">Install (<a href="https://code.claude.com/docs">code.claude.com/docs</a>):</p>
+          <pre><code class="language-bash" data-trim>
+  curl -fsSL https://claude.ai/install.sh | bash
+          </code></pre>
+          <p class="story">Configure and use: point it at RiVault with environment variables</p>
+          <pre><code class="language-bash" data-trim>
+  ANTHROPIC_BASE_URL=https://api.class2.llm.ai.r-ccs.riken.jp \
+  ANTHROPIC_AUTH_TOKEN=$RIVAULT_API_KEY \
+  claude --model &lt;MODEL NAME&gt;
+          </code></pre>
+          <p class="note">No Anthropic account needed: requests go to RiVault, not to Anthropic</p>
+          <p class="note">TL;DR · full setup guide: <a href="https://code.claude.com/docs/en/llm-gateway">code.claude.com/docs/en/llm-gateway</a></p>
         </section>
       </section>
 
