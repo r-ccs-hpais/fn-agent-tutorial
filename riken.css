@@ -289,3 +289,11 @@
 .reveal pre code.hljs {
   padding: 5px;
 }
+
+.reveal p.callout {
+  margin: 0.6em auto 0 auto;
+  padding: 0.4em 0.8em;
+  font-size: 0.9em;
+  border-left: 0.4em solid var(--riken-blue);
+  background: color-mix(in srgb, var(--riken-sky) 25%, white);
+}

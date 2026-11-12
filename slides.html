@@ -205,6 +205,26 @@
         </section>
 
         <section>
+          <h2>RiVault: which models?</h2>
+          <div class="equation">
+            <div class="card">
+              <h3>Explicit model names</h3>
+              <p class="lead">One specific model</p>
+              <p class="detail"><code>zai-org/GLM-4.7-FP8</code><br><code>deepseek-ai/DeepSeek-V4-Flash</code><br><code>Qwen/Qwen3.6-27B-FP8</code><br><code>qwen3-coder:30b</code></p>
+            </div>
+            <div class="operator">vs</div>
+            <div class="card">
+              <h3>Aliases</h3>
+              <p class="lead">Named by purpose</p>
+              <p class="detail"><code>RiVault/Reasoning-Medium</code><br><code>RiVault/Agentic-Medium</code><br><code>RiVault/Instruction-Small</code><br><code>RiVault/Embedding-Tiny</code></p>
+              <p class="note">Mapped by RiVault to a deployed model</p>
+            </div>
+          </div>
+          <p class="callout">The most up-to-date list of models is in the docs on the <b>#rivault_support</b> Slack channel</p>
+          <p class="note">Use either kind of name wherever the configuration slides say <code>&lt;MODEL NAME&gt;</code></p>
+        </section>
+
+        <section>
           <h2>Storing API keys securely</h2>
           <p class="story">Set up GPG and <code>pass</code> (GPG-encrypted password store), then store the key:</p>
           <pre class="small"><code class="language-bash" data-trim>
