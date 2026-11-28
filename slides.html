@@ -320,13 +320,6 @@
         </section>
 
         <section>
-          <h2>Security (the agy sandbox)</h2>
-          <p class="story"><code>agy --sandbox</code> isolates only the <code>Bash()</code> tool:</p>
-          <img class="figure" src="figures/agy-sandbox.svg" alt="The agy harness has open access to the network and the whole filesystem; inside it, the sandbox around the Bash() tool only opens the project folder and locks the rest of the filesystem and the network">
-          <p class="note">The harness itself still runs as <em>you</em>: its own tools are limited by permission prompts, not by the sandbox</p>
-        </section>
-
-        <section>
           <h2>Security (the trust prompt)</h2>
           <p class="story">Starting Claude Code in a project folder:</p>
           <pre><code class="nohighlight" data-trim data-noescape>
@@ -370,6 +363,31 @@
           </code></pre>
           <p class="story fragment">Everything it reads is sent to the model provider, and may contain prompt injections</p>
           <p class="note fragment">Plan mode prevents changes, not reading (or leaking) your files</p>
+        </section>
+
+        <section>
+          <h2>Security: sandboxing</h2>
+          <p class="story"><code>agy --sandbox</code> (Antigravity) or <code>/sandbox</code> (Claude Code) isolates the <code>Bash()</code> tool:</p>
+          <img class="figure" src="figures/sandbox.svg" alt="The harness has open access to the network and the whole filesystem; inside it, the sandbox around the Bash() tool only opens the project folder and locks the rest of the filesystem and the network">
+          <p class="note">The harness itself runs as <em>the user</em>: its tools are only guarded by confirmation dialogs, not by the sandbox.<br>Allowed paths and network domains are configurable.</p>
+        </section>
+
+        <section>
+          <h2>Security: sandbox the whole harness</h2>
+          <p class="story">A <code>bwrap</code> (bubblewrap) wrapper, e.g. <code>~/bin/sandboxed-claude</code>:</p>
+          <pre><code class="language-sh" data-trim>
+  #!/bin/sh
+  exec bwrap \
+    --ro-bind /usr /usr --ro-bind /etc /etc \
+    --symlink usr/bin /bin --symlink usr/lib /lib --symlink usr/lib /lib64 \
+    --proc /proc --dev /dev --tmpfs /tmp \
+    --tmpfs "$HOME" \
+    --bind "$HOME/.claude" "$HOME/.claude" \
+    --bind "$PWD" "$PWD" \
+    --unshare-all --share-net --die-with-parent \
+    claude "$@"
+          </code></pre>
+          <p class="note">Empty home (no <code>~/.ssh</code>), read-only system, writable project folder, open network (LLM API)<br>Alternatives: run the harness in a container (Docker / Podman) or in a VM</p>
         </section>
       </section>
 
