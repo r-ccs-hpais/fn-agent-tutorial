@@ -1,0 +1,62 @@
+\documentclass[tikz,border=4pt]{standalone}
+\usepackage{riken-figure}
+\usepackage{fontawesome5}
+
+\newcommand{\harnessWall}{15}
+\newcommand{\sandboxWall}{11.5}
+\newcommand{\resourceEdge}{17.5}
+
+% Lanes: one horizontal access path each, top to bottom.
+\newcommand{\harnessNetLane}{0.3}
+\newcommand{\sandboxNetLane}{-1.8}
+\newcommand{\sandboxHomeLane}{-3.4}
+\newcommand{\sandboxProjectLane}{-5.0}
+\newcommand{\harnessFilesLane}{-7.1}
+
+\tikzset{
+  small box/.style={box, font=\rikenSmall, minimum height=1.1cm, anchor=west},
+  resource/.style={small box, minimum width=6cm},
+  lock/.style={circle, fill=white, inner sep=1pt, font=\rikenLarge},
+  allowed/.style={arrow, draw=rikengreen},
+  denied/.style={draw=rikenred},
+  unreachable/.style={draw=rikengray!50, dashed},
+}
+
+% \openaccess{wall x}{lane y}{from node anchor}: the access passes the wall.
+\newcommand{\openaccess}[3]{%
+  \draw[allowed] (#3 |- 0, #2) -- (\resourceEdge, #2);
+  \node[lock, text=rikengreen] at (#1, #2) {\faLockOpen};
+}
+
+% \closedaccess{wall x}{lane y}{from node anchor}: the access stops at the wall.
+\newcommand{\closedaccess}[3]{%
+  \draw[denied] (#3 |- 0, #2) -- (#1, #2);
+  \draw[unreachable] (#1, #2) -- (\resourceEdge, #2);
+  \node[lock, text=rikenred] at (#1, #2) {\faLock};
+}
+
+\begin{document}
+\begin{tikzpicture}
+  \draw[draw=rikenblue, fill=rikensky!15, rounded corners=8pt] (0, 2.6) rectangle (\harnessWall, -8);
+  \node[heading, anchor=west] at (0.5, 1.55) {Harness: agy (Antigravity)};
+
+  \draw[draw=rikennavy, dashed, fill=white, rounded corners=8pt] (0.6, -0.8) rectangle (\sandboxWall, -6);
+  \node[caption, text=rikennavy, fill=white, anchor=west] at (1, -0.8) {Sandbox};
+  \node[box, anchor=west, minimum height=4.2cm] (bash) at (1, \sandboxHomeLane) {Bash()};
+
+  \node[small box] (webtools)  at (1, \harnessNetLane)   {LLM API, web tools};
+  \node[small box] (filetools) at (1, \harnessFilesLane) {File tools};
+
+  \draw[draw=rikenblue, rounded corners=8pt] (\resourceEdge, -2.6) rectangle (\resourceEdge+7, -8);
+  \node[resource] (network) at (\resourceEdge, {(\harnessNetLane+\sandboxNetLane)/2}) [minimum height=3.2cm, minimum width=7cm] {Network};
+  \node[resource] (home)    at (\resourceEdge+0.5, \sandboxHomeLane)    {\textasciitilde/.ssh, \textasciitilde/.bashrc, …};
+  \node[resource] (project) at (\resourceEdge+0.5, \sandboxProjectLane) {Project folder};
+  \node[font=\rikenSmall, anchor=west] at (\resourceEdge+0.5, \harnessFilesLane) {Whole filesystem};
+
+  \openaccess{\harnessWall}{\harnessNetLane}{webtools.east}
+  \closedaccess{\sandboxWall}{\sandboxNetLane}{bash.east}
+  \closedaccess{\sandboxWall}{\sandboxHomeLane}{bash.east}
+  \openaccess{\sandboxWall}{\sandboxProjectLane}{bash.east}
+  \openaccess{\harnessWall}{\harnessFilesLane}{filetools.east}
+\end{tikzpicture}
+\end{document}

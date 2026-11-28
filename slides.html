@@ -320,6 +320,13 @@
         </section>
 
         <section>
+          <h2>Security (the agy sandbox)</h2>
+          <p class="story"><code>agy --sandbox</code> isolates only the <code>Bash()</code> tool:</p>
+          <img class="figure" src="figures/agy-sandbox.svg" alt="The agy harness has open access to the network and the whole filesystem; inside it, the sandbox around the Bash() tool only opens the project folder and locks the rest of the filesystem and the network">
+          <p class="note">The harness itself still runs as <em>you</em>: its own tools are limited by permission prompts, not by the sandbox</p>
+        </section>
+
+        <section>
           <h2>Security (the trust prompt)</h2>
           <p class="story">Starting Claude Code in a project folder:</p>
           <pre><code class="nohighlight" data-trim data-noescape>
