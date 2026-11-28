@@ -32,6 +32,32 @@
         </section>
 
         <section>
+          <h2>LLM: Large Language Model</h2>
+          <p class="note"><span class="user-token">User</span> + <span class="llm-token">LLM</span> tokens in → next token out, until <span class="eos-token">&lt;EOS&gt;</span> (end of sequence)</p>
+          <pre class="llm-calls"><code class="nohighlight" data-noescape># Prompt: <b>Capital of Japan?</b>
+<span class="llm-call">LLM(</span>[<span class="user-token">"Capital"</span>, <span class="user-token">"of"</span>, <span class="user-token">"Japan"</span>, <span class="user-token">"?"</span>]<span class="llm-call">)</span> = <span class="llm-token">"Tokyo"</span>
+<span class="llm-call">LLM(</span>[<span class="user-token">"Capital"</span>, <span class="user-token">"of"</span>, <span class="user-token">"Japan"</span>, <span class="user-token">"?"</span>, <span class="llm-token">"Tokyo"</span>]<span class="llm-call">)</span> = <span class="llm-token">"."</span>
+<span class="llm-call">LLM(</span>[<span class="user-token">"Capital"</span>, <span class="user-token">"of"</span>, <span class="user-token">"Japan"</span>, <span class="user-token">"?"</span>, <span class="llm-token">"Tokyo"</span>, <span class="llm-token">"."</span>]<span class="llm-call">)</span> = <span class="eos-token">&lt;EOS&gt;</span>  # End Of Sentence
+# Follow-up prompt: <b>And France?</b>
+<span class="llm-call">LLM(</span>[<span class="user-token">"Capital"</span>, <span class="user-token">"of"</span>, <span class="user-token">"Japan"</span>, <span class="user-token">"?"</span>, <span class="llm-token">"Tokyo"</span>, <span class="llm-token">"."</span>, <span class="user-token">"And"</span>, <span class="user-token">"France"</span>, <span class="user-token">"?"</span>]<span class="llm-call">)</span> = <span class="llm-token">"Paris"</span>
+<span class="llm-call">LLM(</span>[<span class="user-token">"Capital"</span>, <span class="user-token">"of"</span>, <span class="user-token">"Japan"</span>, <span class="user-token">"?"</span>, <span class="llm-token">"Tokyo"</span>, <span class="llm-token">"."</span>, <span class="user-token">"And"</span>, <span class="user-token">"France"</span>, <span class="user-token">"?"</span>, <span class="llm-token">"Paris"</span>]<span class="llm-call">)</span> = <span class="eos-token">&lt;EOS&gt;</span></code></pre>
+          <div class="equation">
+            <div class="card">
+              <h3>Next token</h3>
+              <p class="detail">One call = one token<br>Output appended to the input</p>
+            </div>
+            <div class="card">
+              <h3>EOS token</h3>
+              <p class="detail">Special token: "I am done"<br>Stops the generation loop</p>
+            </div>
+            <div class="card">
+              <h3>Follow-up</h3>
+              <p class="detail">No memory between prompts<br>Whole conversation is resent</p>
+            </div>
+          </div>
+        </section>
+
+        <section>
           <h2>The agent loop</h2>
           <div class="columns figures">
             <img src="figures/chat-loop.svg" alt="Chat: user and LLM exchange prompts and responses">

@@ -245,6 +245,36 @@
   background: color-mix(in srgb, var(--riken-gray) 20%, white);
 }
 
+.reveal .user-token {
+  background: color-mix(in srgb, var(--riken-sky) 40%, white);
+}
+
+.reveal .llm-token {
+  background: var(--riken-blue);
+  color: white;
+}
+
+.reveal .llm-call {
+  color: #d6009a;
+  font-weight: bold;
+}
+
+.reveal .eos-token {
+  color: var(--riken-red);
+  font-weight: bold;
+}
+
+.reveal pre.llm-calls {
+  width: auto;
+  font-size: 0.56em;
+  box-shadow: none;
+}
+
+.reveal pre.llm-calls code {
+  max-height: none;
+  line-height: 1.6;
+}
+
 .reveal p.story {
   margin: 0.3em 0 0.2em 0;
   text-align: left;
