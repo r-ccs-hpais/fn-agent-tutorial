@@ -4,7 +4,7 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Coding Agents and Harnesses</title>
-  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Sans:wght@400;700&family=Noto+Sans+JP:wght@400;700&display=swap">
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Dancing+Script:wght@600&family=Noto+Sans:wght@400;700&family=Noto+Sans+JP:wght@400;700&display=swap">
   <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/reveal.js@5/dist/reset.css">
   <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/reveal.js@5/dist/reveal.css">
   <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/reveal.js@5/dist/theme/white.css">
@@ -176,6 +176,9 @@
           </table>
           <p class="note"><code>/effort high</code> · <code>claude --effort high</code><br><code>ultrathink</code> in a prompt → deeper reasoning for that turn only<br>Other harnesses have the same knob, often called "reasoning effort"</p>
         </section>
+        <section class="consult-slide">
+          <p class="consult">… for further details, consult your LLM agent.</p>
+        </section>
       </section>
 
       <section>
@@ -274,6 +277,9 @@
   Register-SecretVault local -ModuleName Microsoft.PowerShell.SecretStore -DefaultVault
   Set-Secret -Name rivault -Secret "&lt;YOUR API KEY&gt;"
           </code></pre>
+        </section>
+        <section class="consult-slide">
+          <p class="consult">… for further details, consult your LLM agent.</p>
         </section>
       </section>
 
@@ -388,6 +394,9 @@
     claude "$@"
           </code></pre>
           <p class="note">Empty home (no <code>~/.ssh</code>), read-only system, writable project folder, open network (LLM API)<br>Alternatives: run the harness in a container (Docker / Podman) or in a VM</p>
+        </section>
+        <section class="consult-slide">
+          <p class="consult">… for further details, consult your LLM agent.</p>
         </section>
       </section>
 
@@ -526,6 +535,9 @@
           </div>
           <p class="note">Repeating yourself is the signal to move a prompt one level to the right</p>
         </section>
+        <section class="consult-slide">
+          <p class="consult">… for further details, consult your LLM agent.</p>
+        </section>
       </section>
 
       <section>
@@ -612,6 +624,9 @@
             </div>
           </div>
           <p class="note"><span class="good">More reliable code</span>, but <span class="bad">you are still not involved</span> in producing it</p>
+        </section>
+        <section class="consult-slide">
+          <p class="consult">… for further details, consult your LLM agent.</p>
         </section>
       </section>
 
@@ -752,6 +767,9 @@
           </div>
           <p class="note">Project config: <code>.mcp.json</code> (Claude Code), <code>opencode.json</code> (OpenCode) · often a CLI tool + skill is enough</p>
         </section>
+        <section class="consult-slide">
+          <p class="consult">… for further details, consult your LLM agent.</p>
+        </section>
       </section>
 
       <section>
@@ -864,6 +882,9 @@
           </code></pre>
           <p class="note">No Anthropic account needed: requests go to RiVault, not to Anthropic</p>
           <p class="note">TL;DR · full setup guide: <a href="https://code.claude.com/docs/en/llm-gateway">code.claude.com/docs/en/llm-gateway</a></p>
+        </section>
+        <section class="consult-slide">
+          <p class="consult">… for further details, consult your LLM agent.</p>
         </section>
       </section>
 

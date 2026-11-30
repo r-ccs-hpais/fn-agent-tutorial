@@ -333,3 +333,13 @@
   color: var(--riken-sky);
   height: 5px;
 }
+
+/* Closing gag slide of each column: one centered line in a handwriting font. */
+.reveal .slides section.consult-slide p.consult {
+  margin: 300px 0 0 0;
+  text-align: center;
+  font-family: "Dancing Script", cursive;
+  font-style: italic;
+  font-size: 64px;
+  color: var(--riken-blue);
+}
