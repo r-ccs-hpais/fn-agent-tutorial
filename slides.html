@@ -912,7 +912,9 @@
 
     const CUSTOM_BACKGROUND = "[data-background-image], [data-background-color]";
 
-    document.querySelectorAll(".slides > section").forEach(slide => {
+    const LEAF_SLIDES = ".slides section:not(:has(> section))";
+
+    document.querySelectorAll(LEAF_SLIDES).forEach(slide => {
       if (slide.matches(CUSTOM_BACKGROUND)) slide.dataset.state = "custom-background";
       else slide.dataset.backgroundImage = backgroundFor(slide);
     });
