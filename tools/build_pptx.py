@@ -27,6 +27,7 @@ MONO_FONT = "Courier New"
 WIDTH_SLACK = 1.06  # PowerPoint fonts may run slightly wider than the browser's
 CODE_PADDING_PX = 5
 CODE_BORDER = RGBColor(0xDD, 0xDD, 0xDD)
+WHITE = RGBColor(0xFF, 0xFF, 0xFF)
 FOOTER_GRAY = RGBColor(0x55, 0x55, 0x55)
 TOOLS_DIR = Path(__file__).resolve().parent
 HTML_WHITESPACE_CHARS = " \t\r\n"  # unlike str.strip()/\s, keeps &nbsp; used for indentation
@@ -138,8 +139,17 @@ def style_run(run, style):
     color = css_color(style["color"])
     if color is not None:
         font.color.rgb = color
+    highlight(font, css_color(style.get("background")))
     if style["mono"]:
         use_mono_font(font)
+
+
+def highlight(font, background):
+    """Run background (e.g. white text on a blue token); <a:highlight> must follow the fill, precede the fonts."""
+    if background is None or background == WHITE:
+        return
+    color = SubElement(SubElement(font._rPr, qn("a:highlight")), qn("a:srgbClr"))
+    color.set("val", str(background))
 
 
 def use_mono_font(font):
@@ -200,7 +210,7 @@ def add_code_block(slide, block):
     if "tree" not in block["classes"]:
         frame = slide.shapes.add_shape(MSO_SHAPE.RECTANGLE, *emu_box(rect))
         frame.fill.solid()
-        frame.fill.fore_color.rgb = css_color(block["background"]) or RGBColor(0xFF, 0xFF, 0xFF)
+        frame.fill.fore_color.rgb = css_color(block["background"]) or WHITE
         frame.line.color.rgb = CODE_BORDER
         frame.shadow.inherit = False
     box = slide.shapes.add_textbox(0, 0, 0, 0)
@@ -235,7 +245,7 @@ def add_image(slide, block, deck_dir, work_dir):
 
 def style_table_cell(cell, data):
     cell.fill.solid()
-    cell.fill.fore_color.rgb = css_color(data["background"]) or RGBColor(0xFF, 0xFF, 0xFF)
+    cell.fill.fore_color.rgb = css_color(data["background"]) or WHITE
     prepare_frame(cell.text_frame)
     cell.margin_left = cell.margin_right = px(data["size"] * 0.6)
     cell.margin_top = cell.margin_bottom = px(data["size"] * 0.15)
