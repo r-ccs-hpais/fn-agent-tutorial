@@ -745,6 +745,8 @@
         <section>
           <h2>MCP: Model Context Protocol</h2>
           <p class="story">An open standard for plugging extra tools into any harness:</p>
+          <!-- On purpose: the GitHub server also needs auth (--header "Authorization: Bearer ...");
+               it is left out because it is not relevant to this example. -->
           <pre><code class="language-bash" data-trim>
   # local server (stdio)
   claude mcp add playwright -- npx @playwright/mcp@latest
