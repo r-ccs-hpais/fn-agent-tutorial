@@ -382,6 +382,8 @@
 
         <section>
           <h2>Security: sandbox the whole harness</h2>
+          <!-- On purpose: a minimal example; some settings are system dependent
+               (e.g. /lib64 layout per distro, where claude is installed, ~/.claude.json). -->
           <p class="story">A <code>bwrap</code> (bubblewrap) wrapper, e.g. <code>~/bin/sandboxed-claude</code>:</p>
           <pre><code class="language-sh" data-trim>
   #!/bin/sh
