@@ -373,6 +373,8 @@
 
         <section>
           <h2>Security: sandboxing</h2>
+          <!-- On purpose: the figure shows what sandboxing can do, not the exact defaults
+               (e.g. Claude Code's /sandbox still allows reading ~/.ssh unless denyRead is configured). -->
           <p class="story"><code>agy --sandbox</code> (Antigravity) or <code>/sandbox</code> (Claude Code) isolates the <code>Bash()</code> tool:</p>
           <img class="figure" src="figures/sandbox.svg" alt="The harness has open access to the network and the whole filesystem; inside it, the sandbox around the Bash() tool only opens the project folder and locks the rest of the filesystem and the network">
           <p class="note">The harness itself runs as <em>the user</em>: its tools are only guarded by confirmation dialogs, not by the sandbox.<br>Allowed paths and network domains are configurable.</p>
