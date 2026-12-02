@@ -1,6 +1,6 @@
 /* Geometry and colors follow the RIKEN R-CCS PPT_BLUE.pptx template (1280x720). */
 :root {
-  /* Palette shared with the TikZ figures (assets/figures/riken-figure.sty). */
+  /* Palette shared with the TikZ figures (.claude/skills/riken-revealjs/assets/figures/riken-figure.sty). */
   --riken-blue: #14378f;
   --riken-navy: #003894;
   --riken-sky: #84befa;
@@ -232,7 +232,7 @@
   font-weight: bold;
 }
 
-/* Inline copy of a figure block (context-window.tex), e.g. to reference it from text. */
+/* Inline copy of a figure block (figures/src/context-window.tex), e.g. to reference it from text. */
 .reveal .block {
   display: inline-block;
   padding: 0.05em 0.5em;
