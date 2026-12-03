@@ -33,11 +33,11 @@
 
         <section>
           <h2>After this tutorial you will</h2>
-          <ul>
-            <li>have an overview of agents and most of it's components</li>
-            <li>get an understanding of how all of it works "from first principles"</li>
-            <li>have concrete, practical knowledge you can use in your research</li>
-          </ul>
+          <ol>
+            <li>have an <mark>overview</mark> of agents and most of it's components</li>
+            <li>get an understanding of <mark>how all of it works</mark> "from first principles"</li>
+            <li>have <mark>concrete, practical knowledge</mark> you can use in your research</li>
+          </ol>
         </section>
 
         <section>
@@ -66,13 +66,15 @@
         <section>
           <h2>LLM: Large Language Model</h2>
           <p class="note"><span class="user-token">User</span> + <span class="llm-token">LLM</span> tokens in → next token out, until <span class="eos-token">&lt;EOS&gt;</span> (end of sequence)</p>
-          <pre class="llm-calls"><code class="nohighlight" data-noescape># Prompt: <b>Capital of Japan?</b>
-<span class="llm-call">LLM(</span>[<span class="user-token">"Capital"</span>, <span class="user-token">"of"</span>, <span class="user-token">"Japan"</span>, <span class="user-token">"?"</span>]<span class="llm-call">)</span> = <span class="llm-token">"Tokyo"</span>
-<span class="llm-call">LLM(</span>[<span class="user-token">"Capital"</span>, <span class="user-token">"of"</span>, <span class="user-token">"Japan"</span>, <span class="user-token">"?"</span>, <span class="llm-token">"Tokyo"</span>]<span class="llm-call">)</span> = <span class="llm-token">"."</span>
-<span class="llm-call">LLM(</span>[<span class="user-token">"Capital"</span>, <span class="user-token">"of"</span>, <span class="user-token">"Japan"</span>, <span class="user-token">"?"</span>, <span class="llm-token">"Tokyo"</span>, <span class="llm-token">"."</span>]<span class="llm-call">)</span> = <span class="eos-token">&lt;EOS&gt;</span>  # End Of Sequence
+          <pre class="llm-calls"><code class="nohighlight" data-noescape># Prompt: <b>Capital of Bolivia?</b>
+<span class="llm-call">LLM(</span>[<span class="user-token">"Capital"</span>, <span class="user-token">"of"</span>, <span class="user-token">"Bolivia"</span>, <span class="user-token">"?"</span>]<span class="llm-call">)</span> = <span class="llm-token">"La"</span>
+<span class="llm-call">LLM(</span>[<span class="user-token">"Capital"</span>, <span class="user-token">"of"</span>, <span class="user-token">"Bolivia"</span>, <span class="user-token">"?"</span>, <span class="llm-token">"La"</span>]<span class="llm-call">)</span> = <span class="llm-token">"Paz"</span>
+<span class="llm-call">LLM(</span>[<span class="user-token">"Capital"</span>, <span class="user-token">"of"</span>, <span class="user-token">"Bolivia"</span>, <span class="user-token">"?"</span>, <span class="llm-token">"La"</span>, <span class="llm-token">"Paz"</span>]<span class="llm-call">)</span> = <span class="llm-token">"."</span>
+<span class="llm-call">LLM(</span>[<span class="user-token">"Capital"</span>, <span class="user-token">"of"</span>, <span class="user-token">"Bolivia"</span>, <span class="user-token">"?"</span>, <span class="llm-token">"La"</span>, <span class="llm-token">"Paz"</span>, <span class="llm-token">"."</span>]<span class="llm-call">)</span> = <span class="eos-token">&lt;EOS&gt;</span>  # End Of Sequence
 # Follow-up prompt: <b>And France?</b>
-<span class="llm-call">LLM(</span>[<span class="user-token">"Capital"</span>, <span class="user-token">"of"</span>, <span class="user-token">"Japan"</span>, <span class="user-token">"?"</span>, <span class="llm-token">"Tokyo"</span>, <span class="llm-token">"."</span>, <span class="user-token">"And"</span>, <span class="user-token">"France"</span>, <span class="user-token">"?"</span>]<span class="llm-call">)</span> = <span class="llm-token">"Paris"</span>
-<span class="llm-call">LLM(</span>[<span class="user-token">"Capital"</span>, <span class="user-token">"of"</span>, <span class="user-token">"Japan"</span>, <span class="user-token">"?"</span>, <span class="llm-token">"Tokyo"</span>, <span class="llm-token">"."</span>, <span class="user-token">"And"</span>, <span class="user-token">"France"</span>, <span class="user-token">"?"</span>, <span class="llm-token">"Paris"</span>]<span class="llm-call">)</span> = <span class="eos-token">&lt;EOS&gt;</span></code></pre>
+<span class="llm-call">LLM(</span>[<span class="user-token">"Capital"</span>, <span class="user-token">"of"</span>, <span class="user-token">"Bolivia"</span>, <span class="user-token">"?"</span>, <span class="llm-token">"La"</span>, <span class="llm-token">"Paz"</span>, <span class="llm-token">"."</span>, <span class="user-token">"And"</span>, <span class="user-token">"France"</span>, <span class="user-token">"?"</span>]<span class="llm-call">)</span> = <span class="llm-token">"Paris"</span>
+<span class="llm-call">LLM(</span>[<span class="user-token">"Capital"</span>, <span class="user-token">"of"</span>, <span class="user-token">"Bolivia"</span>, <span class="user-token">"?"</span>, <span class="llm-token">"La"</span>, <span class="llm-token">"Paz"</span>, <span class="llm-token">"."</span>, <span class="user-token">"And"</span>, <span class="user-token">"France"</span>, <span class="user-token">"?"</span>, <span class="llm-token">"Paris"</span>]<span class="llm-call">)</span> = <span class="llm-token">"."</span>
+<span class="llm-call">LLM(</span>[<span class="user-token">"Capital"</span>, <span class="user-token">"of"</span>, <span class="user-token">"Bolivia"</span>, <span class="user-token">"?"</span>, <span class="llm-token">"La"</span>, <span class="llm-token">"Paz"</span>, <span class="llm-token">"."</span>, <span class="user-token">"And"</span>, <span class="user-token">"France"</span>, <span class="user-token">"?"</span>, <span class="llm-token">"Paris"</span>, <span class="llm-token">"."</span>]<span class="llm-call">)</span> = <span class="eos-token">&lt;EOS&gt;</span></code></pre>
           <div class="equation">
             <div class="card">
               <h3>Next token</h3>
