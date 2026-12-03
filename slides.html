@@ -703,6 +703,30 @@
           <p class="note">A different model with a fresh context catches what the writer missed<br>Edits made via <code>Bash</code> (<code>sed</code>, scripts) do not match <code>Edit|Write</code>: no review</p>
         </section>
 
+        <!-- Fictional but faithful reconstruction of how the current hook scripts came about. -->
+        <section>
+          <h2>How it was built: just ask the agents</h2>
+          <p class="story">In <code>agy</code>:</p>
+          <pre class="small"><code class="nohighlight" data-trim data-noescape>
+  &gt; Create a consistency-reviewer agent: read the whole project, list each
+    inconsistency with file, location and fix. Never edit anything.
+  Created agent <b>consistency-reviewer</b> (read-only tools).
+          </code></pre>
+          <p class="story">In Claude Code:</p>
+          <pre class="small"><code class="nohighlight" data-trim data-noescape>
+  &gt; Add a hook: after each edit run `agy --agent consistency-reviewer`
+    and fix what it finds.
+  PostToolUse hook added: runs agy, returns the review.
+  &gt; Now every edit blocks for minutes. Make it async.
+  PostToolUse: starts agy in the background → review.md
+  Stop: waits for review.md, then blocks with the review.
+  &gt; Stop still waits minutes. Don't wait at all.
+  Stop: if the review is still running, skip; deliver it at a later Stop.
+  flock: one review at a time, rerun if edits arrived meanwhile.
+          </code></pre>
+          <p class="note">No hook syntax learned: describe the behavior, then fix what annoys you</p>
+        </section>
+
         <section>
           <h2>Commands: your own slash commands</h2>
           <p class="story"><code>.claude/commands/bench.md</code>: a saved prompt, run as <code>/bench</code></p>
