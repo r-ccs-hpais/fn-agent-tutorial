@@ -659,6 +659,83 @@
 
       <section>
         <section class="section-slide">
+          <h1>Plugins and Hooks</h1>
+        </section>
+
+        <section>
+          <h2>Hooks: code at fixed points of the loop</h2>
+          <p class="story">The harness runs your shell command on an event, every time:</p>
+          <div class="equation">
+            <div class="card">
+              <h3>Before</h3>
+              <p class="detail"><code>PreToolUse</code>: check or block a tool call<br><code>UserPromptSubmit</code>: add context, filter</p>
+            </div>
+            <div class="card">
+              <h3>After</h3>
+              <p class="detail"><code>PostToolUse</code>: format, lint, log<br><code>Stop</code>: verify, or make it continue</p>
+            </div>
+          </div>
+          <pre class="small"><code class="language-json" data-trim>
+  { "hooks": { "PostToolUse": [ {
+      "matcher": "Edit|Write",
+      "hooks": [ { "type": "command", "command": "ruff format ." } ] } ] } }
+          </code></pre>
+          <p class="note">In <code>.claude/settings.json</code> · <b>Hook</b>: always runs · <b>CLAUDE.md</b> rule: <span class="bad">no guarantee</span> it is followed</p>
+        </section>
+
+        <section>
+          <h2>Example: a second agent reviews every edit</h2>
+          <p class="story">Used while making these slides: Claude Code edits, Antigravity (<code>agy</code>) reviews</p>
+          <div class="equation">
+            <div class="card">
+              <h3>PostToolUse</h3>
+              <p class="lead">After each edit</p>
+              <p class="detail">Starts an <code>agy</code> reviewer agent<br>in the background → <code>review.md</code></p>
+            </div>
+            <div class="operator">→</div>
+            <div class="card">
+              <h3>Stop</h3>
+              <p class="lead">When Claude is done</p>
+              <p class="detail">Waits for the review, returns<br><code>"decision": "block"</code> + the review</p>
+            </div>
+          </div>
+          <p class="story"><code>block</code>: Claude may not stop yet, it must address the findings</p>
+          <p class="note">A different model with a fresh context catches what the writer missed<br>Edits made via <code>Bash</code> (<code>sed</code>, scripts) do not match <code>Edit|Write</code>: no review</p>
+        </section>
+
+        <section>
+          <h2>Plugins: share the whole setup</h2>
+          <div class="columns">
+            <pre class="tree"><code class="nohighlight" data-trim data-noescape>
+  my-plugin/
+  ├── <b>.claude-plugin/plugin.json</b>
+  ├── skills/
+  ├── agents/
+  ├── commands/
+  ├── hooks/hooks.json
+  └── .mcp.json
+            </code></pre>
+            <div class="equation stacked">
+              <div class="card">
+                <h3>One package</h3>
+                <p class="detail">Skills, subagents, slash commands,<br>hooks and MCP servers together</p>
+              </div>
+              <div class="card">
+                <h3>Install from a marketplace</h3>
+                <p class="detail"><code>/plugin marketplace add &lt;owner&gt;/&lt;repo&gt;</code><br><code>/plugin install &lt;plugin&gt;@&lt;marketplace&gt;</code></p>
+              </div>
+            </div>
+          </div>
+          <p class="note">A plugin's hooks and MCP servers are <span class="bad">third-party code running as you</span>: read before installing</p>
+        </section>
+
+        <section class="consult-slide">
+          <p class="consult">… for further details, consult your LLM agent.</p>
+        </section>
+      </section>
+
+      <section>
+        <section class="section-slide">
           <h1>Tools/MCPs</h1>
         </section>
 
