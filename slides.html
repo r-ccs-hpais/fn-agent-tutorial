@@ -631,27 +631,26 @@
         </section>
 
         <section>
-          <h2>Example AGENTS.md</h2>
-          <p class="story">Autonomy rules written once, applied in every session:</p>
-          <pre class="small"><code class="language-markdown" data-trim>
-  # Project management
-  Keep PLAN.md up to date: Goal and Specification (change only when asked),
-  Steps (update as work progresses).
-  Work on a branch, never on main. After each step, commit with a message
-  that includes results, observations and conclusions.
+          <h2>Example agent: a reviewer subagent</h2>
+          <p class="story"><code>.claude/agents/reviewer.md</code>: YAML frontmatter + system prompt</p>
+          <pre class="small"><code class="nohighlight" data-trim>
+  ---
+  name: reviewer
+  description: Reviews code changes for bugs, missing tests and readability.
+    Use after implementing a task, before reporting it as done.
+  tools: Read, Grep, Glob, Bash
+  model: opus
+  ---
+  You are a strict code reviewer. You did not write this code.
 
-  # Code generation
-  Readability first: short functions (&lt; 25 lines) that do one thing,
-  expressive names, no repetition. Comment only what is not evident.
+  1. Run `git diff main` to see the changes.
+  2. Build and run the tests and the benchmark.
+  3. Look for bugs, untested edge cases and unreadable code.
 
-  # Verification
-  Run the tests and the benchmark before every commit.
-  Before reporting done, have a subagent review the diff and fix its findings.
-
-  # User interaction
-  Short, succinct answers. If I ask a question, answer it; don't act on it.
+  Report each finding with file, line and a suggested fix.
+  Do not edit any files: only report.
           </code></pre>
-          <p class="note">Plan + commits = you can follow (and undo) what the agent did overnight</p>
+          <p class="note">Own context window and tool list; the main agent hands it the task and gets back only the report</p>
         </section>
         <section class="consult-slide">
           <p class="consult">… for further details, consult your LLM agent.</p>
