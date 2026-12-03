@@ -659,7 +659,7 @@
 
       <section>
         <section class="section-slide">
-          <h1>Plugins and Hooks</h1>
+          <h1>Plugins, Hooks and Commands</h1>
         </section>
 
         <section>
@@ -701,6 +701,27 @@
           </div>
           <p class="story"><code>block</code>: Claude may not stop yet, it must address the findings</p>
           <p class="note">A different model with a fresh context catches what the writer missed<br>Edits made via <code>Bash</code> (<code>sed</code>, scripts) do not match <code>Edit|Write</code>: no review</p>
+        </section>
+
+        <section>
+          <h2>Commands: your own slash commands</h2>
+          <p class="story"><code>.claude/commands/bench.md</code>: a saved prompt, run as <code>/bench</code></p>
+          <pre class="small"><code class="nohighlight" data-trim>
+  ---
+  description: Build, run the benchmark and compare with the last commit
+  argument-hint: [kernel name]
+  allowed-tools: Bash(make:*), Bash(./bench.sh:*), Bash(git stash:*)
+  ---
+  Benchmark the kernel $ARGUMENTS:
+  1. Build and run ./bench.sh on the current code.
+  2. Stash the changes, rebuild and run ./bench.sh on the last commit.
+  3. Restore the changes. Report both timings and the speedup as a table.
+          </code></pre>
+          <pre class="small"><code class="nohighlight" data-trim>
+  &gt; /bench matmul
+          </code></pre>
+          <p class="note"><b>Command</b>: you call it, when you decide · <b>Skill</b>: the LLM loads it, when the description matches</p>
+          <p class="note">Called like the built-ins: <code>/plan</code>, <code>/effort</code>, <code>/loop</code>, <code>/mcp</code>, <code>/plugin</code> …</p>
         </section>
 
         <section>
