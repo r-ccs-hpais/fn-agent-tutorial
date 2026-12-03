@@ -728,6 +728,18 @@
         </section>
 
         <section>
+          <h2>Loop: repeat a prompt on a timer</h2>
+          <p class="story"><code>/loop [interval] &lt;prompt&gt;</code>: re-runs the prompt (or a /command) in this session</p>
+          <pre class="small"><code class="nohighlight" data-trim data-noescape>
+  &gt; /loop 10m Run `agy --agent consistency-reviewer -p "Review this
+    project for consistency"` and fix the findings you agree with.
+          </code></pre>
+          <p class="story">Every 10 minutes: <code>agy</code> reviews → Claude fixes</p>
+          <p class="note">No interval (<code>/loop &lt;prompt&gt;</code>): the model picks when to run next</p>
+          <p class="note"><span class="good">vs. hook</span>: no scripts, also catches <code>Bash</code> edits · <span class="bad">but</span>: runs even when nothing changed, only while the session is open</p>
+        </section>
+
+        <section>
           <h2>Commands: your own slash commands</h2>
           <p class="story"><code>.claude/commands/bench.md</code>: a saved prompt, run as <code>/bench</code></p>
           <pre class="small"><code class="nohighlight" data-trim>
