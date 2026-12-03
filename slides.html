@@ -183,108 +183,6 @@
 
       <section>
         <section class="section-slide">
-          <h1>RiVault</h1>
-        </section>
-
-        <section>
-          <h2>RiVault</h2>
-          <p class="story">RIKEN's own AI inference service, built security-first:</p>
-          <ul>
-            <li>Models run on RIKEN hardware: prompts and code stay at RIKEN</li>
-            <li>Reachable only from the RIKEN intranet</li>
-            <li>Open-weight models for coding, reasoning, vision, embeddings</li>
-            <li>Access methods:
-              <ul>
-                <li>Web UI</li>
-                <li>API endpoints (for harnesses and scripts)</li>
-                <li>MCP servers</li>
-                <li>RAG</li>
-              </ul>
-            </li>
-          </ul>
-          <p class="note">Repo and docs: <a href="https://github.com/RIKEN-RCCS/RiVault">github.com/RIKEN-RCCS/RiVault</a></p>
-        </section>
-
-        <section>
-          <h2>RiVault: web chat</h2>
-          <ol>
-            <li>Visit <a href="https://chat.class2.llm.ai.r-ccs.riken.jp/"><b>chat.class2.llm.ai.r-ccs.riken.jp</b></a></li>
-            <li>Click "Continue with Riken OKTA"</li>
-            <li>Pick a model and chat</li>
-          </ol>
-          <p class="note">No setup needed; reachable only from the RIKEN intranet</p>
-        </section>
-
-        <section>
-          <h2>RiVault: getting API access</h2>
-          <ol>
-            <li>Visit <a href="https://litellm.class2.llm.ai.r-ccs.riken.jp/"><b>litellm.class2.llm.ai.r-ccs.riken.jp</b></a></li>
-            <li>Log in with SSO</li>
-            <li>Create a new key</li>
-            <li>Copy the key into a secure location (explained later)</li>
-          </ol>
-          <p class="note">Never in plain-text files, shell rc files, the repo or a prompt</p>
-          <p class="story">List the available models:</p>
-          <pre><code class="language-bash" data-trim>
-  curl -s https://api.class2.llm.ai.r-ccs.riken.jp/v1/models \
-    -H "Content-Type: application/json" \
-    -H "Authorization: Bearer $RIVAULT_API_KEY" | jq '.data[]'
-          </code></pre>
-          <p class="note">Setup for OpenCode, Crush, Cline, VS Code, Claude Code: <a href="#/configuring-coding-agents">"Configuring coding agents"</a> at the end</p>
-        </section>
-
-        <section>
-          <h2>RiVault: which models?</h2>
-          <div class="equation">
-            <div class="card">
-              <h3>Explicit model names</h3>
-              <p class="lead">One specific model</p>
-              <p class="detail"><code>zai-org/GLM-4.7-FP8</code><br><code>deepseek-ai/DeepSeek-V4-Flash</code><br><code>Qwen/Qwen3.6-27B-FP8</code><br><code>qwen3-coder:30b</code></p>
-            </div>
-            <div class="operator">vs</div>
-            <div class="card">
-              <h3>Aliases</h3>
-              <p class="lead">Named by purpose</p>
-              <p class="detail"><code>RiVault/Reasoning-Medium</code><br><code>RiVault/Agentic-Medium</code><br><code>RiVault/Instruction-Small</code><br><code>RiVault/Embedding-Tiny</code></p>
-              <p class="note">Mapped by RiVault to a deployed model</p>
-            </div>
-          </div>
-          <p class="callout">The most up-to-date list of models is in the docs on the <b>#rivault_support</b> Slack channel</p>
-          <p class="note">Use either kind of name wherever the configuration slides say <code>&lt;MODEL NAME&gt;</code></p>
-        </section>
-
-        <section>
-          <h2>Storing API keys securely</h2>
-          <p class="story">Set up GPG and <code>pass</code> (GPG-encrypted password store), then store the key:</p>
-          <pre class="small"><code class="language-bash" data-trim>
-  gpg --quick-gen-key &lt;YOUR EMAIL&gt;   # once, if you have no GPG key yet
-  pass init &lt;YOUR EMAIL&gt;   # once
-  pass insert rivault   # then paste the key when prompted
-          </code></pre>
-          <p class="story">Without <code>pass</code> (just GPG), add the key to the encrypted <code>~/.authinfo.gpg</code>:</p>
-          <pre class="small"><code class="language-bash" data-trim>
-  read -rs KEY   # paste the key: not echoed, not in the shell history
-  { gpg -qd ~/.authinfo.gpg 2&gt;/dev/null   # existing entries, if any
-    echo "machine api.class2.llm.ai.r-ccs.riken.jp password $KEY"; } |
-    gpg -e -r &lt;YOUR EMAIL&gt; -o ~/.authinfo.gpg.new &amp;&amp;
-    mv ~/.authinfo.gpg.new ~/.authinfo.gpg; unset KEY
-          </code></pre>
-          <p class="note">Or just open <code>~/.authinfo.gpg</code> in Emacs and add the line (Emacs encrypts on save)</p>
-          <p class="story">On Windows (PowerShell SecretManagement):</p>
-          <pre class="small"><code class="language-powershell" data-trim>
-  Install-Module Microsoft.PowerShell.SecretManagement   # once
-  Install-Module Microsoft.PowerShell.SecretStore   # once
-  Register-SecretVault local -ModuleName Microsoft.PowerShell.SecretStore -DefaultVault
-  Set-Secret -Name rivault   # then paste the key: not echoed, not in the history
-          </code></pre>
-        </section>
-        <section class="consult-slide">
-          <p class="consult">… for further details, consult your LLM agent.</p>
-        </section>
-      </section>
-
-      <section>
-        <section class="section-slide">
           <h1>Security</h1>
         </section>
 
@@ -398,6 +296,108 @@
     claude "$@"
           </code></pre>
           <p class="note">Empty home (no <code>~/.ssh</code>), read-only system, writable project folder, open network (LLM API)<br>Alternatives: run the harness in a container (Docker / Podman) or in a VM</p>
+        </section>
+        <section class="consult-slide">
+          <p class="consult">… for further details, consult your LLM agent.</p>
+        </section>
+      </section>
+
+      <section>
+        <section class="section-slide">
+          <h1>RiVault</h1>
+        </section>
+
+        <section>
+          <h2>RiVault</h2>
+          <p class="story">RIKEN's own AI inference service, built security-first:</p>
+          <ul>
+            <li>Models run on RIKEN hardware: prompts and code stay at RIKEN</li>
+            <li>Reachable only from the RIKEN intranet</li>
+            <li>Open-weight models for coding, reasoning, vision, embeddings</li>
+            <li>Access methods:
+              <ul>
+                <li>Web UI</li>
+                <li>API endpoints (for harnesses and scripts)</li>
+                <li>MCP servers</li>
+                <li>RAG</li>
+              </ul>
+            </li>
+          </ul>
+          <p class="note">Repo and docs: <a href="https://github.com/RIKEN-RCCS/RiVault">github.com/RIKEN-RCCS/RiVault</a></p>
+        </section>
+
+        <section>
+          <h2>RiVault: web chat</h2>
+          <ol>
+            <li>Visit <a href="https://chat.class2.llm.ai.r-ccs.riken.jp/"><b>chat.class2.llm.ai.r-ccs.riken.jp</b></a></li>
+            <li>Click "Continue with Riken OKTA"</li>
+            <li>Pick a model and chat</li>
+          </ol>
+          <p class="note">No setup needed; reachable only from the RIKEN intranet</p>
+        </section>
+
+        <section>
+          <h2>RiVault: getting API access</h2>
+          <ol>
+            <li>Visit <a href="https://litellm.class2.llm.ai.r-ccs.riken.jp/"><b>litellm.class2.llm.ai.r-ccs.riken.jp</b></a></li>
+            <li>Log in with SSO</li>
+            <li>Create a new key</li>
+            <li>Copy the key into a secure location (explained later)</li>
+          </ol>
+          <p class="note">Never in plain-text files, shell rc files, the repo or a prompt</p>
+          <p class="story">List the available models:</p>
+          <pre><code class="language-bash" data-trim>
+  curl -s https://api.class2.llm.ai.r-ccs.riken.jp/v1/models \
+    -H "Content-Type: application/json" \
+    -H "Authorization: Bearer $RIVAULT_API_KEY" | jq '.data[]'
+          </code></pre>
+          <p class="note">Setup for OpenCode, Crush, Cline, VS Code, Claude Code: <a href="#/configuring-coding-agents">"Configuring coding agents"</a> at the end</p>
+        </section>
+
+        <section>
+          <h2>RiVault: which models?</h2>
+          <div class="equation">
+            <div class="card">
+              <h3>Explicit model names</h3>
+              <p class="lead">One specific model</p>
+              <p class="detail"><code>zai-org/GLM-4.7-FP8</code><br><code>deepseek-ai/DeepSeek-V4-Flash</code><br><code>Qwen/Qwen3.6-27B-FP8</code><br><code>qwen3-coder:30b</code></p>
+            </div>
+            <div class="operator">vs</div>
+            <div class="card">
+              <h3>Aliases</h3>
+              <p class="lead">Named by purpose</p>
+              <p class="detail"><code>RiVault/Reasoning-Medium</code><br><code>RiVault/Agentic-Medium</code><br><code>RiVault/Instruction-Small</code><br><code>RiVault/Embedding-Tiny</code></p>
+              <p class="note">Mapped by RiVault to a deployed model</p>
+            </div>
+          </div>
+          <p class="callout">The most up-to-date list of models is in the docs on the <b>#rivault_support</b> Slack channel</p>
+          <p class="note">Use either kind of name wherever the configuration slides say <code>&lt;MODEL NAME&gt;</code></p>
+        </section>
+
+        <section>
+          <h2>Storing API keys securely</h2>
+          <p class="story">Set up GPG and <code>pass</code> (GPG-encrypted password store), then store the key:</p>
+          <pre class="small"><code class="language-bash" data-trim>
+  gpg --quick-gen-key &lt;YOUR EMAIL&gt;   # once, if you have no GPG key yet
+  pass init &lt;YOUR EMAIL&gt;   # once
+  pass insert rivault   # then paste the key when prompted
+          </code></pre>
+          <p class="story">Without <code>pass</code> (just GPG), add the key to the encrypted <code>~/.authinfo.gpg</code>:</p>
+          <pre class="small"><code class="language-bash" data-trim>
+  read -rs KEY   # paste the key: not echoed, not in the shell history
+  { gpg -qd ~/.authinfo.gpg 2&gt;/dev/null   # existing entries, if any
+    echo "machine api.class2.llm.ai.r-ccs.riken.jp password $KEY"; } |
+    gpg -e -r &lt;YOUR EMAIL&gt; -o ~/.authinfo.gpg.new &amp;&amp;
+    mv ~/.authinfo.gpg.new ~/.authinfo.gpg; unset KEY
+          </code></pre>
+          <p class="note">Or just open <code>~/.authinfo.gpg</code> in Emacs and add the line (Emacs encrypts on save)</p>
+          <p class="story">On Windows (PowerShell SecretManagement):</p>
+          <pre class="small"><code class="language-powershell" data-trim>
+  Install-Module Microsoft.PowerShell.SecretManagement   # once
+  Install-Module Microsoft.PowerShell.SecretStore   # once
+  Register-SecretVault local -ModuleName Microsoft.PowerShell.SecretStore -DefaultVault
+  Set-Secret -Name rivault   # then paste the key: not echoed, not in the history
+          </code></pre>
         </section>
         <section class="consult-slide">
           <p class="consult">… for further details, consult your LLM agent.</p>
