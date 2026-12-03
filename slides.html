@@ -629,6 +629,30 @@
           </div>
           <p class="note"><span class="good">More reliable code</span>, but <span class="bad">you are still not involved</span> in producing it</p>
         </section>
+
+        <section>
+          <h2>Example AGENTS.md</h2>
+          <p class="story">Autonomy rules written once, applied in every session:</p>
+          <pre class="small"><code class="language-markdown" data-trim>
+  # Project management
+  Keep PLAN.md up to date: Goal and Specification (change only when asked),
+  Steps (update as work progresses).
+  Work on a branch, never on main. After each step, commit with a message
+  that includes results, observations and conclusions.
+
+  # Code generation
+  Readability first: short functions (&lt; 25 lines) that do one thing,
+  expressive names, no repetition. Comment only what is not evident.
+
+  # Verification
+  Run the tests and the benchmark before every commit.
+  Before reporting done, have a subagent review the diff and fix its findings.
+
+  # User interaction
+  Short, succinct answers. If I ask a question, answer it; don't act on it.
+          </code></pre>
+          <p class="note">Plan + commits = you can follow (and undo) what the agent did overnight</p>
+        </section>
         <section class="consult-slide">
           <p class="consult">… for further details, consult your LLM agent.</p>
         </section>
