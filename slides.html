@@ -758,8 +758,23 @@
   &gt; /bench matmul
           </code></pre>
           <p class="note"><code>!`…`</code> runs <em>before</em> the prompt is sent: deterministic; its output is pasted into the prompt</p>
-          <p class="note"><b>Command</b>: you call it, when you decide · <b>Skill</b>: the LLM loads it, when the description matches</p>
           <p class="note">Called like the built-ins: <code>/plan</code>, <code>/effort</code>, <code>/loop</code>, <code>/mcp</code>, <code>/plugin</code> …</p>
+        </section>
+
+        <section>
+          <h2>Commands vs. skills</h2>
+          <table class="compact">
+            <thead><tr><th></th><th>Command</th><th>Skill</th></tr></thead>
+            <tbody>
+              <tr><td>Who starts it</td><td>You: <code>/bench matmul</code></td><td>The LLM, when the <code>description</code> matches the task<br>(Claude Code: also you, <code>/name</code>)</td></tr>
+              <tr><td>In the context</td><td>Whole text, only when called</td><td>Always: <code>name</code> + <code>description</code><br>On use: the <code>SKILL.md</code> body</td></tr>
+              <tr><td>Form</td><td>One <code>.md</code> file</td><td>A folder: <code>SKILL.md</code> + scripts, docs, templates</td></tr>
+              <tr><td>Location</td><td><code>.claude/commands/</code></td><td><code>.claude/skills/</code>, <code>.agents/skills/</code></td></tr>
+              <tr><td>Use for</td><td>Shortcuts you run on purpose</td><td>Know-how the agent should apply by itself</td></tr>
+            </tbody>
+          </table>
+          <p class="story">Skills load in steps: description → <code>SKILL.md</code> → only the files it needs</p>
+          <p class="note">Many skills cost few tokens: only their descriptions are always in the context<br>The extra files are read or run with the normal tools (<code>Read</code>, <code>Bash</code>)</p>
         </section>
 
         <section>
