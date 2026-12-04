@@ -855,6 +855,87 @@
 
       <section>
         <section class="section-slide">
+          <h1>Tips, Tricks and Best Practices</h1>
+        </section>
+
+        <section>
+          <h2>Remote Control: continue from your phone</h2>
+          <p class="story"><code>/remote-control</code> (or <code>/rc</code>): connects <a href="https://claude.ai/code">claude.ai/code</a> or the Claude mobile app to the session running on your machine</p>
+          <div class="equation">
+            <div class="card">
+              <h3>Start</h3>
+              <p class="detail"><code>/rc</code> in a running session<br><code>claude --remote-control</code> at startup<br>Open the URL or scan the QR code</p>
+            </div>
+            <div class="operator">→</div>
+            <div class="card">
+              <h3>Use</h3>
+              <p class="detail">Read the output, send prompts,<br>approve actions from anywhere<br>Claude keeps running locally:<br>files and commands stay on your machine</p>
+            </div>
+          </div>
+          <p class="note">The machine must stay on and the <code>claude</code> process must keep running<br>The transcript is synced through Anthropic's servers</p>
+          <p class="callout">Needs a claude.ai subscription login: <span class="bad">not available</span> with API keys or a custom <code>ANTHROPIC_BASE_URL</code> (e.g. RiVault)</p>
+        </section>
+
+        <section>
+          <h2>Artifacts: monitor your experiments</h2>
+          <p class="story">Artifact: a live web page that Claude Code publishes from the session to a private URL on claude.ai</p>
+          <pre class="small"><code class="nohighlight" data-trim data-noescape>
+  &gt; Run the benchmarks for all 12 configurations. Make an artifact
+    with a table and a plot of the results, and update it after
+    every finished run.
+          </code></pre>
+          <p class="story">Claude republishes to the <b>same URL</b> as the work progresses: open it in a browser or on your phone</p>
+          <ul>
+            <li>Just ask in plain language: no special command needed</li>
+            <li><code>/artifacts</code>: list, open, copy the link, delete</li>
+            <li>With Remote Control: prompt and monitor away from your desk</li>
+          </ul>
+          <p class="note">A single static HTML page without a backend: updated on each publish, not a continuous stream<br>Same requirement as Remote Control: a claude.ai subscription login</p>
+        </section>
+
+        <section>
+          <h2>/compact: summarize the context</h2>
+          <p class="story"><code>/compact [instructions]</code>: replaces the conversation with a summary</p>
+          <img class="figure" src="figures/compaction.svg" alt="Before: system prompt followed by a long conversation that reaches the context window limit; after /compact: the system prompt is kept and the conversation is replaced by a short summary">
+          <div class="equation">
+            <div class="card">
+              <h3>Kept</h3>
+              <p class="detail">System prompt<br>Root <code>CLAUDE.md</code> (from disk)<br>Recently edited files, plan</p>
+            </div>
+            <div class="card">
+              <h3>Lost</h3>
+              <p class="detail">Conversation details<br>Chat-only instructions<br>→ put rules in <code>CLAUDE.md</code></p>
+            </div>
+            <div class="card">
+              <h3>Steer it</h3>
+              <p class="detail"><code>/compact focus on X</code><br>Compact at a natural break</p>
+            </div>
+          </div>
+          <p class="note">Runs automatically when the context is nearly full · <code>/clear</code>: start with an empty context</p>
+        </section>
+
+        <section>
+          <h2>Other tools worth knowing</h2>
+          <table class="compact">
+            <thead><tr><th>Tool</th><th>What it does</th><th>Use for</th></tr></thead>
+            <tbody>
+              <tr><td><code>git worktree add &lt;dir&gt; -b &lt;branch&gt;</code></td><td>A second working directory of the same repo, on its own branch</td><td>Several agents in parallel without overwriting each other's files</td></tr>
+              <tr><td><code>claude --worktree &lt;name&gt;</code></td><td>Starts the session in a new worktree: <code>.claude/worktrees/&lt;name&gt;</code>, branch <code>worktree-&lt;name&gt;</code></td><td>The same, in one step</td></tr>
+              <tr><td><code>/rewind</code></td><td>Goes back to an earlier message of the session</td><td>Undoing a wrong turn</td></tr>
+              <tr><td><code>/context</code></td><td>Shows what fills the context window</td><td>Deciding when to <code>/compact</code> or <code>/clear</code></td></tr>
+              <tr><td><code>tmux</code></td><td>Keeps the terminal session alive after you disconnect</td><td>Long runs on a remote machine (SSH)</td></tr>
+            </tbody>
+          </table>
+          <p class="note">Subagents can get their own worktree: <code>isolation: worktree</code> in the frontmatter of <code>.claude/agents/&lt;name&gt;.md</code></p>
+        </section>
+
+        <section class="consult-slide">
+          <p class="consult">… for further details, consult your LLM agent.</p>
+        </section>
+      </section>
+
+      <section>
+        <section class="section-slide">
           <h1>Tools/MCPs</h1>
         </section>
 

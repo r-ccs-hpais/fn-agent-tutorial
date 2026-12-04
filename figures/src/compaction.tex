@@ -1,0 +1,31 @@
+\documentclass[tikz,border=4pt]{standalone}
+\usepackage{context-blocks}
+
+\newcommand{\rowgap}{3.2}
+\newcommand{\summarywidth}{1.5*\blockwidth}
+\tikzset{summary/.style={block, draw=rikenred, fill=rikenred!10, minimum width=\summarywidth cm, node contents=Summary}}
+
+% \contextrow{name}{row}{comma-separated block styles}: the context sent with the next request.
+\newcommand{\contextrow}[3]{%
+  \node[caption, anchor=east] at (-0.3, -#2*\rowgap) {#1};
+  \historyrow{#1}{-#2*\rowgap}{#3}
+}
+
+\begin{document}
+\begin{tikzpicture}
+  \contextrow{Before}{0}{sys,user,llm,tool,llm,tool,user}
+  \node[caption, anchor=east] at (-0.3, -\rowgap) {After};
+  \node (After-0) at (0, -\rowgap) [sys];
+  \node (After-1) at (\blockwidth, -\rowgap) [summary];
+  \draw[arrow] (After-1.east) -- ++(0.6, 0) node[anchor=west, inner sep=0pt, next];
+
+  \draw[brace] (Before-6.south east) ++(0, -0.15) -- coordinate[below=10pt] (conversation)
+    ([yshift=-0.15cm]Before-1.south west);
+  \draw[emph arrow] (conversation) -- node[right=18pt, caption, text=rikenred] {/compact: summarize the conversation}
+    (After-1.north);
+  \draw[arrow] (Before-0.south) -- node[left=4pt, caption] {kept} (After-0.north);
+
+  \draw[rikenred, dashed] (20, 0.9) node[above, caption, text=rikenred] {context window limit}
+    -- (20, -\rowgap-0.7);
+\end{tikzpicture}
+\end{document}
