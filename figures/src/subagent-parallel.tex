@@ -1,0 +1,37 @@
+\documentclass[tikz,border=4pt]{standalone}
+\usepackage{riken-figure}
+
+\newcommand{\subagentLine}{11}
+
+\tikzset{
+  timeline/.style={line width=3pt},
+  message/.style={box, font=\rikenSmall, minimum width=0pt, minimum height=1.1cm, inner sep=6pt, anchor=west},
+  user/.style={message},
+  agent/.style={message, fill=rikenblue, text=white},
+  event/.style={circle, fill=rikenblue, inner sep=3.5pt},
+}
+
+% \turn{style}{y}{text}: one message of the main session, attached to the main timeline.
+\newcommand{\turn}[3]{%
+  \node[event] at (0, #2) {};
+  \node[#1] at (0.6, #2) {#3};
+}
+
+\begin{document}
+\begin{tikzpicture}
+  \draw[timeline, arrow] (0, 0) -- (0, -12.4);
+  \node[caption, anchor=west] at (0.4, -0.3) {Main agent (orchestrator)};
+
+  \draw[timeline, arrow, draw=rikengreen]
+    (0, -2.2) .. controls +(4, -0.3) and +(0, 1.8) .. (\subagentLine, -4.0)
+    -- (\subagentLine, -7.6) .. controls +(0, -1.8) and +(4, 0.3) .. (0.15, -9.3);
+  \node[caption, text=rikengreen, rotate=90, anchor=north] at (\subagentLine+0.2, -5.75) {Subagent: reviewer};
+
+  \turn{user}{-1.4}{Review my code}
+  \turn{user}{-4.2}{Which tests are missing?}
+  \turn{agent}{-5.6}{None for parse()}
+  \turn{user}{-7.0}{Implement A or B first?}
+  \turn{agent}{-10.0}{Review: 2 bugs in B}
+  \turn{agent}{-11.4}{Fix B first, then A}
+\end{tikzpicture}
+\end{document}

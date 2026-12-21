@@ -697,6 +697,23 @@
           </code></pre>
           <p class="note">Own context window and tool list; the main agent hands it the task and gets back only the report</p>
         </section>
+        <section>
+          <h2>Why (sub)agents?</h2>
+          <div class="columns">
+            <div>
+              <img src="figures/subagent-parallel.svg" alt="Timeline: the user asks for a code review, a reviewer subagent splits off and runs in parallel while the main agent keeps answering questions, then the subagent merges back with its review, which the main agent uses for its next answer">
+            </div>
+            <div class="reasons">
+              <ul>
+                <li>Parallelism</li>
+                <li>Fresh context</li>
+                <li>Independent second opinion</li>
+                <li>Specialization</li>
+              </ul>
+              <p class="note"><span class="user-token">User</span> <span class="llm-token">Agent</span> messages of the main session</p>
+            </div>
+          </div>
+        </section>
         <section class="consult-slide">
           <p class="consult">… for further details, consult your LLM agent.</p>
         </section>
