@@ -700,23 +700,13 @@
         <section>
           <h2>Why (sub)agents?</h2>
           <div class="columns">
-            <div class="equation stacked">
-              <div class="card">
-                <h3>Parallelism</h3>
-                <p class="detail">Several agents work at the same time</p>
-              </div>
-              <div class="card">
-                <h3>Fresh context</h3>
-                <p class="detail">Empty at start, returns only a summary</p>
-              </div>
-              <div class="card">
-                <h3>Second opinion</h3>
-                <p class="detail">Has not seen the main agent's reasoning</p>
-              </div>
-              <div class="card">
-                <h3>Specialization</h3>
-                <p class="detail">Own system prompt, tool list and model</p>
-              </div>
+            <div>
+              <ul>
+                <li><b>Parallelism</b>: several agents work at the same time, each in its own worktree</li>
+                <li><b>Fresh context</b>: empty at start, returns only a summary</li>
+                <li><b>Independent second opinion</b>: has not seen the main agent's reasoning</li>
+                <li><b>Specialization</b>: own system prompt, tool list and model</li>
+              </ul>
             </div>
             <div>
               <img src="figures/subagent-parallel.svg" alt="Timeline: the user asks for a code review, a reviewer subagent splits off and runs in parallel while the main agent keeps answering questions, then the subagent merges back with its review, which the main agent uses for its next answer">
